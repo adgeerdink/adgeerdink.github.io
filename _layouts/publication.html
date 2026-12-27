@@ -10,7 +10,7 @@ layout: default
       {{ content }}
       <dl class="c-publication__facts">
         {% if page.publisher %}<dt>Uitgever</dt><dd>{{ page.publisher }}</dd>{% endif %}
-        <dt>Verschenen</dt><dd>{% bookshop_include date-nl date=page.date %}</dd>
+        <dt>Verschijnt of verschenen</dt><dd>{% bookshop_include date-nl date=page.release_date %}</dd>
         {% if page.pages %}<dt>Pagina's</dt><dd>{{ page.pages }}</dd>{% endif %}
         {% if page.isbn %}<dt>ISBN</dt><dd>{{ page.isbn }}</dd>{% endif %}
       </dl>

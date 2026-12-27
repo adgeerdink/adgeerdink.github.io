@@ -1,7 +1,7 @@
 {%- comment -%} Books from collections/_publications. Hidden while features.publications is off. {%- endcomment -%}
 {% assign c = "c-publications" %}
 {% if site.available.publications %}
-{% assign books = site.publications | sort: "date" | reverse %}
+{% assign books = site.publications | sort: "release_date" | reverse %}
 <section class="{{c}} section" id="publicaties">
   <div class="container">
     {% if include.title %}<h2 class="{{c}}__heading">{{ include.title }}</h2>{% endif %}
@@ -13,7 +13,7 @@
         </a>
         <h3 class="{{c}}__title"><a href="{{ book.url | relative_url }}">{{ book.title }}</a></h3>
         {% if book.subtitle %}<p class="{{c}}__meta">{{ book.subtitle }}</p>{% endif %}
-        <p class="{{c}}__meta">{{ book.publisher }}{% if book.publisher %}, {% endif %}{{ book.date | date: "%Y" }}</p>
+        <p class="{{c}}__meta">{{ book.publisher }}{% if book.publisher %}, {% endif %}{{ book.release_date | date: "%Y" }}</p>
       </article>
       {% endfor %}
     </div>

@@ -2,7 +2,7 @@
 example: true   # only visible in local builds, never on the live site
 title: "[Voorbeeld] Titel van het boek"
 subtitle: "[ondertitel]"
-date: 2027-09-01
+release_date: 2027-09-01   # may be in the future
 publisher: "[uitgever]"
 isbn: "[ISBN]"
 pages: "[aantal]"
