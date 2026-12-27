@@ -1,4 +1,5 @@
 title: Ad Geerdink
+url: "https://adgeerdink.nl"
 
 # Switch parts of the site on or off.
 features:
@@ -19,8 +20,8 @@ features:
 # The address that receives the messages and the reCAPTCHA secret are Script
 # Properties in the Apps Script, never in this repository.
 contact_form:
-  endpoint: ""            # Web app URL, ends in /exec
-  recaptcha_site_key: ""  # reCAPTCHA v3 site key
+  endpoint: "https://script.google.com/macros/s/AKfycbxFSQ71rM9_WMjwnsDYWEugQFLsC-7j-_yNrtxEsVUHJ94jpdFCQ7uCN4qdki8rlms/exec"            # Web app URL, ends in /exec
+  recaptcha_site_key: "6LdEalIuAAAAAG55q965FYBgUjobR08S5DY-1iM4"  # reCAPTCHA v3 site key
 
 plugins:
   - jekyll-bookshop

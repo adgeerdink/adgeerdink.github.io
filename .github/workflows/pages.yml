@@ -1,0 +1,101 @@
+# Builds the Jekyll site and publishes it to GitHub Pages.
+#
+# A workflow is needed because GitHub Pages' built-in Jekyll build doesn't allow
+# the jekyll-bookshop plugin or the site's own plugins (_plugins/).
+#
+# Contact form settings come from repository variables, not from the code:
+#   Settings > Secrets and variables > Actions > Variables
+#     CONTACT_FORM_ENDPOINT  Apps Script web app URL (ends in /exec)
+#     RECAPTCHA_SITE_KEY     reCAPTCHA v3 site key
+# Both end up in the published pages (the browser needs them); see
+# google-apps-script/README.md for what stays secret and where.
+#
+# One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; don't cancel a deployment that is already running
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby and install gems
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0'
+          bundler-cache: true
+
+      - name: Set up GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Write contact form settings from repository variables
+        env:
+          CONTACT_FORM_ENDPOINT: ${{ vars.CONTACT_FORM_ENDPOINT }}
+          RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
+        run: |
+          ruby -ryaml -e '
+            settings = {
+              "contact_form" => {
+                "endpoint" => ENV.fetch("CONTACT_FORM_ENDPOINT", "").strip,
+                "recaptcha_site_key" => ENV.fetch("RECAPTCHA_SITE_KEY", "").strip
+              }
+            }
+            File.write("_config.ci.yml", settings.to_yaml)
+          '
+          if [ -z "$CONTACT_FORM_ENDPOINT" ]; then
+            echo "::warning::Repository variable CONTACT_FORM_ENDPOINT is not set; the contact form will say it is not connected."
+          fi
+          if [ -z "$RECAPTCHA_SITE_KEY" ]; then
+            echo "::warning::Repository variable RECAPTCHA_SITE_KEY is not set; the Apps Script will reject messages."
+          fi
+
+      - name: Build with Jekyll
+        env:
+          JEKYLL_ENV: production
+        run: >-
+          bundle exec jekyll build
+          --config _config.yml,_config.ci.yml
+          --baseurl "${{ steps.pages.outputs.base_path }}"
+
+      - name: Set up Node.js (for Pagebreak)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Splits the blog and news lists into pages (data-pagebreak in the templates)
+      - name: Paginate with Pagebreak
+        run: npx --yes @pagebreak/cli@0.10.0 -s _site -o _site
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
