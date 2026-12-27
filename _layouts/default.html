@@ -3,6 +3,14 @@
 
 {% include head.html %}
 
+{%- comment -%} Live site only: see under_construction in _config.yml {%- endcomment -%}
+{%- if page.url == "/" and site.under_construction and jekyll.environment == "production" %}
+<body class="is-in">
+
+    {% bookshop under-construction %}
+
+</body>
+{%- else %}
 <body>
 
     {% include header.html %}
@@ -22,4 +30,5 @@
     <script src="/js/scripts.js"></script>
     <script src="/js/common.js"></script>
 </body>
+{%- endif %}
 </html>

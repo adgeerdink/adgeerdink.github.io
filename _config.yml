@@ -1,6 +1,11 @@
 title: Ad Geerdink
 url: "https://adgeerdink.nl"
 
+# While true, visitors of the live site see an "under construction" page instead of
+# the home page. Other pages stay reachable by direct link. Local builds
+# (npm start) always show the normal home page. Set to false to go live.
+under_construction: true
+
 # Switch parts of the site on or off.
 features:
   # Whole sections: when false, their pages, items and menu links are left out

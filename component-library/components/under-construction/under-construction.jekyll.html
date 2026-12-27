@@ -1,0 +1,20 @@
+{%- comment -%}
+  Temporary home page. Shown instead of the normal home page and its menu by
+  _layouts/default.html when `under_construction` in _config.yml is true AND the
+  site is built for publishing (JEKYLL_ENV=production). Never shown on localhost.
+{%- endcomment -%}
+{% assign c = "c-under-construction" %}
+<main class="{{c}}">
+  <div class="{{c}}__intro">
+    <h1 class="{{c}}__name">{{ site.data.general_settings.title }}</h1>
+    <p class="{{c}}__role">Oud-directeur van het Westfries Museum, spreker en schrijver</p>
+    <p class="{{c}}__message">Welkom! Ik werk nog aan mijn nieuwe website. Kom binnenkort nog eens kijken.</p>
+  </div>
+
+  {% if site.features.contact_form != false %}
+  <details class="{{c}}__contact">
+    <summary class="{{c}}__toggle c-button c-button--primary c-button--small">Neem contact op</summary>
+    {% bookshop contact-form form_title="Neem contact op" form_button_text="Versturen" %}
+  </details>
+  {% endif %}
+</main>

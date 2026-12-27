@@ -1,0 +1,68 @@
+/* Temporary home page while the site is under construction */
+.c-under-construction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 64px 20px;
+  text-align: center;
+
+  &__intro {
+    max-width: 640px;
+  }
+
+  &__name {
+    margin: 0 0 16px;
+    font-size: 64px;
+    line-height: 1.1;
+
+    @media only screen and (max-width: $mobile) {
+      font-size: 44px;
+    }
+  }
+
+  &__role {
+    margin: 0 0 40px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: $primary-color;
+  }
+
+  &__message {
+    margin: 0 0 40px;
+    font-size: 20px;
+    line-height: 1.6;
+  }
+
+  &__contact {
+    width: 100%;
+  }
+
+  &__toggle {
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $secondary-color;
+      outline-offset: 3px;
+    }
+  }
+
+  /* The button already says "Neem contact op", so the form needs no heading */
+  .c-contact-form__form-box {
+    padding-top: 40px;
+  }
+
+  .c-contact-form__contact-head {
+    display: none;
+  }
+
+  .c-contact-form__form {
+    margin-bottom: 0;
+  }
+}
