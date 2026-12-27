@@ -1,0 +1,51 @@
+{%- comment -%}
+  "Recente berichten": the newest blog posts and news items together, newest
+  first. Each source is included only when its feature is on in _config.yml
+  (features.blog / features.news); with both off the section is not shown.
+{%- endcomment -%}
+{% assign show_blog = true %}{% if site.features.blog == false %}{% assign show_blog = false %}{% endif %}
+{% assign show_news = true %}{% if site.features.news == false %}{% assign show_news = false %}{% endif %}
+
+{% assign recent_items = "" | split: "" %}
+{% if show_blog %}{% assign recent_items = recent_items | concat: site.posts %}{% endif %}
+{% if show_news and site.news %}{% assign recent_items = recent_items | concat: site.news %}{% endif %}
+{% assign recent_items = recent_items | sort: "date" | reverse %}
+
+{% if recent_items.size > 0 or include.show_posts != true %}
+<!-- begin blog -->
+<section class="section blog">
+  <div class="container">
+    <div class="row">
+      <div class="col col-12">
+        <div class="contaniner__inner animate">
+
+          <div class="section__info">
+            <div class="section__head">
+              <h2 class="section__title">{{ include.title }}</h2>
+              <div class="section__links">
+                {% if show_news %}<a class="section__link" href="{{ '/nieuws/' | relative_url }}">{% if show_blog %}Alle nieuws{% else %}Bekijk alles{% endif %} <ion-icon name="arrow-forward"></ion-icon></a>{% endif %}
+                {% if show_blog %}<a class="section__link" href="{{ '/blog/' | relative_url }}">{% if show_news %}Alle blogberichten{% else %}Bekijk alles{% endif %} <ion-icon name="arrow-forward"></ion-icon></a>{% endif %}
+              </div>
+            </div>
+            <div class="section__description">{{ include.description_html }} </div>
+          </div>
+
+          {% if include.show_posts %}
+          <div class="row">
+            {% for item in recent_items limit:3 %}
+              {% if item.collection == "news" %}
+                {% bookshop news-card item=item %}
+              {% else %}
+                {% bookshop blog-card post=item %}
+              {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- end blog -->
+{% endif %}

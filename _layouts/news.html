@@ -1,0 +1,118 @@
+---
+layout: default
+---
+{%- comment -%}
+  Layout for one news item (collections/_news). Front matter:
+    title, date, description   as for blog posts
+    image                      optional photo, e.g. /images/news/<name>.jpg
+    image_credit               photographer, shown under the photo, e.g. "Foto: Jan Jansen"
+    publisher                  shown as the author, e.g. "Noordhollands Dagblad"
+    publisher_logo             optional round icon, e.g. /images/publishers/nhd.png
+    external_url               optional link to the original article
+{%- endcomment -%}
+
+<div class="post-top">
+  <div class="container">
+    <div class="row">
+
+      {%if page.image %}
+      <div class="col col-6 col-d-12">
+        <div class="post-image">
+          <img loading="lazy" src="{{site.baseurl}}{{page.image}}" alt="{{page.title}}">
+        </div>
+        {% if page.image_credit or page.publisher %}
+        <p class="post-image__credit">
+          {{ page.image_credit }}{% if page.image_credit and page.publisher %} · {% endif %}{% if page.publisher %}bron: {% if page.external_url %}<a href="{{ page.external_url }}" target="_blank" rel="noopener">{{ page.publisher }}</a>{% else %}{{ page.publisher }}{% endif %}{% endif %}
+        </p>
+        {% endif %}
+      </div>
+      {%endif %}
+
+      <div class="col {% if page.image %}col-6{% else %}col-10 push-1 push-d-0{% endif %} col-d-12">
+        <div class="post__info">
+
+          <div class="post-tags">
+            <a href="{{ '/nieuws/' | relative_url }}" class="post-tags__tag">Nieuws</a>
+          </div>
+
+          <h1 class="post__title">{{ page.title | escape }}</h1>
+
+          <div class="post__meta">
+            {% bookshop_include publisher-icon item=page %}
+
+            <div class="post__meta-bottom">
+              <div class="post__author">{{ page.publisher | default: site.data.author.author_name }}</div>
+              <time class="post__date" datetime="{{ page.date | date_to_xmlschema }}">{% bookshop_include date-nl date=page.date %}</time>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- begin news item -->
+<div class="container animate">
+
+  <article class="post">
+
+    <div class="post__content">
+      {{ content }}
+
+      {% if page.external_url %}
+      <p class="news__source">
+        <a class="c-button c-button--primary c-button--small" href="{{ page.external_url }}" target="_blank" rel="noopener">
+          Lees het artikel{% if page.publisher %} bij {{ page.publisher }}{% endif %} <ion-icon name="open-outline"></ion-icon>
+        </a>
+      </p>
+      {% endif %}
+    </div>
+
+    {% include share.html %}
+
+  </article>
+</div>
+<!-- end news item -->
+
+<div class="container">
+  <div class="row">
+    <div class="col col-10 col-d-12 push-d-0 push-1">
+      {% include post-navigation.html %}
+    </div>
+  </div>
+</div>
+
+{% assign other_news = site.news | sort: "date" | reverse | where_exp: "item", "item.url != page.url" %}
+{% if other_news.size > 0 %}
+<!-- begin more news -->
+<div class="container">
+  <section class="related-posts is-related animate">
+    <div class="row">
+      <div class="col col-12">
+        <div class="container__inner">
+          <div class="section__info">
+            <div class="section__head">
+              <h2 class="section__title">Meer nieuws</h2>
+              <a class="section__link" href="{{ '/nieuws/' | relative_url }}">Bekijk alles <ion-icon name="arrow-forward"></ion-icon></a>
+            </div>
+          </div>
+          <div class="row">
+            {% for item in other_news limit:3 %}
+              {% bookshop news-card item=item %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- end more news -->
+{% endif %}
+
+{% bookshop
+  newsletter newsletter_title=site.data.newsletter.newsletter_title
+  newsletter_description=site.data.newsletter.newsletter_description
+  newsletter_identifier=site.data.newsletter.newsletter_identifier
+  newsletter_button=site.data.newsletter.newsletter_button
+%}

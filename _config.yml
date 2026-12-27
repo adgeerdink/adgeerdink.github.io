@@ -1,0 +1,95 @@
+title: Ad Geerdink
+
+# Switch parts of the site on or off.
+features:
+  # Whole sections: when false, their pages, items and menu links are left out
+  # of the site (see _plugins/feature_toggles.rb).
+  blog: true          # Blog posts: collections/_posts, /blog/
+  news: true          # News items: collections/_news, /nieuws/
+  # Blocks: when false, the block is not shown anywhere on the site.
+  newsletter: true    # Newsletter sign-up block on pages and below posts/news
+  testimonials: true  # "Tevreden klanten" slider on the home page
+  sharing: false      # Share buttons below blog posts and news items
+  contact_form: true  # Contact form on the home page
+
+# Contact form backend: a Google Apps Script web app (see google-apps-script/README.md).
+# Leave these empty here. On GitHub they are filled in from the repository
+# variables CONTACT_FORM_ENDPOINT and RECAPTCHA_SITE_KEY (.github/workflows/pages.yml);
+# locally from _config.local.yml (copy _config.local.example.yml).
+# The address that receives the messages and the reCAPTCHA secret are Script
+# Properties in the Apps Script, never in this repository.
+contact_form:
+  endpoint: ""            # Web app URL, ends in /exec
+  recaptcha_site_key: ""  # reCAPTCHA v3 site key
+
+plugins:
+  - jekyll-bookshop
+  - jekyll-sitemap
+  - jekyll/tagging
+
+# Multiple bookshops can be used on one website,
+# or different production / staging locations.
+bookshop_locations:
+  - component-library
+
+# {% bookshop_scss %} (jekyll-bookshop gem) generates Sass @import rules that
+# can't be changed from this site, so silence that one deprecation.
+sass:
+  silence_deprecations:
+    - import
+
+exclude:
+  - postcss.config.js
+  - node_modules
+  - component-library
+  - README.md
+  - LICENSE
+  - package.json
+  - foto-toestemming.xlsx
+  - google-apps-script
+
+collections_dir: 'collections'
+
+collections:
+  pages:
+    output: true
+    permalink: /:slug/
+  projects:
+    output: true
+    permalink: /project/:slug/
+  testimonials:
+    output: false
+  posts:
+    output: true
+    permalink: /blog/:slug/
+  news:
+    output: true
+    permalink: /nieuws/:slug/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      type: pages
+      path: _pages/index.html
+    values:
+      permalink: /
+  - scope:
+      type: projects
+    values:
+      layout: project
+  - scope:
+      type: posts
+    values:
+      layout: post
+  - scope:
+      type: news
+    values:
+      layout: news
+
+# Tags
+tag_page_dir: tag
+tag_page_layout: tag_page
+tag_permalink_style: pretty

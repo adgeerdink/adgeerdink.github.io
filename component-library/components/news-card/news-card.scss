@@ -1,0 +1,60 @@
+/* News card: reuses .c-blog-card; these rules only cover the publisher icon,
+   which is also used on the news item page (see shared/jekyll/publisher-icon). */
+.publisher-icon {
+  flex-shrink: 0;
+
+  &__initial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 18px;
+    font-weight: 700;
+    color: $white;
+    background: linear-gradient(90deg, $primary-color 0%, $secondary-color 167%);
+  }
+
+  /* Logos should be shown whole, not cropped like a photo */
+  &--logo {
+    background-color: $white;
+
+    img {
+      padding: 6px;
+      object-fit: contain !important;
+      border-radius: 0 !important;
+    }
+  }
+}
+
+.c-blog-card--news .c-blog-card__tag {
+  cursor: default;
+}
+
+/* "Lees het artikel bij …" button on a news item page */
+.news__source {
+  margin-top: 32px;
+
+  ion-icon {
+    margin-left: 6px;
+    vertical-align: -2px;
+  }
+}
+
+/* Photo credit under the image on a news item page */
+.post-image__credit {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba($text-color, .65);
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  /* .post-image gets a 40px bottom margin at this width; keep the credit close */
+  @media only screen and (max-width: $desktop) {
+    margin: -32px 0 32px;
+  }
+}

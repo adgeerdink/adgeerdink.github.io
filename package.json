@@ -1,0 +1,12 @@
+{
+  "name": "adgeerdink.github.io",
+  "private": true,
+  "description": "Personal website of Ad Geerdink",
+  "scripts": {
+    "jekyll:install": "bundle config set --local path 'vendor/bundle' && bundle install",
+    "build": "bundle exec jekyll build --config \"_config.yml$([ -f _config.local.yml ] && echo ,_config.local.yml)\"",
+    "start": "bundle exec jekyll serve --config \"_config.yml$([ -f _config.local.yml ] && echo ,_config.local.yml)\" --port 6060 --trace --unpublished"
+  },
+  "author": "Ad Geerdink",
+  "license": "MIT"
+}

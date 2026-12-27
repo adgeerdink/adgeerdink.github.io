@@ -1,0 +1,7 @@
+{%- comment -%}
+  Dutch short date, e.g. "13 nov 2018". Jekyll's date_to_string only knows English month names.
+  Usage: {% bookshop_include date-nl date=post.date %}
+{%- endcomment -%}
+{%- assign nl_months = "jan,feb,mrt,apr,mei,jun,jul,aug,sep,okt,nov,dec" | split: "," -%}
+{%- assign nl_month_index = include.date | date: "%-m" | minus: 1 -%}
+{{- include.date | date: "%-d" }} {{ nl_months[nl_month_index] }} {{ include.date | date: "%Y" -}}

@@ -1,0 +1,18 @@
+# Leave logo_image empty to show the site title (general_settings.yml) as a text logo.
+# To use an image instead, set it, for example: logo_image: '/images/my-logo.svg'
+logo_image:
+
+menu__settings:
+  menu__items:
+    - title: 'Home'
+      url: '/'
+    - title: 'Projecten'
+      url: '/projects/'
+    - title: 'Nieuws'
+      url: '/nieuws/'
+      feature: news   # hidden when features.news is false in _config.yml
+    - title: 'Blog'
+      url: '/blog/'
+      feature: blog   # hidden when features.blog is false in _config.yml
+    - title: 'Over mij'
+      url: '/about/'

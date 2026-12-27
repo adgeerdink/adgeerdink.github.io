@@ -1,0 +1,37 @@
+# --- Private working files -------------------------------------------------
+# Photo-permission tracker for the news images (not part of the website)
+foto-toestemming.xlsx
+# Lock files Excel/Word create while a document is open
+~$*
+
+# --- Local and generated settings -------------------------------------------
+# Personal contact form settings for local testing (template: _config.local.example.yml)
+_config.local.yml
+# Written by the GitHub Actions build from repository variables
+_config.ci.yml
+
+# --- Jekyll build output and caches -----------------------------------------
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# --- Dependencies (reinstall with npm run jekyll:install) ---------------------
+node_modules/
+vendor/
+.bundle/
+
+# --- Operating system and editor files ---------------------------------------
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# --- Logs and local secrets -------------------------------------------------
+*.log
+.env
+.env.*
+
+# --- Claude Code personal settings (shared settings.json stays tracked) ------
+.claude/settings.local.json

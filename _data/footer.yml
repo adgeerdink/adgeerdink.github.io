@@ -1,0 +1,19 @@
+footer_menu__settings:
+  menu__items:
+    - title: 'Home'
+      url: '/'
+    - title: 'Projecten'
+      url: '/projects/'
+    - title: 'Over mij'
+      url: '/about/'
+    - title: 'Nieuws'
+      url: '/nieuws/'
+      feature: news
+    - title: 'Blog'
+      url: '/blog/'
+      feature: blog
+
+# Shown after "<build year> ©" in the footer (see _includes/footer.html)
+copyright_text_html: >-
+  <a href="/">Ad Geerdink</a> · Webdesign door
+  <a href="https://daangeerdink.nl/" target="_blank" rel="noopener">Daan Geerdink</a>

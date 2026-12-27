@@ -1,0 +1,7 @@
+/* Room for two "view all" links (news and blog) next to the section title */
+.blog .section__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 24px;
+}

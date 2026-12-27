@@ -1,0 +1,15 @@
+{%- comment -%}
+  Google Analytics 4 (gtag.js). Loaded from head.html, only on the published site
+  (JEKYLL_ENV=production, as set by the GitHub workflow) and only when a
+  measurement ID is set in _data/general_settings.yml (google-analytics: G-XXXXXXXXXX).
+  No consent mechanism yet: see "Google Analytics (optional)" in README.md.
+{%- endcomment -%}
+{%- assign ga_id = site.data.general_settings.google-analytics | strip -%}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id | url_encode }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', {{ ga_id | jsonify }});
+</script>

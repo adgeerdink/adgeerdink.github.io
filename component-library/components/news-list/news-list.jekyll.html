@@ -1,0 +1,12 @@
+{% if include.show_news and site.features.news != false %}
+<div class="container animate">
+  <div class="row" data-pagebreak="6">
+    {% assign news_items = site.news | sort: "date" | reverse %}
+    {% for item in news_items %}
+      {% bookshop news-card item=item %}
+    {% endfor %}
+  </div>
+</div>
+
+{% bookshop_include pagination %}
+{% endif %}

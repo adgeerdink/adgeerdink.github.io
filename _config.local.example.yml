@@ -1,0 +1,9 @@
+# Local settings for testing the contact form on your own computer.
+#
+# Copy this file to _config.local.yml (which git ignores) and fill in the values.
+# `npm start` and `npm run build` load _config.local.yml automatically when it exists.
+# On GitHub the same values come from repository variables (see .github/workflows/pages.yml).
+
+contact_form:
+  endpoint: ""            # Apps Script web app URL, ends in /exec
+  recaptcha_site_key: ""  # reCAPTCHA v3 site key (the key must allow the domain "localhost")
