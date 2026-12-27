@@ -3,8 +3,8 @@
   first. Each source is included only when its feature is on in _config.yml
   (features.blog / features.news); with both off the section is not shown.
 {%- endcomment -%}
-{% assign show_blog = true %}{% if site.features.blog == false %}{% assign show_blog = false %}{% endif %}
-{% assign show_news = true %}{% if site.features.news == false %}{% assign show_news = false %}{% endif %}
+{% assign show_blog = true %}{% unless site.available.blog %}{% assign show_blog = false %}{% endunless %}
+{% assign show_news = true %}{% unless site.available.news %}{% assign show_news = false %}{% endunless %}
 
 {% assign recent_items = "" | split: "" %}
 {% if show_blog %}{% assign recent_items = recent_items | concat: site.posts %}{% endif %}
@@ -24,7 +24,7 @@
               <h2 class="section__title">{{ include.title }}</h2>
               <div class="section__links">
                 {% if show_news %}<a class="section__link" href="{{ '/nieuws/' | relative_url }}">{% if show_blog %}Alle nieuws{% else %}Bekijk alles{% endif %} <ion-icon name="arrow-forward"></ion-icon></a>{% endif %}
-                {% if show_blog %}<a class="section__link" href="{{ '/blog/' | relative_url }}">{% if show_news %}Alle blogberichten{% else %}Bekijk alles{% endif %} <ion-icon name="arrow-forward"></ion-icon></a>{% endif %}
+                {% if show_blog %}<a class="section__link" href="{{ '/blog/' | relative_url }}">{% if show_news %}Alle verhalen{% else %}Bekijk alles{% endif %} <ion-icon name="arrow-forward"></ion-icon></a>{% endif %}
               </div>
             </div>
             <div class="section__description">{{ include.description_html }} </div>

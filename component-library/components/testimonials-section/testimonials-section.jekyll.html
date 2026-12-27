@@ -1,5 +1,5 @@
-{%- comment -%} Hidden when features.testimonials is false in _config.yml (home page slider) {%- endcomment -%}
-{% if site.features.testimonials != false %}
+{%- comment -%} Hidden when features.testimonials is false or there are no quotes yet {%- endcomment -%}
+{% if site.available.testimonials %}
 <!-- begin testimonials -->
 <section class="section testimonials animate">
   <div class="container">

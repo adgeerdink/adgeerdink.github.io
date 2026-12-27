@@ -1,0 +1,82 @@
+/*
+ * Sinterklaas: pages with `theme: sinterklaas` and stories tagged "sinterklaas"
+ * get their own colours. Provisional: the final look follows from the chosen design.
+ */
+.theme-sinterklaas {
+  $red: #4a0d14;
+  $red-light: #651620;
+  $gold: #f3c766;
+  $cream: #fff3e2;
+
+  color: $cream;
+  background-color: $red;
+
+  h1, h2, h3, h4,
+  a,
+  .c-header,
+  .section__title,
+  .post__title,
+  .c-page-heading__title {
+    color: $cream;
+  }
+
+  .c-page-heading__title,
+  .c-cta-banner__title {
+    color: $gold;
+  }
+
+  .c-header,
+  .c-header__nav {
+    background: $red;
+  }
+
+  .c-header__button,
+  .c-button--primary,
+  .c-button--secondary {
+    color: $red;
+    background: $gold;
+
+    &::before {
+      content: none;
+    }
+
+    &:hover {
+      color: $red !important;
+      background: $cream;
+    }
+  }
+
+  .c-cta-banner {
+    background: $red-light;
+  }
+
+  .post__navigation a {
+    background: $red-light;
+  }
+
+  .footer {
+    background: #2e070c;
+  }
+
+  /* White cards keep dark text */
+  .c-blog-card,
+  .article__content,
+  .c-subscribe__thanks {
+    h2, h3, a, p, span, div {
+      color: $red;
+    }
+
+    .c-blog-card__tag {
+      color: $cream;
+    }
+  }
+
+  .post-tags__tag {
+    color: $red;
+    background: $gold;
+  }
+
+  blockquote {
+    border-color: $gold;
+  }
+}

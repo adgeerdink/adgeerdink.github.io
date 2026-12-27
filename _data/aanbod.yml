@@ -1,0 +1,35 @@
+# The subheadings of the Aanbod page. Leave `text` empty to show "[tekst volgt]"
+# in local builds; on the live site an empty text is left out.
+# `subject` is filled in on the contact form.
+services:
+  - id: lezingen
+    title: Lezingen
+    text:
+    button: Vraag een lezing aan
+    subject: Aanvraag lezing
+    image: /images/paintings/details/kaars.jpg
+  - id: cursus
+    title: Cursus
+    text:
+    button: Vraag naar een cursus
+    subject: Vraag over een cursus
+    image: /images/paintings/details/tulpen.jpg
+  - id: dagvoorzitter
+    title: Dagvoorzitter
+    text:
+    button: Vraag Ad als dagvoorzitter
+    subject: Aanvraag dagvoorzitter
+    image: /images/paintings/details/muzikanten.jpg
+    image_position: 50% 25%
+
+open_question:
+  id: open-vraag
+  title: Open vraag
+  lead: Een historische gebeurtenis, een historisch figuur of een historische plek. Vertel wat je bezighoudt, dan maken we er samen iets bijzonders van.
+  text:
+  button: Leg je vraag voor
+  subject: Open vraag
+  image: /images/paintings/winterlandschap.jpg
+  # Earlier collaborations as inspiration. Shown as soon as there is at least one:
+  # - {title: "...", text: "...", image: /images/...jpg, url: /door-de-jaren-heen/...}
+  examples: []

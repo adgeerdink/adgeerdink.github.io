@@ -105,7 +105,7 @@
 		border-radius: 8px;
 		background: $background-color-alt;
 
-		&--error {
+		&.is-error {
 			color: #8a1f14;
 			background: #fdecea;
 		}

@@ -4,15 +4,41 @@ This repository holds the source of the personal website of Ad Geerdink: news, b
 
 ## Structure
 
-- `_config.yml`: Jekyll configuration, including the `features` switches (blog, news, newsletter, testimonials, sharing, contact form)
-- `_data/`: site settings, navigation, footer and author details
+- `_config.yml`: Jekyll configuration, including the `features` switches and the season
+- `_data/`: menu, footer, texts of Aanbod and expertise, seasons, categories, newsletter
 - `_includes/`, `_layouts/`: page templates
-- `_plugins/`: site plugins (switching the blog and news sections on or off)
-- `collections/`: content (`_pages`, `_posts`, `_news`, `_projects`, `_testimonials`)
+- `_plugins/`: hides sections that are switched off or empty, and example items on the live site
+- `collections/`: content, see below
 - `component-library/`: page components (HTML templates and SCSS) used through the Bookshop Jekyll plugin
-- `assets/`, `images/`, `js/`: stylesheets, images and scripts
-- `google-apps-script/`: the contact form backend (runs in Google Apps Script, not part of the website build)
+- `assets/`, `images/`, `js/`, `video/`: stylesheets, images, scripts and the banner video
+- `google-apps-script/`: backends of the contact form and the newsletter (not part of the website build)
 - `.github/workflows/pages.yml`: builds and publishes the site to GitHub Pages
+
+## Adding content
+
+Copy an example item, change it, and remove the line `example: true`. Items with that line only show up in local builds. A section without real items stays hidden on the live site, including its menu links.
+
+| What | Where | Notes |
+|---|---|---|
+| Story | `collections/_posts` | The tag `sinterklaas` gives it the Sinterklaas look |
+| News about Ad | `collections/_news` | |
+| Event | `collections/_agenda` | Disappears by itself after the last day |
+| "Door de jaren heen" | `collections/_portfolio` | `category` from `_data/categories.yml` |
+| Painting | `collections/_paintings` | See below |
+| Book | `collections/_publications` | Also set `features.publications: true` |
+| Quote from a client | `collections/_testimonials` | |
+| Lezingen, Cursus, Dagvoorzitter, Open vraag | `_data/aanbod.yml` | |
+| Areas of expertise | `_data/expertise.yml` | |
+
+**Painting up close.** Prepare the two image sizes with `sh bin/prepare-painting.sh scan.jpg name` (needs ImageMagick); it prints the width and height to fill in. Each close-up in `details` has an `area: [left, top, width, height]` in percentages of the painting. Always fill in `source`. To show one close-up inside a story:
+
+```liquid
+{% include painting-detail.html painting="sint-nicolaasfeest" detail=1 %}
+```
+
+**Seasons.** The home page follows the calendar in `_data/seasons.yml`. Preview another season with `/?seizoen=lente`.
+
+**Banner video.** Replace `video/banner.mp4` and `video/banner-poster.jpg`. Keep the video short, without sound and preferably under 5 MB.
 
 ## Develop locally
 
@@ -47,12 +73,13 @@ The workflow in `.github/workflows/pages.yml` builds the site on every push to `
 One-time setup on GitHub:
 
 1. **Settings > Pages > Build and deployment > Source**: choose **GitHub Actions**.
-2. **Settings > Secrets and variables > Actions > Variables**: add two repository variables for the contact form:
+2. **Settings > Secrets and variables > Actions > Variables**: add the repository variables for the forms:
 
    | Variable | Value |
    |---|---|
    | `CONTACT_FORM_ENDPOINT` | Apps Script web app URL (ends in `/exec`) |
    | `RECAPTCHA_SITE_KEY` | reCAPTCHA v3 site key |
+   | `NEWSLETTER_ENDPOINT` | Newsletter web app URL (see `google-apps-script/newsletter/README.md`) |
 
    These keep the values out of the repository. They are not secret: the published pages contain them, because the browser needs them to send the form. Ad's email address and the reCAPTCHA secret key are Script Properties in the Apps Script (see `google-apps-script/README.md`).
 

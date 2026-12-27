@@ -1,0 +1,68 @@
+/* Upcoming events */
+.c-agenda {
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(28px, 3.4vw, 40px);
+  }
+
+  &__more {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  &__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    align-items: center;
+    padding: 28px 0;
+    border-top: 1px solid $border-color;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__date {
+    flex: 0 0 150px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    span {
+      display: block;
+      font-weight: 400;
+    }
+  }
+
+  &__info {
+    flex: 1 1 300px;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: 26px;
+  }
+
+  &__meta,
+  &__description,
+  &__empty {
+    margin: 6px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  &__empty a {
+    text-decoration: underline;
+  }
+}

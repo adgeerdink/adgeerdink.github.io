@@ -1,0 +1,19 @@
+{%- comment -%} Latest news items, on the Over mij page {%- endcomment -%}
+{% if site.available.news %}
+{% assign news_items = site.news | sort: "date" | reverse %}
+<section class="section">
+  <div class="container">
+    <div class="section__info">
+      <div class="section__head">
+        <h2 class="section__title">{{ include.title }}</h2>
+        <a class="section__link" href="{{ '/nieuws/' | relative_url }}">Al het nieuws</a>
+      </div>
+    </div>
+    <div class="row">
+      {% for item in news_items limit:include.limit %}
+        {% bookshop news-card item=item %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

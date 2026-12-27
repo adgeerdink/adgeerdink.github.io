@@ -36,5 +36,21 @@
   <script defer nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
 
+  {% if site.available.blog %}<link rel="alternate" type="application/rss+xml" title="{{ site.data.general_settings.title }}: verhalen" href="{{ '/feed.xml' | relative_url }}">{% endif %}
   <link rel="stylesheet" href="/assets/main.css">
+  {%- if site.season == "auto" or site.season == nil %}
+  {%- comment -%} Runs before the page is drawn, so the season never visibly changes {%- endcomment %}
+  <script>
+    (function () {
+      var seasons = [{% for s in site.data.seasons %}['{{ s.id }}', '{{ s.from }}']{% unless forloop.last %}, {% endunless %}{% endfor %}];
+      var d = new Date(), today = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      seasons.sort(function (a, b) { return a[1] < b[1] ? -1 : 1; });
+      var season = seasons[seasons.length - 1][0];
+      seasons.forEach(function (s) { if (s[1] <= today) season = s[0]; });
+      var asked = /[?&]seizoen=([a-z]+)/.exec(location.search);
+      if (asked && seasons.some(function (s) { return s[0] === asked[1]; })) season = asked[1];
+      document.documentElement.setAttribute('data-season', season);
+    })();
+  </script>
+  {%- endif %}
 </head>

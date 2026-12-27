@@ -1,0 +1,66 @@
+/* Overview of paintings */
+.c-paintings {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 112px;
+  columns: 2;
+  column-gap: 32px;
+
+  &__item {
+    display: block;
+    margin-bottom: 56px;
+    break-inside: avoid;
+  }
+
+  &__item img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  &__title,
+  &__meta {
+    display: block;
+  }
+
+  &__title {
+    margin-top: 16px;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+  }
+
+  &__meta {
+    font-size: 17px;
+  }
+
+  @media only screen and (max-width: $tablet) {
+    columns: 1;
+  }
+}
+
+/* Other paintings, below the viewer */
+.c-painting-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 24px auto 0;
+  padding: 0 20px;
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  span {
+    display: block;
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+}

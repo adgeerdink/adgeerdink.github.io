@@ -1,0 +1,22 @@
+{%- comment -%} Areas of expertise. Texts: _data/expertise.yml {%- endcomment -%}
+{% assign c = "c-expertise" %}
+{% capture placeholder %}{% if jekyll.environment != "production" %}[tekst volgt]{% endif %}{% endcapture %}
+<section class="{{c}} section" id="expertise">
+  <div class="container">
+    <h2 class="{{c}}__heading">{{ include.title }}</h2>
+    <div class="{{c}}__grid">
+      {% for area in site.data.expertise %}
+      <article class="{{c}}__item">
+        {% if area.image %}<div class="{{c}}__image"><img loading="lazy" src="{{ area.image | relative_url }}" alt=""></div>{% endif %}
+        <h3 class="{{c}}__title">{{ area.title }}</h3>
+        <div class="{{c}}__text">{{ area.text | default: placeholder | markdownify }}</div>
+        {% if area.topics.size > 0 %}
+        <ul class="{{c}}__topics list-reset">
+          {% for topic in area.topics %}<li>{% if topic.url %}<a href="{{ topic.url | relative_url }}">{{ topic.title }}</a>{% else %}{{ topic.title }}{% endif %}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -2,17 +2,20 @@
 # To use an image instead, set it, for example: logo_image: '/images/my-logo.svg'
 logo_image:
 
-menu__settings:
-  menu__items:
-    - title: 'Home'
-      url: '/'
-    - title: 'Projecten'
-      url: '/projects/'
-    - title: 'Nieuws'
-      url: '/nieuws/'
-      feature: news   # hidden when features.news is false in _config.yml
-    - title: 'Blog'
-      url: '/blog/'
-      feature: blog   # hidden when features.blog is false in _config.yml
-    - title: 'Over mij'
-      url: '/about/'
+# Main menu. Keep it short: the pages behind it lead to everything else.
+# `under` lists the addresses for which the item is marked as the current one.
+menu__items:
+  - title: Ontdek
+    url: /ontdek/
+    under: [/ontdek/, /blog/, /schilderijen/, /sinterklaas/, /door-de-jaren-heen/, /tag/]
+  - title: Aanbod
+    url: /aanbod/
+    under: [/aanbod/, /agenda/]
+  - title: Over mij
+    url: /about/
+    under: [/about/, /nieuws/, /publicaties/]
+
+menu__button:
+  title: Neem contact op
+  url: /contact/
+  feature: contact_form

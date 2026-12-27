@@ -1,0 +1,29 @@
+{%- comment -%}
+  A close-up of a painting, cut out by the browser from the large image, with a
+  small map that shows where it is and the source below it. Links to the viewer.
+  In a story:  {% include painting-detail.html painting="sint-nicolaasfeest" detail=1 %}
+  painting = file name in collections/_paintings, detail = 1 for the first close-up.
+{%- endcomment -%}
+{%- assign pd_slug = include.painting -%}
+{%- assign pd = site.paintings | where: "slug", pd_slug | first -%}
+{%- assign pd_index = include.detail | minus: 1 -%}
+{%- assign pd_detail = pd.details[pd_index] -%}
+{%- if pd_detail -%}
+{%- assign ax = pd_detail.area[0] | times: 1.0 -%}{%- assign ay = pd_detail.area[1] | times: 1.0 -%}
+{%- assign aw = pd_detail.area[2] | times: 1.0 -%}{%- assign ah = pd_detail.area[3] | times: 1.0 -%}
+{%- assign ratio_w = aw | times: pd.width -%}{%- assign ratio_h = ah | times: pd.height -%}
+{%- assign crop_width = 10000.0 | divided_by: aw | round: 3 -%}
+{%- assign crop_left = ax | divided_by: aw | times: -100 | round: 3 -%}
+{%- assign crop_top = ay | divided_by: ah | times: -100 | round: 3 -%}
+<figure class="c-painting-detail{% if include.compact %} c-painting-detail--compact{% endif %}">
+<a class="c-painting-detail__link" href="{{ pd.url | relative_url }}#detail-{{ include.detail }}" aria-label="{{ pd_detail.title }}: bekijk in het schilderij" style="aspect-ratio: {{ ratio_w | round }} / {{ ratio_h | round }}{% if include.compact %}; aspect-ratio: 1{% endif %}">
+{%- if include.compact -%}
+<img loading="lazy" src="{{ pd.image | relative_url }}" alt="" style="position: absolute; max-width: none; border-radius: 0; {% if ratio_w > ratio_h %}height: {{ 10000.0 | divided_by: ah | round: 3 }}%; width: auto; top: {{ crop_top }}%; left: 50%; transform: translateX(-{{ aw | divided_by: 2 | plus: ax | round: 3 }}%){% else %}width: {{ crop_width }}%; height: auto; left: {{ crop_left }}%; top: 50%; transform: translateY(-{{ ah | divided_by: 2 | plus: ay | round: 3 }}%){% endif %}{% if pd.brightness %}; filter: brightness({{ pd.brightness }}){% endif %}">
+{%- else -%}
+<img class="c-painting-detail__crop" loading="lazy" src="{{ pd.image_large | default: pd.image | relative_url }}" alt="{{ pd_detail.title }}, detail uit {{ pd.title }}" style="width: {{ crop_width }}%; left: {{ crop_left }}%; top: {{ crop_top }}%{% if pd.brightness %}; filter: brightness({{ pd.brightness }}){% endif %}">
+<span class="c-painting-detail__locator" aria-hidden="true"><img loading="lazy" src="{{ pd.image | relative_url }}" alt=""><span style="left: {{ ax }}%; top: {{ ay }}%; width: {{ aw }}%; height: {{ ah }}%"></span></span>
+{%- endif -%}
+</a>
+<figcaption>{% if include.compact %}{{ pd_detail.title }}{% else %}<strong>{{ pd_detail.title }}</strong>{{ pd_detail.text }}<small>Detail uit: {% bookshop_include painting-source painting=pd %}</small>{% endif %}</figcaption>
+</figure>
+{%- endif -%}

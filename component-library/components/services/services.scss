@@ -1,0 +1,102 @@
+/* Aanbod */
+.c-services {
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 112px;
+
+  &__item {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 72px;
+    align-items: center;
+    scroll-margin-top: 110px;
+
+    &:nth-child(even) .c-services__image {
+      order: 2;
+    }
+  }
+
+  &__image {
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    border-radius: $global-radius;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__title {
+    margin: 0 0 16px;
+    font-size: clamp(32px, 4.2vw, 52px);
+  }
+
+  &__text {
+    margin-bottom: 28px;
+  }
+
+  &__open {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 640px;
+    overflow: hidden;
+    color: $white;
+    background: #14130f;
+    scroll-margin-top: 80px;
+  }
+
+  &__open-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .38;
+  }
+
+  &__open-body {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+  }
+
+  &__open-title {
+    margin: 0 0 20px;
+    font-size: clamp(38px, 5.4vw, 68px);
+    color: $white;
+  }
+
+  &__open-lead {
+    max-width: 30em;
+    margin: 0 0 32px;
+    font-size: clamp(20px, 2vw, 25px);
+    line-height: 1.5;
+  }
+
+  &__examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 32px;
+  }
+
+  @media only screen and (max-width: $tablet) {
+    gap: 64px;
+    padding-bottom: 80px;
+
+    &__item {
+      grid-template-columns: minmax(0, 1fr);
+
+      &:nth-child(even) .c-services__image {
+        order: 0;
+      }
+    }
+  }
+}

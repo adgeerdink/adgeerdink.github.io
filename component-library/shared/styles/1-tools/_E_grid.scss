@@ -11,31 +11,9 @@ $mq: ( $mobile:$columns, $tablet:$columns, $desktop:$columns );
 
 .container {
   max-width: $container-base-width;
-  padding-left: $container-offset;
-  padding-right: $container-offset;
+  padding-left: ($container-offset * 2);
+  padding-right: ($container-offset * 2);
   margin: 0 auto;
-
-  @media only screen and (max-width: 1300px) {
-    max-width: 1100px;
-  }
-
-  @media only screen and (max-width: 1130px) {
-    max-width: 1000px;
-  }
-
-  @media only screen and (max-width: $desktop) {
-    max-width: 760px;
-  }
-
-  @media only screen and (max-width: $tablet) {
-    max-width: 560px;
-  }
-
-  @media only screen and (max-width: $mobile) {
-    max-width: 480px;
-    padding-left: ($container-offset * 2);
-    padding-right: ($container-offset * 2);
-  }
 }
 
 .row {

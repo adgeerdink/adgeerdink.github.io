@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- comment -%} One item of "Door de jaren heen" (collections/_portfolio) {%- endcomment -%}
+{% assign category = site.data.categories | where: "id", page.category | first %}
+{% capture meta %}{{ category.title }}{% if page.location %} in {{ page.location }}{% endif %}, {% bookshop_include date-nl date=page.date %}{% endcapture %}
+{% bookshop page-heading title=page.title description=meta %}
+{% if page.image %}{% bookshop page-image image=page.image image_alt=page.image_alt %}{% endif %}
+<div class="container">
+  <article class="post">
+    <div class="post__content">
+      {{ content }}
+      {% if page.external_url %}<p><a class="c-button c-button--primary c-button--small" href="{{ page.external_url }}" target="_blank" rel="noopener">Meer informatie</a></p>{% endif %}
+      <p><a href="{{ '/door-de-jaren-heen/' | relative_url }}">Terug naar het overzicht</a></p>
+    </div>
+  </article>
+</div>

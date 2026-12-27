@@ -1,24 +1,21 @@
 <!-- begin footer -->
 <footer class="footer">
-  <div class="container">
-    <div class="row">
-      <div class="col col-12">
-
-        {% bookshop_include social-link %}
-
-        <ul class="footer_nav list-reset">
-          {% for item in site.data.footer.footer_menu__settings.menu__items %}
-          {% if item.feature and site.features[item.feature] == false %}{% continue %}{% endif %}
-          <li class="footer_nav__item">
-            <a href="{{ item.url | relative_url }}" class="footer_nav__link">{{ item.title }}</a>
-          </li>
+  <div class="footer__inner">
+    {% bookshop_include social-link %}
+    <nav class="footer__groups" aria-label="Alle onderdelen">
+      {% for group in site.data.footer.groups %}
+      <div>
+        <h2 class="footer__title">{{ group.title }}</h2>
+        <ul class="list-reset">
+          {% for item in group.items %}
+          {% if item.feature and site.available[item.feature] != true %}{% continue %}{% endif %}
+          <li><a class="footer__link" href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
           {% endfor %}
         </ul>
-
-        <div class="copyright"><p>{{ site.time | date: "%Y" }} &copy; {{ site.data.footer.copyright_text_html }}</p></div>
-
       </div>
-    </div>
+      {% endfor %}
+    </nav>
+    <div class="copyright"><p>{{ site.time | date: "%Y" }} &copy; {{ site.data.footer.copyright_text_html }}</p></div>
   </div>
 </footer>
 <!-- end footer -->

@@ -1,0 +1,69 @@
+/* Painting of the season on the home page */
+.c-season {
+  display: none;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  color: $white;
+  background: var(--season-tint);
+
+  &__image {
+    display: block;
+    min-height: 640px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 64px clamp(20px, 5vw, 72px);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.08;
+    color: $white;
+    text-wrap: balance;
+  }
+
+  &__details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+
+  &__source {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba($white, .8);
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  @media only screen and (max-width: $desktop) {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__image {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+  }
+}
+
+@each $season in lente, zomer, herfst, sinterklaas, winter {
+  html[data-season="#{$season}"] .c-season[data-season-panel="#{$season}"] {
+    display: grid;
+  }
+}

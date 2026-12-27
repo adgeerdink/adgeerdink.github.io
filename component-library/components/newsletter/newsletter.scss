@@ -1,104 +1,102 @@
-/* Newsletter */
-
-.c-subscribe { $c: &;
+/* Newsletter sign-up */
+.c-subscribe {
 	&__inner {
-		max-width: 580px;
+		max-width: 620px;
 		margin: 0 auto;
-	}
-
-	&__info {
-		margin-bottom: 44px;
+		padding: 0 20px;
 		text-align: center;
-
-		@media only screen and (max-width: $mobile) {
-			#{$c}__title {
-				margin-bottom: 12px;
-				font-size: 36px;
-			}
-
-			#{$c}__subtitle {
-				#ityped {
-					font-size: 16px;
-				}
-			}
-		}
 	}
 
 	&__title {
-		display: inline-block;
-		margin-bottom: 24px;
-		font-size: 58px;
-		line-height: 1.2;
+		margin: 0 0 14px;
+		font-size: clamp(30px, 4vw, 46px);
+		text-wrap: balance;
 	}
 
 	&__subtitle {
-		margin: 0 auto;
-		max-width: 480px;
-		font-size: 24px;
-		font-weight: 700;
-		line-height: 1.2;
+		margin: 0 0 32px;
+		font-size: 19px;
+		line-height: 1.5;
 	}
 
-	&__form {
+	&__row {
 		display: flex;
-		flex-direction: column;
-		align-items: center;
-		max-width: 480px;
-		margin: 0 auto;
+		flex-wrap: wrap;
+		gap: 12px;
 	}
 
-	&__form-email {
-		flex-grow: 1;
-		width: 100%;
-		padding: 24px;
-		margin-bottom: 20px;
-		font-size: 18px;
-		font-weight: 500;
-		text-align: center;
-		border: none;
-		border-radius: 16px;
-		border: 1px solid transparent;
-		outline: 0;
+	&__email {
+		flex: 1 1 240px;
+		min-height: 54px;
+		padding: 0 20px;
+		font: inherit;
+		font-size: 17px;
 		color: $text-color;
 		background: $background-color-alt;
-		box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.07);
-		transition: $global-transition;
-
-		&::placeholder {
-			font-weight: 500;
-			color: $text-color;
-			opacity: 0.4;
-		}
+		border: 1px solid $border-color;
+		border-radius: 16px;
 
 		&:focus {
-			border: 1px solid $primary-color;
-			box-shadow: 0px 4px 10px rgba($primary-color, 0.25);
+			outline: 2px solid $primary-color;
+			outline-offset: 1px;
 		}
 	}
-}
 
-.ityped-cursor {
-	font-weight: 400;
-	animation: blink 0.4s infinite;
-	animation-direction: alternate;
-}
-
-@keyframes blink {
-	0%, to {
-		color: transparent;
+	&__form.is-validated &__email:invalid {
+		border-color: #c0392b;
 	}
 
-	100% {
-		color: $primary-color;
-	}
-}
-
-@-webkit-keyframes blink {
-	0%, to {
-		color: transparent;
+	&__row .c-button {
+		flex: 0 0 auto;
 	}
 
-	100% {
-		color: $primary-color;
+	&__hp {
+		position: absolute;
+		left: -9999px;
+	}
+
+	&__notice {
+		margin: 18px 0 0;
+		font-size: 14px;
+		line-height: 1.5;
+		opacity: .8;
+
+		a {
+			color: inherit;
+			text-decoration: underline;
+		}
+	}
+
+	&__status {
+		margin-top: 18px;
+		padding: 12px 18px;
+		font-size: 16px;
+		border-radius: 8px;
+
+		&.is-error {
+			color: #8a1f14;
+			background: #fdecea;
+		}
+
+		&[hidden] {
+			display: none;
+		}
+	}
+
+	&__thanks {
+		padding: 32px 24px;
+		color: $text-color;
+		background: $background-color-alt;
+		border-radius: 16px;
+		outline: none;
+
+		h3 {
+			margin: 0 0 8px;
+			color: inherit;
+		}
+
+		p {
+			margin: 0;
+		}
 	}
 }

@@ -1,61 +1,31 @@
 <!-- begin header -->
-<header class="c-header">
-  <div class="container">
-    <div class="row">
-      <div class="c-header__inner">
-
-        <div class="logo">
-          <a class="logo__link" href="{{ site.baseurl }}/">
-          {%if site.data.navigation.logo_image %}
-            <img class="logo__image" src="{{ site.baseurl }}{{ site.data.navigation.logo_image }}" alt="{{ site.data.general_settings.title }}">
-          {% else %}
-            {{ site.data.general_settings.title }}
-          {% endif %}
-          </a>
-        </div>
-
-        <nav class="main-nav">
-          <div class="main-nav__box">
-
-            <div class="nav__icon-close">
-              <ion-icon class="nav-icon-close" name="close"></ion-icon>
-            </div>
-
-            <div class="nav__title">Menu</div>
-
-              <ul class="nav__list list-reset">
-
-              {% for item in site.data.navigation.menu__settings.menu__items %}
-                {% if item.feature and site.features[item.feature] == false %}{% continue %}{% endif %}
-                {% if item.submenu %}
-                <li class="nav__item dropdown">
-                  <span class="nav__link dropdown-toggle">{{ item.title }} <ion-icon class="arrow-down" name="chevron-down"></ion-icon></span>
-                  <div class="dropdown-menu">
-                    {% for submenu-item in item.submenu %}
-                      <a href="{{ submenu-item.url }}" class="nav__link{% if page.url == submenu-item.url %} active-link{% endif %}">{{submenu-item.title}}</a>
-                    {% endfor %}
-                  </div>
-                </li>
-
-                {% else %}
-                <li class="nav__item">
-                  <a href="{{ item.url | relative_url }}" class="nav__link{% if page.url == item.url %} active-link{% endif %}">{{ item.title }}</a>
-                </li>
-                {% endif %}
-              {% endfor %}
-
-            </ul>
-          </div>
-
-          {% bookshop_include social-link %}
-        </nav>
-
-        <div class="nav-button">
-          <ion-icon class="nav__icon-menu" name="menu-outline"></ion-icon>
-        </div>
-
-      </div>
-    </div>
+{%- comment -%}
+  Short menu from _data/navigation.yml. js/site.js hides it while scrolling down
+  and brings it back when scrolling up. `overlay_header: true` in a page's front
+  matter puts it, in white, on top of the first image or video.
+{%- endcomment -%}
+{% assign nav = site.data.navigation %}
+<a class="c-header__skip" href="#inhoud">Naar de inhoud</a>
+<header class="c-header{% if page.overlay_header %} c-header--overlay{% endif %}" data-header>
+  <div class="c-header__inner">
+    <a class="logo__link" href="{{ '/' | relative_url }}">
+      {%- if nav.logo_image %}<img class="logo__image" src="{{ nav.logo_image | relative_url }}" alt="{{ site.data.general_settings.title }}">{% else %}{{ site.data.general_settings.title }}{% endif -%}
+    </a>
+    <button class="c-header__toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+      <span class="screen-reader-text">Menu</span>
+      <svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><path class="c-header__bar" d="M0 2h28"/><path class="c-header__bar" d="M0 10h28"/><path class="c-header__bar" d="M0 18h28"/></svg>
+    </button>
+    <nav class="c-header__nav" id="menu" aria-label="Hoofdmenu">
+      <ul class="c-header__list list-reset">
+        {% for item in nav.menu__items %}
+        {% assign current = false %}
+        {% for prefix in item.under %}{% if page.url contains prefix %}{% assign current = true %}{% endif %}{% endfor %}
+        <li><a class="c-header__link{% if current %} is-current{% endif %}" href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+      {% assign button = nav.menu__button %}
+      {% if button and site.available[button.feature] %}<a class="c-button c-button--primary c-header__button" href="{{ button.url | relative_url }}">{{ button.title }}</a>{% endif %}
+    </nav>
   </div>
 </header>
 <!-- end header -->

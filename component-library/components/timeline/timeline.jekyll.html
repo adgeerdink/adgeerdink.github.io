@@ -1,0 +1,37 @@
+{%- comment -%}
+  "Door de jaren heen": everything in collections/_portfolio, newest first,
+  grouped by year. The filter only offers categories that are in use; it needs
+  JavaScript (js/site.js) and stays hidden without it.
+{%- endcomment -%}
+{% assign c = "c-timeline" %}
+{% assign items = site.portfolio | sort: "date" | reverse %}
+{% assign used = items | map: "category" | uniq | compact %}
+<section class="{{c}}" data-timeline>
+  {% if used.size > 1 %}
+  <div class="{{c}}__filter" role="group" aria-label="Toon soort activiteit" data-timeline-filter hidden>
+    <button type="button" class="{{c}}__chip" data-category="" aria-pressed="true">Alles</button>
+    {% for category in site.data.categories %}{% if used contains category.id %}
+    <button type="button" class="{{c}}__chip" data-category="{{ category.id }}" aria-pressed="false">{{ category.plural }}</button>
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+  {% assign years = items | group_by_exp: "item", "item.date | date: '%Y'" %}
+  {% for year in years %}
+  <section class="{{c}}__year" data-timeline-year>
+    <h2 class="{{c}}__number">{{ year.name }}</h2>
+    <ul class="{{c}}__items list-reset">
+      {% for item in year.items %}
+      {% assign category = site.data.categories | where: "id", item.category | first %}
+      <li class="{{c}}__item" data-category="{{ item.category }}">
+        {% if item.image %}<a class="{{c}}__image" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="{{ item.image | relative_url }}" alt=""></a>{% endif %}
+        <div>
+          <h3 class="{{c}}__title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+          <p class="{{c}}__meta">{{ category.title }}{% if item.location %} in {{ item.location }}{% endif %}</p>
+          {% if item.description %}<p class="{{c}}__text">{{ item.description }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</section>

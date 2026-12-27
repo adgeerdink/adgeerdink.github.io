@@ -1,0 +1,29 @@
+{%- comment -%}
+  Shows the painting of the current season. All seasons are in the page; the
+  `data-season` attribute on <html> (set in head.html from the date) decides
+  which one is visible, and only that image is loaded.
+{%- endcomment -%}
+{% assign c = "c-season" %}
+{% if site.available.paintings %}
+{% for season in site.data.seasons %}
+{% assign slug = season.painting %}
+{% assign painting = site.paintings | where: "slug", slug | first %}
+{% if painting %}
+<section class="{{c}}" data-season-panel="{{ season.id }}" style="--season-tint: {{ season.tint }}">
+  <a class="{{c}}__image" href="{{ painting.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img loading="lazy" src="{{ painting.image | relative_url }}" alt=""{% if painting.brightness %} style="filter: brightness({{ painting.brightness }})"{% endif %}>
+  </a>
+  <div class="{{c}}__text">
+    <h2 class="{{c}}__title">{{ season.title }}</h2>
+    <ul class="{{c}}__details list-reset">
+      {% for detail in painting.details limit:3 %}
+      <li>{% include painting-detail.html painting=slug detail=forloop.index compact=true %}</li>
+      {% endfor %}
+    </ul>
+    <a class="c-button c-button--primary c-button--small" href="{{ painting.url | relative_url }}">{{ include.button }}</a>
+    <p class="{{c}}__source">{% bookshop_include painting-source painting=painting %}</p>
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+{% endif %}

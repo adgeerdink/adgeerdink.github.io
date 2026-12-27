@@ -1,0 +1,44 @@
+{%- comment -%}
+  Painting up close. The visitor flies along the close-ups (`details` in the
+  painting's front matter) or zooms freely. js/painting-viewer.js adds the
+  behaviour; without JavaScript the painting, the texts and the source remain.
+  Usage: painting = file name in collections/_paintings without the extension.
+{%- endcomment -%}
+{% assign c = "c-viewer" %}
+{% assign slug = include.painting %}
+{% assign painting = site.paintings | where: "slug", slug | first %}
+{% if painting %}
+<section class="{{c}}" data-viewer aria-label="{{ painting.title }} van dichtbij">
+  <div class="{{c}}__stage" data-viewer-stage tabindex="0" role="application" aria-roledescription="schilderij om in te zoomen" aria-label="{{ painting.title }} van {{ painting.artist }}. Pijltjes: vorig of volgend detail. Plus en min: in- en uitzoomen.">
+    <div class="{{c}}__canvas" data-viewer-canvas data-width="{{ painting.width }}" data-height="{{ painting.height }}"{% if painting.brightness %} style="filter: brightness({{ painting.brightness }})"{% endif %}>
+      <img class="{{c}}__image" src="{{ painting.image | relative_url }}" alt="{{ painting.title }} van {{ painting.artist }}" draggable="false">
+      {% if painting.image_large %}<img class="{{c}}__image {{c}}__image--large" data-src="{{ painting.image_large | relative_url }}" alt="" draggable="false" hidden>{% endif %}
+    </div>
+    <div class="{{c}}__shade" data-viewer-shade aria-hidden="true"></div>
+  </div>
+  <div class="{{c}}__panel">
+    <ol class="{{c}}__stops list-reset" data-viewer-stops aria-live="polite">
+      <li class="{{c}}__stop is-active" data-area="">
+        {% if include.heading_level == 1 %}<h1 class="{{c}}__title">{{ painting.title }}</h1>{% else %}<h2 class="{{c}}__title">{{ painting.title }}</h2>{% endif %}
+        <p class="{{c}}__text">{{ painting.artist }}, {{ painting.year }}</p>
+      </li>
+      {% for detail in painting.details %}
+      <li class="{{c}}__stop" data-area="{{ detail.area | join: ',' }}">
+        <h3 class="{{c}}__title">{{ detail.title }}</h3>
+        {% if detail.text %}<p class="{{c}}__text">{{ detail.text }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="{{c}}__controls" data-viewer-controls hidden>
+      <button type="button" class="{{c}}__button" data-viewer-prev aria-label="Vorig detail"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      <button type="button" class="{{c}}__button" data-viewer-next aria-label="Volgend detail"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      <span class="{{c}}__count" data-viewer-count></span>
+      <button type="button" class="{{c}}__button" data-viewer-out aria-label="Uitzoomen"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      <button type="button" class="{{c}}__button" data-viewer-in aria-label="Inzoomen"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      <button type="button" class="{{c}}__button" data-viewer-full aria-label="Volledig scherm" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    </div>
+  </div>
+  <p class="{{c}}__source">{% bookshop_include painting-source painting=painting %}</p>
+</section>
+<script src="{{ '/js/painting-viewer.js' | relative_url }}" defer></script>
+{% endif %}

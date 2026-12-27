@@ -1,0 +1,22 @@
+{%- comment -%} Books from collections/_publications. Hidden while features.publications is off. {%- endcomment -%}
+{% assign c = "c-publications" %}
+{% if site.available.publications %}
+{% assign books = site.publications | sort: "date" | reverse %}
+<section class="{{c}} section" id="publicaties">
+  <div class="container">
+    {% if include.title %}<h2 class="{{c}}__heading">{{ include.title }}</h2>{% endif %}
+    <div class="{{c}}__grid">
+      {% for book in books %}
+      <article class="{{c}}__item">
+        <a class="{{c}}__cover" href="{{ book.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          {% if book.cover %}<img loading="lazy" src="{{ book.cover | relative_url }}" alt="">{% else %}<span>{{ book.title }}</span>{% endif %}
+        </a>
+        <h3 class="{{c}}__title"><a href="{{ book.url | relative_url }}">{{ book.title }}</a></h3>
+        {% if book.subtitle %}<p class="{{c}}__meta">{{ book.subtitle }}</p>{% endif %}
+        <p class="{{c}}__meta">{{ book.publisher }}{% if book.publisher %}, {% endif %}{{ book.date | date: "%Y" }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

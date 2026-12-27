@@ -7,7 +7,8 @@
 #   Settings > Secrets and variables > Actions > Variables
 #     CONTACT_FORM_ENDPOINT  Apps Script web app URL (ends in /exec)
 #     RECAPTCHA_SITE_KEY     reCAPTCHA v3 site key
-# Both end up in the published pages (the browser needs them); see
+#     NEWSLETTER_ENDPOINT    Newsletter web app URL; the sign-up is hidden without it
+# All of them end up in the published pages (the browser needs them); see
 # google-apps-script/README.md for what stays secret and where.
 #
 # One-time setup: Settings > Pages > Build and deployment > Source: "GitHub Actions".
@@ -50,13 +51,15 @@ jobs:
         env:
           CONTACT_FORM_ENDPOINT: ${{ vars.CONTACT_FORM_ENDPOINT }}
           RECAPTCHA_SITE_KEY: ${{ vars.RECAPTCHA_SITE_KEY }}
+          NEWSLETTER_ENDPOINT: ${{ vars.NEWSLETTER_ENDPOINT }}
         run: |
           ruby -ryaml -e '
             settings = {
               "contact_form" => {
                 "endpoint" => ENV.fetch("CONTACT_FORM_ENDPOINT", "").strip,
                 "recaptcha_site_key" => ENV.fetch("RECAPTCHA_SITE_KEY", "").strip
-              }
+              },
+              "newsletter" => { "endpoint" => ENV.fetch("NEWSLETTER_ENDPOINT", "").strip }
             }
             File.write("_config.ci.yml", settings.to_yaml)
           '

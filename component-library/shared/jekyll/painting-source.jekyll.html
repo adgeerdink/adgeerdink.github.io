@@ -1,0 +1,6 @@
+{%- comment -%}
+  Source citation of a painting: artist, title, year, museum with link, number, rights.
+  Usage: {% bookshop_include painting-source painting=painting %}
+{%- endcomment -%}
+{%- assign p = include.painting -%}
+{{ p.artist }}, <cite>{{ p.title }}</cite>, {{ p.year }}{% if p.technique %}, {{ p.technique }}{% endif %}. {% if p.source.url %}<a href="{{ p.source.url }}" target="_blank" rel="noopener">{{ p.source.name }}</a>{% else %}{{ p.source.name }}{% endif %}{% if p.source.number %} ({{ p.source.number }}){% endif %}. {{ p.source.license }}.
