@@ -1,0 +1,43 @@
+/* Call to action, optionally with an image beside it */
+.c-cta-banner {
+  display: flex;
+  flex-wrap: wrap;
+  background: $background-color-alt;
+
+  &__image {
+    flex: 1 1 460px;
+    width: 50%;
+    min-width: 0;
+    min-height: 380px;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  &__inner {
+    flex: 1 1 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(64px, 8vw, 112px) $page-gutter;
+  }
+
+  &:not(&--image) &__inner {
+    @include page-width;
+  }
+
+  &__title {
+    max-width: 18em;
+    margin: 0;
+    font-size: clamp(30px, 3.6vw, 50px);
+    line-height: 1.08;
+  }
+
+  &__text {
+    max-width: 34em;
+    margin: 0;
+    font-size: 19px;
+    color: $muted-color;
+  }
+}

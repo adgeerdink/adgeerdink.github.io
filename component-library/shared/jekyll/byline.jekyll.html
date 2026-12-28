@@ -1,0 +1,21 @@
+{%- comment -%}
+  Author or publisher with the date. News items (with `publisher`) show the
+  publisher's logo or first letter, everything else shows the site author.
+  Usage: {% bookshop_include byline item=page %}
+{%- endcomment -%}
+{%- assign item = include.item -%}
+<div class="c-byline">
+  <div class="c-byline__image{% if item.publisher %} publisher-icon{% endif %}{% if item.publisher_logo %} publisher-icon--logo{% endif %}">
+    {%- if item.publisher_logo -%}
+    <img loading="lazy" src="{{ item.publisher_logo }}" alt="">
+    {%- elsif item.publisher -%}
+    <span class="publisher-icon__initial" aria-hidden="true">{{ item.publisher | slice: 0 }}</span>
+    {%- else -%}
+    <img loading="lazy" src="{{ site.data.author.author_image }}" alt="">
+    {%- endif -%}
+  </div>
+  <div>
+    <span class="c-byline__name">{{ item.publisher | default: site.data.author.author_name }}</span>
+    <time datetime="{{ item.date | date_to_xmlschema }}">{% bookshop_include date-nl date=item.date %}</time>
+  </div>
+</div>

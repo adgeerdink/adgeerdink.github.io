@@ -1,0 +1,11 @@
+# Areas of expertise on the Over mij page. `topics` can grow over time; a topic
+# with a `url` becomes a link.
+- title: Geschiedenis van de 17e en 18e eeuw
+  text:
+  image: /images/paintings/details/kaars.jpg
+  topics: []
+- title: Feesttradities
+  text:
+  image: /images/paintings/details/jongen-met-roe.jpg
+  topics:
+    - {title: Sinterklaas, url: /sinterklaas/}

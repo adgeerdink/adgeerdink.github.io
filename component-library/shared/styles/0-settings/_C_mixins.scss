@@ -24,3 +24,26 @@
   width: 1px;
   word-wrap: normal !important;
 }
+
+// Content as wide as the page allows, in line with the header
+@mixin page-width() {
+  width: 100%;
+  max-width: $page-width;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $page-gutter;
+  padding-right: $page-gutter;
+}
+
+// Text link in the accent colour
+@mixin accent-link() {
+  font-weight: 600;
+  color: $accent-color;
+
+  &:hover {
+    color: $accent-color;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+}

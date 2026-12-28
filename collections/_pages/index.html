@@ -1,44 +1,43 @@
 ---
 title: Home
+overlay_header: true   # white menu on top of the video
 content_blocks:
-  - _bookshop_name: hero
-    title: Hallo, ik ben Ad Geerdink
-    description_html: >-
-      <p>Ruim dertig jaar werkte ik in de museumwereld, waarvan bijna achttien
-      jaar als <strong>directeur van het Westfries Museum</strong> in Hoorn. Nu
-      vertel ik als <strong>spreker en schrijver</strong> over kunst, de Gouden
-      Eeuw en de geschiedenis van West-Friesland, met haar mooie én haar zwarte
-      bladzijden.</p>
-    image: /images/01.jpg
-    image_alt: Foto van Ad Geerdink
-    cta_button: Neem contact op
-    cta_button_link: "#contact"
-    works_button: Bekijk mijn werk
-    works_button_link: "#projects"
-  - _bookshop_name: projects-section
-    title: Recent werk
-    description_html: >-
-      <p>Ik laat alleen mijn beste werk zien, gemaakt met passie, eenvoud en creativiteit!</p>
-    link_url: /projects/
-    show_projects: true
-  - _bookshop_name: testimonials-section
-    title: Tevreden klanten
-    description_html:
-    show_testimonials: true
+  - _bookshop_name: video-banner
+    # Placeholder: replace these two files with footage of Ad in action
+    video: /video/banner.mp4
+    poster: /video/banner-poster.jpg
+    title: Ik geloof in de kracht van het verhaal, zo breng ik de geschiedenis dichtbij.
+    button: Ontdek de verhalen
+    button_url: /ontdek/
+    button_2: Boek een lezing
+    button_2_url: /aanbod/lezingen/
+  - _bookshop_name: link-tiles
+    tiles:
+      - {title: Kijk van dichtbij, text: Schilderijen vol mensen zoals jij en ik., url: /schilderijen/, feature: paintings, image: /images/paintings/details/muzikanten.jpg}
+      - {title: Sinterklaas, text: "Een feest van verwachting, vreugde en verdriet.", url: /sinterklaas/, image: /images/paintings/details/jongen-met-roe.jpg, brightness: 1.25}
+      - {title: Ad op bezoek, text: "Een lezing, cursus of dagvoorzitter.", url: /aanbod/, image: /images/01.jpg}
+  - _bookshop_name: season-feature    # paintings: _data/seasons.yml
+    title: Houd het licht erbij
+    text: Beweeg over het schilderij en kijk wat je ontdekt.
+    button: Bekijk van dichtbij
+  - _bookshop_name: agenda-list
+    title: Binnenkort te horen
+    limit: 3
+  - _bookshop_name: cta-banner
+    title: Een gebeurtenis, een figuur of een plek. Wat maken we ervan?
+    text: Heb je een historisch onderwerp dat je niet loslaat? Leg het voor, dan zoeken we samen naar het verhaal.
+    button: Maak samen iets bijzonders
+    button_url: /contact/?onderwerp=Open%20vraag
+    image: /images/page-1.jpg
+    image_alt: Ad Geerdink
+    image_position: 80% 50%
+  - _bookshop_name: quote
+    text: Verwondering is het begin van alle wijsheid.
+    source: Vrij naar Plato
   - _bookshop_name: blog-section
     title: Recente berichten
-    description_html: >-
-      <p>Het laatste nieuws, interviews en aankondigingen van lezingen.</p>
+    description_html:
     show_posts: true
-  - _bookshop_name: newsletter
-    newsletter_title: Schrijf je in voor mijn nieuwsbrief
-    newsletter_description: Ontvang inspiratie, updates en leuke dingen!
-    newsletter_identifier: >-
-      frnla.us6.list-manage.com/subscribe/post?u=6314d69a3f315af7ce3fb00a0&amp;id=3038727cc3
-    newsletter_button: Inschrijven
-  - _bookshop_name: contact-form
-    form_title: Neem contact op
-    form_description: Heb je een vraag of wil je me uitnodigen voor een lezing? Stuur me een bericht.
-    form_button_text: Versturen
+  - _bookshop_name: testimonials-section
+    title: Wat anderen zeggen
 ---
-

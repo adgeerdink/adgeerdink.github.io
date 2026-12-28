@@ -1,44 +1,14 @@
+{%- comment -%} Card for a story (`post`); news items use the same card through news-card {%- endcomment -%}
 {% assign c = "c-blog-card" %}
-<div class="{{c}} col col-4 col-d-6 col-t-12">
-  <div class="{{c}}__inner">
-
-    {% if include.post.image %}
-    <div class="{{c}}__image-wrap">
-      <a class="{{c}}__image" href="{{ include.post.url }}">
-        <img loading="lazy" src="{{ include.post.image }}" alt="{{ include.post.title }}">
-      </a>
-    </div>
-    {% endif %}
-
-    <div class="{{c}}__content">
-
-      {% if include.post.tags.size >= 1 %}
-      <div class="{{c}}__tags-box">
-        {% for tag in include.post.tags %}
-        <a href="{{ tag | tag_url }}" class="{{c}}__tag">{{ tag }}</a>
-        {% endfor %}
-      </div>
-      {% endif %}
-
-      <h2 class="{{c}}__title">
-        <a href="{{ include.post.url }}">{{ include.post.title }}</a>
-      </h2>
-
-      <p class="{{c}}__excerpt">
-        {% if include.post.description %}{{ include.post.description }}{% else %}{{ include.post.content | strip_html | truncate: 120 }}{% endif
-        %}
-      </p>
-
-      <div class="{{c}}__meta">
-        <div class="{{c}}__author-image">
-          <img loading="lazy" src="{{ site.data.author.author_image }}" alt="{{ site.data.author.author_name }}">
-        </div>
-        <div class="{{c}}__info">
-          <div class="{{c}}__author-name">{{ site.data.author.author_name }}</div>
-          <span class="{{c}}__date"><time datetime="{{ include.post.date | date_to_xmlschema }}">{% bookshop_include date-nl date=include.post.date %}</time></span>
-        </div>
-      </div>
-
-    </div>
+{% assign post = include.post %}
+<article class="{{c}} col col-4 col-d-6 col-t-12">
+  {% if post.image %}
+  <a class="{{c}}__image" href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="{{ post.image }}" alt=""></a>
+  {% endif %}
+  <div class="{{c}}__tags-box">
+    {% if include.label %}<span class="{{c}}__tag">{{ include.label }}</span>{% else %}{% for tag in post.tags %}<a href="{{ tag | tag_url }}" class="{{c}}__tag">{{ tag }}</a>{% endfor %}{% endif %}
   </div>
-</div>
+  <h3 class="{{c}}__title"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+  <p class="{{c}}__excerpt">{% if post.description %}{{ post.description }}{% else %}{{ post.content | strip_html | truncate: 120 }}{% endif %}</p>
+  {% bookshop_include byline item=post %}
+</article>

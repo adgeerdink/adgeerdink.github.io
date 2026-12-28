@@ -1,0 +1,21 @@
+/* Text and request button of Lezingen, Cursus and Dagvoorzitter */
+.c-service-page {
+  @include page-width;
+  padding-top: 24px;
+  padding-bottom: 40px;
+
+  &__text {
+    max-width: 34em;
+    margin-bottom: 36px;
+    font-size: clamp(20px, 1.8vw, 24px);
+    line-height: 1.6;
+
+    &:empty {
+      display: none;
+    }
+
+    p {
+      margin: 0 0 1em;
+    }
+  }
+}

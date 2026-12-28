@@ -11,10 +11,10 @@
     <p class="{{c}}__message">Welkom! Ik werk nog aan mijn nieuwe website. Kom binnenkort nog eens kijken.</p>
   </div>
 
-  {% if site.features.contact_form != false %}
+  {% if site.available.contact_form %}
   <details class="{{c}}__contact">
-    <summary class="{{c}}__toggle c-button c-button--primary c-button--small">Neem contact op</summary>
-    {% bookshop contact-form form_title="Neem contact op" form_button_text="Versturen" %}
+    <summary class="{{c}}__toggle c-button c-button--primary">Neem contact op</summary>
+    {% bookshop contact-form form_title="Neem contact op" form_button_text="Versturen" heading_level=2 %}
   </details>
   {% endif %}
 </main>

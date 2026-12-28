@@ -1,0 +1,9 @@
+# The home page follows the calendar. A season starts on `from` (month-day) and
+# lasts until the next one. `painting` is the file name in collections/_paintings
+# without the extension; `position` is the part that stays in view when the
+# painting is cropped (left/right, top/bottom).
+- {id: lente, from: "03-01", painting: stilleven-met-bloemen, position: 50% 20%, title: Alles staat weer in bloei}
+- {id: zomer, from: "06-01", painting: buitenpartij, position: 50% 60%, title: Iedereen naar buiten}
+- {id: herfst, from: "09-01", painting: avondschool, position: 50% 84%, title: Samen rond het licht}
+- {id: sinterklaas, from: "11-15", painting: sint-nicolaasfeest, position: 50% 50%, title: Zie de maan schijnt}
+- {id: winter, from: "12-06", painting: winterlandschap, position: 50% 60%, title: Het hele dorp op het ijs}

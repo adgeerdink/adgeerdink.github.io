@@ -1,0 +1,19 @@
+{%- comment -%}
+  Large image links. A tile with `feature` disappears when that section is
+  switched off or empty.
+{%- endcomment -%}
+{% assign c = "c-link-tiles" %}
+<nav class="{{c}} section" aria-label="Ontdek de website">
+  <div class="container">
+    <div class="{{c}}__grid">
+      {% for tile in include.tiles %}
+      {% if tile.feature and site.available[tile.feature] != true %}{% continue %}{% endif %}
+      <a class="{{c}}__tile" href="{{ tile.url | relative_url }}">
+        <span class="{{c}}__image"><img loading="lazy" src="{{ tile.image | relative_url }}" alt="" style="object-position: {{ tile.position | default: '50% 50%' }}{% if tile.brightness %}; filter: brightness({{ tile.brightness }}){% endif %}"></span>
+        <span class="{{c}}__title">{{ tile.title }}</span>
+        <span class="{{c}}__text">{{ tile.text }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</nav>

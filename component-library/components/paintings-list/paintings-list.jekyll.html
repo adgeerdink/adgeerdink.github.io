@@ -1,0 +1,12 @@
+{%- comment -%} Overview of all paintings {%- endcomment -%}
+{% assign c = "c-paintings" %}
+{% assign paintings = site.paintings | sort: "order" %}
+<section class="{{c}}">
+  {% for painting in paintings %}
+  <a class="{{c}}__item" href="{{ painting.url | relative_url }}">
+    <img loading="lazy" src="{{ painting.image | relative_url }}" alt="" width="{{ painting.width }}" height="{{ painting.height }}"{% if painting.brightness %} style="filter: brightness({{ painting.brightness }})"{% endif %}>
+    <span class="{{c}}__title">{{ painting.title }}</span>
+    <span class="{{c}}__meta">{{ painting.artist }}, {{ painting.year }}</span>
+  </a>
+  {% endfor %}
+</section>

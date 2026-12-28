@@ -1,35 +1,49 @@
-{%- comment -%} Hidden when features.newsletter is false in _config.yml (on every page and layout) {%- endcomment -%}
-{% if site.features.newsletter != false %}
-<!-- begin subscribe -->
+{%- comment -%}
+  Newsletter sign-up, part of the footer. Texts: _data/newsletter.yml. Sent in the background to a
+  Google Apps Script (google-apps-script/newsletter/), address in _config.yml >
+  newsletter.endpoint. On the live site it stays hidden until that is filled in.
+{%- endcomment -%}
+{% assign ready = false %}
+{% if site.newsletter.endpoint and site.newsletter.endpoint != "" %}{% assign ready = true %}{% endif %}
+{% if jekyll.environment != "production" %}{% assign ready = true %}{% endif %}
+{% if site.available.newsletter and ready %}
 {% assign c = "c-subscribe" %}
-<section class="{{c}} section">
-  <div class="container">
-    <div class="row">
-      <div class="col col-12">
-
-        <div class="{{c}}__inner">
-          <div class="{{c}}__info">
-            <h3 class="{{c}}__title">{{ include.newsletter_title }}</h3>
-            <div class="{{c}}__subtitle">
-              <span id="ityped"></span>
-            </div>
-          </div>
-
-          <form class="{{c}}__form validate" action="//{{ include.newsletter_identifier }}"
-            method="POST" id="membedded-subscribe-form" name="membedded-subscribe-form" target="_blank" novalidate>
-            <label class="screen-reader-text" for="mce-EMAIL">E-mailadres</label>
-            <input class="{{c}}__form-email required email" id="mce-EMAIL" type="text" name="EMAIL" placeholder="Je e-mailadres">
-            <button class="c-button c-button--primary c-button--large" id="membedded-subscribe" type="submit" name="subscribe">{{ include.newsletter_button }}</button>
-          </form>
-
+{% assign texts = site.data.newsletter %}
+<!-- begin subscribe -->
+<section class="{{c}}" id="nieuwsbrief" aria-labelledby="nieuwsbrief-titel">
+    <h2 class="{{c}}__title" id="nieuwsbrief-titel">{{ texts.title }}</h2>
+    <p class="{{c}}__subtitle">{{ texts.description }}</p>
+    <form class="{{c}}__form js-form" action="{{ site.newsletter.endpoint }}" method="POST"
+      data-recaptcha-action="newsletter" data-recaptcha-site-key="{{ site.contact_form.recaptcha_site_key }}" novalidate>
+      <div data-form-fields>
+        <label class="{{c}}__label" for="newsletter-email">E-mailadres</label>
+        <div class="{{c}}__row">
+          <input class="{{c}}__email" id="newsletter-email" type="email" name="email" placeholder="naam@voorbeeld.nl" autocomplete="email" maxlength="254" required>
+          <button class="c-button c-button--primary" type="submit" data-label="{{ texts.button }}">{{ texts.button }}</button>
         </div>
+        {%- comment -%} Honeypot: hidden from people, bots fill it in {%- endcomment -%}
+        <div class="{{c}}__hp" aria-hidden="true">
+          <label for="newsletter-website">Laat dit veld leeg</label>
+          <input id="newsletter-website" type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="started_at" value="">
+        <p class="{{c}}__notice">
+          Je e-mailadres wordt alleen hiervoor gebruikt. Afmelden kan met één klik in elke e-mail.</p>
+        {%- comment -%} Appears once someone starts typing; reCAPTCHA is loaded at that moment too (js/forms.js) {%- endcomment -%}
+        <p class="{{c}}__notice" data-form-notice hidden>
+          Dit formulier is beveiligd met reCAPTCHA; het
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacybeleid</a> en de
+          <a href="https://policies.google.com/terms" target="_blank" rel="noopener">servicevoorwaarden</a> van Google zijn van toepassing.
+        </p>
       </div>
-    </div>
-  </div>
+      <div class="{{c}}__status" data-form-status role="status" aria-live="polite" hidden></div>
+      <div class="{{c}}__thanks" data-form-thanks hidden tabindex="-1">
+        <h3>{{ texts.thanks_title }}</h3>
+        <p>{{ texts.thanks_text }}</p>
+      </div>
+      <noscript><p class="{{c}}__status is-error">Voor dit formulier is JavaScript nodig.</p></noscript>
+    </form>
 </section>
+<script src="{{ '/js/forms.js' | relative_url }}" defer></script>
 <!-- end subscribe -->
-
-<script>
-  var itype_text = ['{{ include.newsletter_description }}'];
-</script>
 {% endif %}

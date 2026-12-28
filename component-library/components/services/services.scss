@@ -1,0 +1,147 @@
+/* Aanbod */
+.c-services {
+  @include page-width;
+  display: flex;
+  flex-direction: column;
+  gap: 112px;
+  padding-bottom: 144px;
+
+  &__item {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+    gap: 40px clamp(32px, 7vw, 104px);
+    align-items: center;
+
+    &:nth-child(even) {
+      grid-template-columns: minmax(0, 10fr) minmax(0, 11fr);
+
+      .c-services__image {
+        order: 2;
+      }
+    }
+  }
+
+  &__image {
+    display: block;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    border-radius: $global-radius;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__title {
+    margin: 0 0 20px;
+    font-size: clamp(34px, 4.4vw, 62px);
+    line-height: 1;
+    letter-spacing: -.035em;
+  }
+
+  &__text {
+    font-size: 19px;
+    color: $muted-color;
+
+    p {
+      margin-bottom: 20px;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+    margin: 0;
+  }
+
+  &__link {
+    @include accent-link;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 19px;
+
+    &--quiet {
+      color: $text-color;
+    }
+  }
+
+  &__open {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 760px;
+    overflow: hidden;
+  }
+
+  &__open-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  &__open::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(var(--shade), .95) 0, rgba(var(--shade), .82) 45%, rgba(var(--shade), .25) 100%);
+  }
+
+  &__open-body {
+    @include page-width;
+    position: relative;
+    z-index: 2;
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+
+  &__open-title {
+    margin: 0 0 26px;
+    font-size: clamp(36px, 5vw, 72px);
+    line-height: 1;
+    letter-spacing: -.04em;
+  }
+
+  &__open-lead {
+    max-width: 26em;
+    margin: 0 0 32px;
+    font-size: clamp(20px, 1.9vw, 25px);
+    line-height: 1.5;
+  }
+
+  &__examples-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 32px;
+  }
+
+  @media only screen and (max-width: $tablet) {
+    gap: 80px;
+    padding-bottom: 96px;
+
+    &__item,
+    &__item:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+
+      .c-services__image {
+        order: 0;
+      }
+    }
+
+    &__open {
+      min-height: 0;
+    }
+
+    &__open::before {
+      background: rgba(var(--shade), .8);
+    }
+  }
+}

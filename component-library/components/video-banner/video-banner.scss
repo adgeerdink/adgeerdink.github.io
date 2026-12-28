@@ -1,0 +1,56 @@
+/* Full-screen video banner */
+.c-video-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+
+  &__media,
+  &__poster,
+  &__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__video {
+    opacity: 0;
+    transition: opacity 1s;
+
+    &.is-playing {
+      opacity: 1;
+    }
+  }
+
+  &__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(var(--shade), .72) 0, rgba(var(--shade), .16) 26%, rgba(var(--shade), .36) 48%, rgba(var(--shade), .95) 100%);
+  }
+
+  &__content {
+    @include page-width;
+    position: relative;
+    padding-top: 160px;
+    padding-bottom: 72px;
+  }
+
+  &__title {
+    max-width: 17em;
+    margin: 0 0 36px;
+    font-size: clamp(38px, 5.4vw, 78px);
+    line-height: 1.04;
+    letter-spacing: -.035em;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}

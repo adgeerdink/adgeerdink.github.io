@@ -1,0 +1,41 @@
+{%- comment -%}
+  Upcoming events from collections/_agenda, soonest first. Past events are left
+  out when the site is built, and hidden by js/site.js if the day passes between
+  two builds. `limit` (home page): show that many plus a link to the agenda.
+{%- endcomment -%}
+{% assign c = "c-agenda" %}
+{% if site.available.agenda %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign events = site.agenda | sort: "date" %}
+<section class="{{c}} section" data-agenda{% if include.limit %} data-agenda-limit="{{ include.limit }}"{% endif %}>
+  <div class="container">
+    {% if include.title %}
+    <div class="{{c}}__head">
+      <h2 class="{{c}}__title">{{ include.title }}</h2>
+      <a class="{{c}}__more" href="{{ '/agenda/' | relative_url }}">Hele agenda</a>
+    </div>
+    {% endif %}
+    <ul class="{{c}}__list list-reset">
+      {% for event in events %}
+      {% assign last_day = event.end_date | default: event.date | date: "%Y-%m-%d" %}
+      {% if last_day < today %}{% continue %}{% endif %}
+      {% assign category = site.data.categories | where: "id", event.category | first %}
+      <li class="{{c}}__item" data-last-day="{{ last_day }}">
+        <div class="{{c}}__date">
+          <time datetime="{{ event.date | date: '%Y-%m-%d' }}">{% bookshop_include date-nl date=event.date %}</time>
+          {% if event.end_date %}<br>t/m <time datetime="{{ event.end_date | date: '%Y-%m-%d' }}">{% bookshop_include date-nl date=event.end_date %}</time>{% endif %}
+          {% if event.time %}<span>{{ event.time }}</span>{% endif %}
+        </div>
+        <div class="{{c}}__info">
+          <h3 class="{{c}}__name">{{ event.title }}</h3>
+          <p class="{{c}}__meta">{{ category.title }}{% if event.location or event.city %} in {{ event.location }}{% if event.location and event.city %}, {% endif %}{{ event.city }}{% endif %}</p>
+          {% if event.description and include.limit == nil %}<p class="{{c}}__description">{{ event.description }}</p>{% endif %}
+        </div>
+        {% if event.tickets %}<a class="c-button c-button--secondary" href="{{ event.tickets }}" target="_blank" rel="noopener">Kaarten en informatie</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="{{c}}__empty" data-agenda-empty hidden>Er staan nu geen activiteiten gepland. {% if site.available.contact_form %}<a href="{{ '/contact/' | relative_url }}">Nodig Ad uit</a>.{% endif %}</p>
+  </div>
+</section>
+{% endif %}

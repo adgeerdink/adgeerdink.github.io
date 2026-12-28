@@ -1,6 +1,7 @@
-#-------------------------------
-# Newsletter Settings
-newsletter_title: "Schrijf je in voor mijn nieuwsbrief"
-newsletter_description: "Ontvang inspiratie, updates en leuke dingen!" # Add descriptions to the form.
-newsletter_identifier: "frnla.us6.list-manage.com/subscribe/post?u=6314d69a3f315af7ce3fb00a0&amp;id=3038727cc3" # Add your MailChimp form identifier.
-newsletter_button: "Inschrijven"
+# Texts of the newsletter sign-up. The address it is sent to is set in
+# _config.yml > newsletter.endpoint.
+title: Een nieuw verhaal in je mailbox
+description: Je krijgt een e-mail zodra er een nieuw verhaal op de website staat.
+button: Inschrijven
+thanks_title: Bijna klaar!
+thanks_text: Je krijgt een e-mail met een link. Klik daarop om je inschrijving te bevestigen.

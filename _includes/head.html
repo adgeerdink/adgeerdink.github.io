@@ -28,13 +28,35 @@
   <meta property="og:description" content="{% if page.url == "/" %}{{ site.data.general_settings.description | strip_html | xml_escape }}{% elsif page.description %}{{ page.description | strip_html | xml_escape }}{% else %}{{ page.excerpt | strip_html | xml_escape }}{% endif %}">
   <meta property="og:image" content="{% if page.url == "/" %}{{ site.data.general_settings.social_media_share_image | absolute_url }}{% else %}{{ page.image | absolute_url }}{% endif %}">
 
+  <meta name="theme-color" content="#0d0b09">
+
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
+  {%- if page.theme == "sinterklaas" and page.overlay_header %}
+  <link rel="preload" href="{{ '/fonts/fette-egyptienne.woff' | relative_url }}" as="font" type="font/woff" crossorigin>
+  {%- endif %}
 
   <!-- Ionicons -->
   <script defer type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
   <script defer nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 
 
+  {% if site.available.blog %}<link rel="alternate" type="application/rss+xml" title="{{ site.data.general_settings.title }}: verhalen" href="{{ '/feed.xml' | relative_url }}">{% endif %}
   <link rel="stylesheet" href="/assets/main.css">
+  {%- if site.season == "auto" or site.season == nil %}
+  {%- comment -%} Runs before the page is drawn, so the season never visibly changes {%- endcomment %}
+  <script>
+    (function () {
+      var seasons = [{% for s in site.data.seasons %}['{{ s.id }}', '{{ s.from }}']{% unless forloop.last %}, {% endunless %}{% endfor %}];
+      var d = new Date(), today = ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      seasons.sort(function (a, b) { return a[1] < b[1] ? -1 : 1; });
+      var season = seasons[seasons.length - 1][0];
+      seasons.forEach(function (s) { if (s[1] <= today) season = s[0]; });
+      var asked = /[?&]seizoen=([a-z]+)/.exec(location.search);
+      if (asked && seasons.some(function (s) { return s[0] === asked[1]; })) season = asked[1];
+      document.documentElement.setAttribute('data-season', season);
+    })();
+  </script>
+  {%- endif %}
 </head>

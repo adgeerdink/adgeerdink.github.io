@@ -1,0 +1,95 @@
+/*
+ * Painting of the season in the dark, lit by a candle. js/site.js moves the
+ * light (--x, --y); without JavaScript it stays where it is.
+ */
+.c-season {
+  --x: 50%;
+  --y: 45%;
+  --reach: clamp(170px, 23vw, 340px);
+
+  position: relative;
+  display: none;
+  align-items: flex-end;
+  min-height: min(860px, 100vh);
+  min-height: min(860px, 100svh);
+  overflow: hidden;
+  background: #000;
+  touch-action: pan-y;
+
+  &__image,
+  &__dark {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__image {
+    object-fit: cover;
+    border-radius: 0;
+    user-select: none;
+  }
+
+  &__dark {
+    will-change: background;
+    background: radial-gradient(circle var(--reach) at var(--x) var(--y), rgba(5, 4, 3, 0) 0, rgba(5, 4, 3, .22) 45%, rgba(5, 4, 3, .86) 100%);
+  }
+
+  /* The text never blocks the light; only its links can be clicked */
+  &__text {
+    position: relative;
+    width: 100%;
+    padding-top: 140px;
+    padding-bottom: 56px;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(0, 0, 0, .92) 20%, rgba(0, 0, 0, 0));
+
+    a {
+      pointer-events: auto;
+    }
+  }
+
+  &__inner {
+    @include page-width;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 64px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  &__intro {
+    flex: 1 1 460px;
+  }
+
+  &__title {
+    margin: 0 0 14px;
+    font-size: $font-size-section;
+    line-height: 1.05;
+  }
+
+  &__lead {
+    max-width: 32em;
+    margin: 0 0 28px;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  &__source {
+    max-width: 24em;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: $muted-color;
+
+    a {
+      text-decoration: underline;
+    }
+  }
+}
+
+@each $season in lente, zomer, herfst, sinterklaas, winter {
+  html[data-season="#{$season}"] .c-season[data-season-panel="#{$season}"] {
+    display: flex;
+  }
+}

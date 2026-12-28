@@ -1,0 +1,16 @@
+{%- comment -%}
+  Call to action, with an optional `image` (and `image_position`) beside it.
+  Hidden when it leads to /contact/ and the contact form is off.
+{%- endcomment -%}
+{% assign c = "c-cta-banner" %}
+{% assign to_contact = include.button_url | slice: 0, 9 %}
+{% unless to_contact == "/contact/" and site.available.contact_form != true %}
+<section class="{{c}}{% if include.image %} {{c}}--image{% endif %}">
+  {% if include.image %}<img class="{{c}}__image" loading="lazy" src="{{ include.image | relative_url }}" alt="{{ include.image_alt }}" style="object-position: {{ include.image_position | default: '50% 50%' }}{% if include.image_brightness %}; filter: brightness({{ include.image_brightness }}){% endif %}">{% endif %}
+  <div class="{{c}}__inner">
+    <h2 class="{{c}}__title">{{ include.title }}</h2>
+    <p class="{{c}}__text">{{ include.text }}</p>
+    <a class="c-button c-button--primary" href="{{ include.button_url | relative_url }}">{{ include.button }}</a>
+  </div>
+</section>
+{% endunless %}

@@ -1,20 +1,23 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-season="{% if site.season == 'auto' or site.season == nil %}winter{% else %}{{ site.season }}{% endif %}">
 
 {% include head.html %}
 
 {%- comment -%} Live site only: see under_construction in _config.yml {%- endcomment -%}
 {%- if page.url == "/" and site.under_construction and jekyll.environment == "production" %}
-<body class="is-in">
+<body>
 
     {% bookshop under-construction %}
 
 </body>
 {%- else %}
-<body>
+{% assign theme = page.theme %}
+{% if page.tags contains "sinterklaas" %}{% assign theme = "sinterklaas" %}{% endif %}
+<body{% if theme %} class="theme-{{ theme }}"{% endif %}>
 
     {% include header.html %}
 
+    <main id="inhoud">
     {{ content }}
 
     <!--
@@ -22,6 +25,7 @@
         using the same syntax as the standard Jekyll include tag.
     -->
     {% bookshop_include page content_blocks=page.content_blocks page_theme=page.page_theme %}
+    </main>
 
     <div class="top" title="Naar boven"><ion-icon name="arrow-up"></ion-icon></div>
 
@@ -29,6 +33,7 @@
 
     <script src="/js/scripts.js"></script>
     <script src="/js/common.js"></script>
+    <script src="/js/site.js"></script>
 </body>
 {%- endif %}
 </html>

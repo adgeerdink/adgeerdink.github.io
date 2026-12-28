@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- comment -%} One painting (collections/_paintings), up close {%- endcomment -%}
+{% bookshop painting-viewer painting=page.slug heading_level=1 %}
+{% if content != "" %}
+<div class="container"><article class="post"><div class="post__content">{{ content }}</div></article></div>
+{% endif %}
+{% assign others = site.paintings | sort: "order" | where_exp: "item", "item.url != page.url" %}
+<section class="section">
+  <div class="container"><h2 class="section__title">Nog een schilderij</h2></div>
+  <div class="c-painting-strip">
+    {% for painting in others %}
+    <a href="{{ painting.url | relative_url }}"><img loading="lazy" src="{{ painting.image | relative_url }}" alt=""{% if painting.brightness %} style="filter: brightness({{ painting.brightness }})"{% endif %}><span>{{ painting.title }}</span></a>
+    {% endfor %}
+  </div>
+</section>

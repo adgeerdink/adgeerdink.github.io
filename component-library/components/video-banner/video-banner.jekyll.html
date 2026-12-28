@@ -1,0 +1,18 @@
+{%- comment -%}
+  Full-screen looping video without controls. Visitors who prefer less motion,
+  and phones that save data, see the still image (`poster`) instead: js/site.js.
+{%- endcomment -%}
+{% assign c = "c-video-banner" %}
+<section class="{{c}}">
+  <div class="{{c}}__media" aria-hidden="true">
+    <img class="{{c}}__poster" src="{{ include.poster | relative_url }}" alt="">
+    <video class="{{c}}__video" data-banner-video data-src="{{ include.video | relative_url }}" muted loop playsinline preload="none" tabindex="-1"></video>
+  </div>
+  <div class="{{c}}__content">
+    <h1 class="{{c}}__title">{{ include.title }}</h1>
+    <div class="{{c}}__buttons">
+      <a class="c-button c-button--primary" href="{{ include.button_url | relative_url }}">{{ include.button }}</a>
+      {% if include.button_2 %}<a class="c-button c-button--secondary" href="{{ include.button_2_url | relative_url }}">{{ include.button_2 }}</a>{% endif %}
+    </div>
+  </div>
+</section>

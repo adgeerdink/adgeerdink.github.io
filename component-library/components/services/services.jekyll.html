@@ -1,0 +1,50 @@
+{%- comment -%}
+  The Aanbod page: a summary of each activity with a link to its own page, and
+  the open question. Texts and images: _data/aanbod.yml
+{%- endcomment -%}
+{% assign c = "c-services" %}
+{% capture placeholder %}{% if jekyll.environment != "production" %}[tekst volgt]{% endif %}{% endcapture %}
+<div class="{{c}}">
+  {% for service in site.data.aanbod.services %}
+  {% capture service_url %}{{ '/aanbod/' | relative_url }}{{ service.id }}/{% endcapture %}
+  <section class="{{c}}__item" id="{{ service.id }}">
+    <a class="{{c}}__image" href="{{ service_url }}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="{{ service.image | relative_url }}" alt="" style="object-position: {{ service.image_position | default: '50% 50%' }}"></a>
+    <div class="{{c}}__body">
+      <h2 class="{{c}}__title"><a href="{{ service_url }}">{{ service.title }}</a></h2>
+      <div class="{{c}}__text">{{ service.summary | default: placeholder | markdownify }}</div>
+      <p class="{{c}}__links">
+        <a class="{{c}}__link" href="{{ service_url }}">{{ service.more }}</a>
+        {% if site.available.contact_form %}<a class="{{c}}__link {{c}}__link--quiet" href="{{ '/contact/' | relative_url }}?onderwerp={{ service.subject | url_encode }}">{{ service.button }}</a>{% endif %}
+      </p>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% assign open = site.data.aanbod.open_question %}
+<section class="{{c}}__open" id="{{ open.id }}">
+  <img class="{{c}}__open-image" loading="lazy" src="{{ open.image | relative_url }}" alt="">
+  <div class="{{c}}__open-body">
+    <h2 class="{{c}}__open-title">{{ open.title }}</h2>
+    <p class="{{c}}__open-lead">{{ open.lead }}</p>
+    {% if open.text %}<div class="{{c}}__text">{{ open.text | markdownify }}</div>{% endif %}
+    {% if site.available.contact_form %}<a class="c-button c-button--primary" href="{{ '/contact/' | relative_url }}?onderwerp={{ open.subject | url_encode }}">{{ open.button }}</a>{% endif %}
+  </div>
+</section>
+{% if open.examples.size > 0 %}
+<section class="{{c}}__examples section">
+  <div class="container">
+    <h2>Zo kan het ook</h2>
+    <div class="{{c}}__examples-grid">
+      {% for example in open.examples %}
+      <article>
+        {% if example.image %}<img loading="lazy" src="{{ example.image | relative_url }}" alt="">{% endif %}
+        <h3>{% if example.url %}<a href="{{ example.url | relative_url }}">{{ example.title }}</a>{% else %}{{ example.title }}{% endif %}</h3>
+        <p>{{ example.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% elsif jekyll.environment != "production" %}
+<p class="container" style="padding-top: 24px">[voorbeelden volgen: vul ze in bij open_question &gt; examples in _data/aanbod.yml]</p>
+{% endif %}

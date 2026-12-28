@@ -7,3 +7,6 @@
 contact_form:
   endpoint: ""            # Apps Script web app URL, ends in /exec
   recaptcha_site_key: ""  # reCAPTCHA v3 site key (the key must allow the domain "localhost")
+
+newsletter:
+  endpoint: ""            # Newsletter web app URL, ends in /exec

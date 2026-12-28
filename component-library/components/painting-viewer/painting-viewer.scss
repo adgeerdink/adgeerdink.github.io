@@ -1,0 +1,330 @@
+/* Painting viewer */
+.c-viewer {
+  position: relative;
+  color: $text-color;
+  background: #050403;
+
+  &__stage {
+    position: relative;
+    height: calc(100vh - #{$header-height});   /* minus the header */
+    height: calc(100svh - #{$header-height});
+    min-height: 520px;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+
+    &:focus-visible {
+      outline: 3px solid $accent-color;
+      outline-offset: -3px;
+    }
+
+    &.is-zoomed {
+      touch-action: none;
+    }
+
+    &.is-dragging {
+      cursor: grabbing;
+    }
+  }
+
+  /* Without JavaScript: simply the whole painting */
+  &__canvas {
+    position: absolute;
+    inset: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+
+    &.is-flying {
+      transition: transform 1.7s cubic-bezier(.62, .02, .18, 1);
+    }
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  &__image--large {
+    opacity: 0;
+    transition: opacity .5s;
+
+    &.is-loaded {
+      opacity: 1;
+    }
+  }
+
+  /* Dims everything around the close-up, as if a candle is held to it */
+  &__shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s;
+    background: radial-gradient(ellipse var(--rx, 40%) var(--ry, 50%) at var(--sx, 50%) var(--sy, 50%), rgba(6, 5, 4, 0) 62%, rgba(6, 5, 4, .84) 100%);
+
+    &.is-on {
+      opacity: 1;
+    }
+  }
+
+  &__panel {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(620px, 100%);
+    padding: 0 0 48px $page-gutter;
+    pointer-events: none;
+
+    button {
+      pointer-events: auto;
+    }
+  }
+
+  &__stop {
+    margin-bottom: 28px;
+  }
+
+  &.is-ready &__stop:not(.is-active) {
+    display: none;
+  }
+
+  &.is-ready &__stop.is-active {
+    animation: viewerText .9s .35s both;
+  }
+
+  &__title {
+    margin: 0 0 12px;
+    max-width: 8.5em;
+    font-size: clamp(32px, 3.8vw, 54px);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    text-shadow: 0 1px 20px rgba(0, 0, 0, .7);
+  }
+
+  &__text {
+    margin: 0;
+    max-width: 20em;
+    font-size: 21px;
+    line-height: 1.5;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, .9);
+  }
+
+  &__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__zoom {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    color: inherit;
+    background: rgba(5, 4, 3, .6);
+    border: 1.5px solid $field-border-color;
+    border-radius: 50%;
+    cursor: pointer;
+
+    &:hover {
+      color: $on-accent-color;
+      background: $accent-color;
+      border-color: $accent-color;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $accent-color;
+      outline-offset: 3px;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  /* One dash per close-up; click to go there */
+  &__dashes {
+    display: flex;
+    margin: 0 8px;
+  }
+
+  &__dash {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 4px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      width: 12px;
+      height: 4px;
+      border-radius: 2px;
+      background: $text-color;
+      opacity: .4;
+      transition: width .4s, opacity .4s, background-color .4s;
+    }
+
+    &:hover::before {
+      opacity: 1;
+    }
+
+    &.is-active::before {
+      width: 36px;
+      background: $accent-color;
+      opacity: 1;
+    }
+  }
+
+  &__source {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    max-width: 430px;
+    margin: 0;
+    padding: 12px 18px;
+    font-size: 14px;
+    line-height: 1.45;
+    background: rgba(5, 4, 3, .78);
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  /* Phone: the texts sit below the painting instead of on top of it */
+  @media only screen and (max-width: $tablet) {
+    &__stage {
+      height: 62svh;
+      min-height: 380px;
+    }
+
+    &__panel,
+    &__source {
+      position: static;
+      width: auto;
+      max-width: none;
+    }
+
+    &__panel {
+      padding: 28px $page-gutter 24px;
+    }
+
+    &.is-ready &__stops {
+      min-height: 150px;
+    }
+
+    &__source {
+      padding: 0 $page-gutter 32px;
+      background: none;
+    }
+  }
+
+  &:fullscreen {
+    overflow-y: auto;
+
+    .c-viewer__stage {
+      height: 100%;
+    }
+  }
+}
+
+@keyframes viewerText {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-viewer .c-viewer__canvas,
+  .c-viewer .c-viewer__stop,
+  .c-viewer .c-viewer__shade {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* A single close-up inside a story or list: _includes/painting-detail.html */
+.c-painting-detail {
+  margin: 48px 0;
+
+  &__link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #050403;
+  }
+
+  &__crop {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    border-radius: 0;
+  }
+
+  /* Small whole painting showing where the close-up is */
+  &__locator {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    width: 92px;
+    box-shadow: 0 0 0 2px $text-color;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0;
+    }
+
+    span {
+      position: absolute;
+      box-shadow: 0 0 0 2px $accent-color;
+    }
+  }
+
+  figcaption {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.5;
+
+    strong {
+      display: block;
+      font-size: 20px;
+    }
+
+    small {
+      display: block;
+      color: $muted-color;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    a {
+      text-decoration: underline;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{%- comment -%} Blog posts with a certain tag. Hidden when there are none. {%- endcomment -%}
+{% assign stories = site.posts | where_exp: "post", "post.tags contains include.tag" %}
+{% if stories.size > 0 %}
+<section class="section">
+  <div class="container">
+    <div class="section__info"><h2 class="section__title">{{ include.title }}</h2></div>
+    <div class="row">
+      {% for post in stories %}
+        {% bookshop blog-card post=post %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

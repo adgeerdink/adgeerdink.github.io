@@ -1,0 +1,133 @@
+/* Timeline by year */
+.c-timeline {
+  @include page-width;
+  padding-bottom: 128px;
+
+  &__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 72px;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__chip {
+    min-height: 48px;
+    padding: 0 20px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: $text-color;
+    background: transparent;
+    border: 1.5px solid $field-border-color;
+    border-radius: 24px;
+    cursor: pointer;
+
+    &[aria-pressed="true"] {
+      color: $on-accent-color;
+      background: $accent-color;
+      border-color: $accent-color;
+    }
+  }
+
+  &__year {
+    display: grid;
+    grid-template-columns: clamp(160px, 24vw, 300px) minmax(0, 1fr);
+    gap: 0 32px;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__number {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+    margin: 0;
+    padding-bottom: 56px;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: .9;
+    letter-spacing: -.05em;
+  }
+
+  &__items {
+    padding: 0 0 56px 40px;
+    border-left: 1px solid $border-color;
+  }
+
+  &__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+
+    &[hidden] {
+      display: none;
+    }
+
+    & + & {
+      margin-top: 40px;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -46px;
+      top: 10px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: $accent-color;
+    }
+  }
+
+  &__image img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: $global-radius;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  &__meta,
+  &__text {
+    margin: 6px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: $muted-color;
+  }
+
+  @media only screen and (max-width: $tablet) {
+    &__year {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__number {
+      position: static;
+      padding-bottom: 24px;
+    }
+
+    &__items {
+      padding-left: 24px;
+      margin-left: 7px;
+    }
+
+    &__item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+
+      &::before {
+        left: -30px;
+      }
+    }
+  }
+}

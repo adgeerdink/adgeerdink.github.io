@@ -1,0 +1,7 @@
+{%- comment -%} All quotes from clients (collections/_testimonials) with the activity they are about {%- endcomment -%}
+{% assign c = "c-testimonials-list" %}
+<ul class="{{c}} list-reset">
+  {% for quote in site.testimonials %}
+  <li>{% bookshop testimonial-card testimonial-item=quote show_category=true %}</li>
+  {% endfor %}
+</ul>

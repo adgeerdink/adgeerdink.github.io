@@ -1,17 +1,29 @@
-footer_menu__settings:
-  menu__items:
-    - title: 'Home'
-      url: '/'
-    - title: 'Projecten'
-      url: '/projects/'
-    - title: 'Over mij'
-      url: '/about/'
-    - title: 'Nieuws'
-      url: '/nieuws/'
-      feature: news
-    - title: 'Blog'
-      url: '/blog/'
-      feature: blog
+# Footer links per group; the group title links to `url`. Items with `feature` disappear when that section is
+# switched off or empty (see features in _config.yml).
+groups:
+  - title: Ontdek
+    url: /ontdek/
+    items:
+      - {title: Verhalen, url: /blog/, feature: blog}
+      - {title: Schilderijen van dichtbij, url: /schilderijen/, feature: paintings}
+      - {title: Sinterklaas, url: /sinterklaas/}
+  - title: Aanbod
+    url: /aanbod/
+    items:
+      - {title: Lezingen, url: /aanbod/lezingen/}
+      - {title: Cursus, url: /aanbod/cursus/}
+      - {title: Dagvoorzitter, url: /aanbod/dagvoorzitter/}
+      - {title: Open vraag, url: /aanbod/#open-vraag}
+      - {title: Publicaties, url: /publicaties/, feature: publications}
+      - {title: Agenda, url: /agenda/, feature: agenda}
+      - {title: Wat anderen zeggen, url: /aanbod/wat-anderen-zeggen/, feature: testimonials}
+      - {title: Door de jaren heen, url: /aanbod/door-de-jaren-heen/, feature: portfolio}
+  - title: Over mij
+    url: /about/
+    items:
+      - {title: Wie ik ben, url: /about/}
+      - {title: Nieuws, url: /nieuws/, feature: news}
+      - {title: Contact, url: /contact/, feature: contact_form}
 
 # Shown after "<build year> ©" in the footer (see _includes/footer.html)
 copyright_text_html: >-

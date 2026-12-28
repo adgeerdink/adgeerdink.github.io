@@ -1,0 +1,7 @@
+# Kinds of activities, used by the agenda, the quotes and "Door de jaren heen".
+# Add a line to add a category; use its id as `category:` in an item.
+- {id: theater, title: Theatervoorstelling, plural: Theatervoorstellingen}
+- {id: lezing, title: Lezing, plural: Lezingen}
+- {id: cursus, title: Cursus, plural: Cursussen}
+- {id: dagvoorzitter, title: Dagvoorzitter, plural: Dagvoorzitterschappen}
+- {id: tentoonstelling, title: Tentoonstelling, plural: Tentoonstellingen}

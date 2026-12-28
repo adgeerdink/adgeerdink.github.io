@@ -1,6 +1,6 @@
 {% assign c = "c-page-heading" %}
 <div class="container">
-  <div class="{{c}}">
+  <div class="{{c}}{% if include.title.size > 18 %} {{c}}--long{% endif %}">
     <h1 class="{{c}}__title">{{ include.title }}</h1>
     {% if include.description %}
       <p class="{{c}}__description">{{ include.description }}</p>

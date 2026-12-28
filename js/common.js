@@ -1,36 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
   'use strict';
 
-  /* =======================
-  // Menu
-  ======================= */
-  var body = document.querySelector("body"),
-  menuOpenIcon = document.querySelector(".nav__icon-menu"),
-  menuCloseIcon = document.querySelector(".nav__icon-close"),
-  menuList = document.querySelector(".main-nav");
-
-  menuOpenIcon.addEventListener("click", () => {
-    menuOpen();
-  });
-
-  menuCloseIcon.addEventListener("click", () => {
-    menuClose();
-  });
-
-  function menuOpen() {
-    menuList.classList.add("is-open");
-  }
-
-  function menuClose() {
-    menuList.classList.remove("is-open");
-  }
-
-  /* =======================
-  // Animation Load Page
-  ======================= */
-  setTimeout(function(){
-    body.classList.add("is-in");
-  },150)
+  var body = document.querySelector("body");
 
   /* ==================================
   // Stop Animations After All Have Run
@@ -75,54 +46,6 @@ document.addEventListener("DOMContentLoaded", function () {
     offset: 30
     });
   }
-
-  /* ============================
-  // Testimonials Slider
-  ============================ */
-  if (document.querySelector(".my-slider")) {
-    var slider = tns({
-      container: ".my-slider",
-      items: 3,
-      slideBy: 1,
-      gutter: 20,
-      nav: false,
-      mouseDrag: true,
-      autoplay: false,
-      controlsContainer: "#customize-controls",
-      responsive: {
-        1024: {
-          items: 3,
-        },
-        768: {
-          items: 2,
-        },
-        0: {
-          items: 1,
-        }
-      }
-    });
-  }
-
-
-  /* ============================
-  // iTyped
-  ============================ */
-  if (document.querySelector(".c-subscribe")) {
-    var options = {
-      strings: itype_text,
-      typeSpeed: 100,
-      backSpeed: 50,
-      startDelay: 200,
-      backDelay: 1500,
-      loop: true,
-      showCursor: true,
-      cursorChar: "|",
-      onFinished: function(){}
-    }
-
-    ityped.init('#ityped', options);
-  }
-
 
   /* ============================
   // Scroll to top

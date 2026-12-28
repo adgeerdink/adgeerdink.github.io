@@ -1,0 +1,77 @@
+/*
+ * Sinterklaas: cardinal red and gold; blocks and footer are darker shades of the
+ * same red. The page colour is also in --shade.
+ * The gold comes from a liturgical galloon ("sinterklaasband"). Drawings of its
+ * motif are kept in images/sinterklaas, but are not used on the site.
+ * For pages with `theme: sinterklaas` and stories tagged "sinterklaas" (see
+ * _layouts/default.html).
+ */
+@font-face {
+  font-family: "Fette Egyptienne";
+  src: url("/fonts/fette-egyptienne.woff") format("woff");
+  font-display: swap;
+}
+
+.theme-sinterklaas {
+  --bg: #8e000e;
+  --surface: #72000b;
+  --text: #fff3e2;
+  --muted: #f3d3c3;
+  --accent: #e2b341;
+  --on-accent: #4a0007;
+  --line: rgba(255, 243, 226, .28);
+  --field-line: rgba(255, 243, 226, .6);
+  --shade: 142, 0, 14;
+  --error: #ffd9cf;
+
+  .c-page-hero__title,
+  .c-page-heading__title {
+    color: #d39a22;   /* deeper than the accent colour */
+  }
+
+  /* No red at the top: the menu bar and the painting keep the neutral dark of the other pages */
+  .c-header {
+    --bg: #0d0b09;
+  }
+
+  /* The painting fills the whole screen */
+  .c-page-hero__stage {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /*
+   * Chocolate letters: heavy capitals with square serifs, the first one larger.
+   * Credit and terms of the font: fonts/fette-egyptienne.txt.
+   */
+  .c-page-hero__title {
+    font-family: "Fette Egyptienne", Rockwell, serif;
+    font-size: clamp(22px, 7.5vw, 98px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+
+    &::first-letter {
+      font-size: 1.45em;
+    }
+  }
+
+  .c-page-hero__stage::after {
+    background: linear-gradient(180deg, rgba(13, 11, 9, .7) 0, rgba(13, 11, 9, .05) 32%, rgba(13, 11, 9, .15) 55%, rgba(13, 11, 9, .8) 100%);
+  }
+
+  .c-page-hero__lead {
+    padding-top: 56px;
+  }
+
+  ::placeholder {
+    color: $muted-color;
+    opacity: .85;
+  }
+
+  .footer {
+    background: #5c0009;
+    border-top: 0;
+  }
+}

@@ -8,15 +8,23 @@ under_construction: true
 
 # Switch parts of the site on or off.
 features:
-  # Whole sections: when false, their pages, items and menu links are left out
-  # of the site (see _plugins/feature_toggles.rb).
-  blog: true          # Blog posts: collections/_posts, /blog/
-  news: true          # News items: collections/_news, /nieuws/
+  # Sections: when false, or when a section has no items yet, its pages, items
+  # and menu links are left out (see _plugins/feature_toggles.rb).
+  blog: true           # Stories: collections/_posts, /blog/
+  news: true           # News about Ad: collections/_news, /nieuws/
+  portfolio: true      # "Door de jaren heen" timeline: collections/_portfolio
+  agenda: true         # Upcoming events: collections/_agenda, /agenda/
+  paintings: true      # Paintings up close: collections/_paintings, /schilderijen/
+  publications: true  # Books: collections/_publications. Set to true once there is one
+  testimonials: true   # Quotes from clients: collections/_testimonials
   # Blocks: when false, the block is not shown anywhere on the site.
-  newsletter: true    # Newsletter sign-up block on pages and below posts/news
-  testimonials: true  # "Tevreden klanten" slider on the home page
-  sharing: false      # Share buttons below blog posts and news items
-  contact_form: true  # Contact form on the home page
+  newsletter: true     # Newsletter sign-up (needs newsletter.endpoint below)
+  sharing: false       # Share buttons below blog posts and news items
+  contact_form: true   # Contact form on /contact/
+
+# Season of the home page: "auto" follows the date (see _data/seasons.yml), or fix
+# it: lente, zomer, herfst, winter, sinterklaas. Preview one with /?seizoen=lente
+season: auto
 
 # Contact form backend: a Google Apps Script web app (see google-apps-script/README.md).
 # Leave these empty here. On GitHub they are filled in from the repository
@@ -27,6 +35,11 @@ features:
 contact_form:
   endpoint: "https://script.google.com/macros/s/AKfycbxFSQ71rM9_WMjwnsDYWEugQFLsC-7j-_yNrtxEsVUHJ94jpdFCQ7uCN4qdki8rlms/exec"            # Web app URL, ends in /exec
   recaptcha_site_key: "6LdEalIuAAAAAG55q965FYBgUjobR08S5DY-1iM4"  # reCAPTCHA v3 site key
+
+# Newsletter backend: a second Apps Script (see google-apps-script/newsletter/README.md).
+# On GitHub it is filled in from the repository variable NEWSLETTER_ENDPOINT.
+newsletter:
+  endpoint: ""            # Web app URL, ends in /exec
 
 plugins:
   - jekyll-bookshop
@@ -53,6 +66,7 @@ exclude:
   - package.json
   - foto-toestemming.xlsx
   - google-apps-script
+  - bin
 
 collections_dir: 'collections'
 
@@ -60,17 +74,25 @@ collections:
   pages:
     output: true
     permalink: /:slug/
-  projects:
-    output: true
-    permalink: /project/:slug/
-  testimonials:
-    output: false
   posts:
     output: true
     permalink: /blog/:slug/
   news:
     output: true
     permalink: /nieuws/:slug/
+  portfolio:
+    output: true
+    permalink: /aanbod/door-de-jaren-heen/:slug/
+  paintings:
+    output: true
+    permalink: /schilderijen/:slug/
+  publications:
+    output: true
+    permalink: /publicaties/:slug/
+  agenda:
+    output: false
+  testimonials:
+    output: false
 
 defaults:
   - scope:
@@ -83,10 +105,6 @@ defaults:
     values:
       permalink: /
   - scope:
-      type: projects
-    values:
-      layout: project
-  - scope:
       type: posts
     values:
       layout: post
@@ -94,6 +112,18 @@ defaults:
       type: news
     values:
       layout: news
+  - scope:
+      type: portfolio
+    values:
+      layout: portfolio
+  - scope:
+      type: paintings
+    values:
+      layout: painting
+  - scope:
+      type: publications
+    values:
+      layout: publication
 
 # Tags
 tag_page_dir: tag
