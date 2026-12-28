@@ -24,11 +24,16 @@
   }
 
   &__title {
-    margin: 0 0 14px;
+    margin: 0 0 8px;
     font-size: 16px;
     font-weight: 400;
     letter-spacing: 0;
     color: $muted-color;
+
+    a {
+      display: inline-block;
+      padding: 6px 0;
+    }
   }
 
   &__groups li {

@@ -6,7 +6,7 @@
     <nav class="footer__groups" aria-label="Alle onderdelen">
       {% for group in site.data.footer.groups %}
       <div>
-        <h2 class="footer__title">{{ group.title }}</h2>
+        <h2 class="footer__title"><a href="{{ group.url | relative_url }}">{{ group.title }}</a></h2>
         <ul class="list-reset">
           {% for item in group.items %}
           {% if item.feature and site.available[item.feature] != true %}{% continue %}{% endif %}
