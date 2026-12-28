@@ -82,7 +82,7 @@ collections:
     permalink: /nieuws/:slug/
   portfolio:
     output: true
-    permalink: /door-de-jaren-heen/:slug/
+    permalink: /aanbod/door-de-jaren-heen/:slug/
   paintings:
     output: true
     permalink: /schilderijen/:slug/

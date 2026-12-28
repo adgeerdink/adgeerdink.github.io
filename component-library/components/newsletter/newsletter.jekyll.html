@@ -28,7 +28,10 @@
         </div>
         <input type="hidden" name="started_at" value="">
         <p class="{{c}}__notice">
-          Je e-mailadres wordt alleen hiervoor gebruikt. Afmelden kan met één klik in elke e-mail. Dit formulier is beveiligd met reCAPTCHA; het
+          Je e-mailadres wordt alleen hiervoor gebruikt. Afmelden kan met één klik in elke e-mail.</p>
+        {%- comment -%} Appears once someone starts typing; reCAPTCHA is loaded at that moment too (js/forms.js) {%- endcomment -%}
+        <p class="{{c}}__notice" data-form-notice hidden>
+          Dit formulier is beveiligd met reCAPTCHA; het
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacybeleid</a> en de
           <a href="https://policies.google.com/terms" target="_blank" rel="noopener">servicevoorwaarden</a> van Google zijn van toepassing.
         </p>

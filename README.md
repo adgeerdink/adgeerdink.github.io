@@ -23,7 +23,7 @@ Copy an example item, change it, and remove the line `example: true`. Items with
 | Story | `collections/_posts` | The tag `sinterklaas` gives it the Sinterklaas look |
 | News about Ad | `collections/_news` | |
 | Event | `collections/_agenda` | Disappears by itself after the last day |
-| "Door de jaren heen" | `collections/_portfolio` | `category` from `_data/categories.yml` |
+| "Door de jaren heen" | `collections/_portfolio` | At the bottom of Aanbod; `category` from `_data/categories.yml` |
 | Painting | `collections/_paintings` | See below |
 | Book | `collections/_publications` | Also set `features.publications: true` |
 | Quote from a client | `collections/_testimonials` | |

@@ -7,7 +7,7 @@ logo_image:
 menu__items:
   - title: Ontdek
     url: /ontdek/
-    under: [/ontdek/, /blog/, /schilderijen/, /sinterklaas/, /door-de-jaren-heen/, /tag/]
+    under: [/ontdek/, /blog/, /schilderijen/, /sinterklaas/, /tag/]
   - title: Aanbod
     url: /aanbod/
     under: [/aanbod/, /agenda/]

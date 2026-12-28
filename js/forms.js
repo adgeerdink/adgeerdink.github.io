@@ -3,7 +3,8 @@
  * Google Apps Script web app (see google-apps-script/) and shows the result in
  * place. The form needs elements with data-form-fields, data-form-status and
  * data-form-thanks, and data-recaptcha-action matching the script.
- * reCAPTCHA v3 is only loaded once someone starts using the form.
+ * reCAPTCHA v3 is only loaded once someone starts filling in the form; a text
+ * about it with data-form-notice appears at the same moment.
  */
 (function () {
   'use strict';
@@ -68,7 +69,9 @@
     if (subject && asked && !subject.value) subject.value = asked.slice(0, subject.maxLength > 0 ? subject.maxLength : 120);
 
     // Load reCAPTCHA as soon as someone starts filling in the form
-    form.addEventListener('focusin', function () {
+    var notice = form.querySelector('[data-form-notice]');
+    form.addEventListener('input', function () {
+      if (notice) notice.hidden = false;
       loadRecaptcha(siteKey).catch(function () { /* shown on submit */ });
     }, { once: true });
 

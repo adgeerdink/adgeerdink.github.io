@@ -1,12 +1,15 @@
 {%- comment -%}
   "Door de jaren heen": everything in collections/_portfolio, newest first,
   grouped by year. The filter only offers categories that are in use; it needs
-  JavaScript (js/site.js) and stays hidden without it.
+  JavaScript (js/site.js) and stays hidden without it. Hidden without items.
 {%- endcomment -%}
 {% assign c = "c-timeline" %}
+{% if site.available.portfolio %}
 {% assign items = site.portfolio | sort: "date" | reverse %}
 {% assign used = items | map: "category" | uniq | compact %}
-<section class="{{c}}" data-timeline>
+<section class="{{c}}" id="door-de-jaren-heen" data-timeline>
+  <h2 class="{{c}}__heading">{{ include.title }}</h2>
+  <p class="{{c}}__description">{{ include.description }}</p>
   {% if used.size > 1 %}
   <div class="{{c}}__filter" role="group" aria-label="Toon soort activiteit" data-timeline-filter hidden>
     <button type="button" class="{{c}}__chip" data-category="" aria-pressed="true">Alles</button>
@@ -18,14 +21,14 @@
   {% assign years = items | group_by_exp: "item", "item.date | date: '%Y'" %}
   {% for year in years %}
   <section class="{{c}}__year" data-timeline-year>
-    <h2 class="{{c}}__number">{{ year.name }}</h2>
+    <h3 class="{{c}}__number">{{ year.name }}</h3>
     <ul class="{{c}}__items list-reset">
       {% for item in year.items %}
       {% assign category = site.data.categories | where: "id", item.category | first %}
       <li class="{{c}}__item" data-category="{{ item.category }}">
         {% if item.image %}<a class="{{c}}__image" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="{{ item.image | relative_url }}" alt=""></a>{% endif %}
         <div>
-          <h3 class="{{c}}__title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+          <h4 class="{{c}}__title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h4>
           <p class="{{c}}__meta">{{ category.title }}{% if item.location %} in {{ item.location }}{% endif %}</p>
           {% if item.description %}<p class="{{c}}__text">{{ item.description }}</p>{% endif %}
         </div>
@@ -35,3 +38,4 @@
   </section>
   {% endfor %}
 </section>
+{% endif %}
