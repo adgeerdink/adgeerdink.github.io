@@ -1,6 +1,6 @@
 /*
  * Sinterklaas: cardinal red and gold; blocks and footer are darker shades of the
- * same red. The page colour is also in --shade and in _includes/head.html.
+ * same red. The page colour is also in --shade.
  * The gold and the motif come from a liturgical galloon ("sinterklaasband"):
  * images/sinterklaas/galon-goud.svg (gold on gold) fills the title letters.
  * galon.svg next to it, the bordeaux band, is kept but not used on the site.
@@ -41,9 +41,17 @@
     }
   }
 
-  /* Dark at the top and red only at the bottom: a red haze would hide the faces */
+  /* No red at the top: the menu bar and the painting keep the neutral dark of the other pages */
+  .c-header {
+    --bg: #0d0b09;
+  }
+
   .c-page-hero__stage::after {
-    background: linear-gradient(180deg, rgba(30, 0, 3, .7) 0, rgba(30, 0, 3, .08) 32%, rgba(var(--shade), .12) 55%, rgba(var(--shade), .7) 82%, rgb(var(--shade)) 100%);
+    background: linear-gradient(180deg, rgba(13, 11, 9, .7) 0, rgba(13, 11, 9, .05) 32%, rgba(13, 11, 9, .15) 55%, rgba(13, 11, 9, .8) 100%);
+  }
+
+  .c-page-hero__lead {
+    padding-top: 56px;
   }
 
   ::placeholder {
