@@ -1,37 +1,27 @@
-{%- comment -%} Hidden when features.testimonials is false or there are no quotes yet {%- endcomment -%}
-{% if site.available.testimonials %}
-<!-- begin testimonials -->
-<section class="section testimonials animate">
+{%- comment -%}
+  Slider with quotes from clients (collections/_testimonials).
+  `category`: only quotes about that activity. `limit`: at most that many.
+  Hidden when features.testimonials is false or there are no quotes for it.
+{%- endcomment -%}
+{% assign quotes = site.testimonials %}
+{% if include.category %}{% assign quotes = quotes | where: "category", include.category %}{% endif %}
+{% if site.available.testimonials and quotes.size > 0 %}
+<section class="c-testimonials section" data-slider>
   <div class="container">
-    <div class="row">
-      <div class="col col-12">
-
-        <div class="section__info">
-          <div class="section__head">
-            <h2 class="section__title">{{ include.title }}</h2>
-            <ul class="controls list-reset" id="customize-controls" aria-label="Slidernavigatie" tabindex="0">
-              <li class="prev" data-controls="prev" aria-controls="customize" tabindex="-1">
-                <ion-icon name="arrow-back"></ion-icon>
-              </li>
-              <li class="next" data-controls="next" aria-controls="customize" tabindex="-1">
-                <ion-icon name="arrow-forward"></ion-icon>
-              </li>
-            </ul>
-          </div>
-          <div class="section__description">{{ include.description_html }}</div>
+    <div class="section__info">
+      <div class="section__head">
+        <h2 class="section__title">{{ include.title }}</h2>
+        <div class="section__links">
+          {% bookshop_include slider-controls %}
+          <a class="section__link" href="{{ '/aanbod/wat-anderen-zeggen/' | relative_url }}">Alle reacties</a>
         </div>
-
-        {% if include.show_testimonials %}
-        <div class="testimonials__slider my-slider">
-          {% for testimonial-item in site.testimonials %}
-            {% bookshop testimonial-card testimonial-item=testimonial-item %}
-          {% endfor %}
-        </div>
-        {% endif %}
-
       </div>
     </div>
+    <ul class="c-slider c-slider--quotes list-reset" data-slider-track>
+      {% for quote in quotes limit: include.limit %}
+      <li>{% bookshop testimonial-card testimonial-item=quote %}</li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
-<!-- end testimonials -->
 {% endif %}

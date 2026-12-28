@@ -22,6 +22,7 @@
   }
 
   &__image {
+    display: block;
     aspect-ratio: 5 / 4;
     overflow: hidden;
     border-radius: $global-radius;
@@ -49,12 +50,23 @@
     }
   }
 
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 32px;
+    margin: 0;
+  }
+
   &__link {
     @include accent-link;
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     font-size: 19px;
+
+    &--quiet {
+      color: $text-color;
+    }
   }
 
   &__open {

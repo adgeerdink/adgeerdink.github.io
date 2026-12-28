@@ -10,12 +10,13 @@ groups:
   - title: Aanbod
     url: /aanbod/
     items:
-      - {title: Lezingen, url: /aanbod/#lezingen}
-      - {title: Cursus, url: /aanbod/#cursus}
-      - {title: Dagvoorzitter, url: /aanbod/#dagvoorzitter}
+      - {title: Lezingen, url: /aanbod/lezingen/}
+      - {title: Cursus, url: /aanbod/cursus/}
+      - {title: Dagvoorzitter, url: /aanbod/dagvoorzitter/}
       - {title: Open vraag, url: /aanbod/#open-vraag}
       - {title: Agenda, url: /agenda/, feature: agenda}
-      - {title: Door de jaren heen, url: /aanbod/#door-de-jaren-heen, feature: portfolio}
+      - {title: Wat anderen zeggen, url: /aanbod/wat-anderen-zeggen/, feature: testimonials}
+      - {title: Door de jaren heen, url: /aanbod/door-de-jaren-heen/, feature: portfolio}
   - title: Over mij
     url: /about/
     items:

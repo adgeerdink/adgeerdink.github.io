@@ -1,8 +1,12 @@
-{%- comment -%} Quote from a client (collections/_testimonials) {%- endcomment -%}
+{%- comment -%} Quote from a client (collections/_testimonials); `show_category` adds the activity {%- endcomment -%}
 {% assign c = "c-testimonial-card" %}
 {% assign item = include.testimonial-item %}
 <div class="{{c}}">
   <figure class="{{c}}__content">
+    {% if include.show_category and item.category %}
+    {% assign category = site.data.categories | where: "id", item.category | first %}
+    <p class="{{c}}__category">{{ category.title }}</p>
+    {% endif %}
     <blockquote class="{{c}}__client-text">{{ item.blurb }}</blockquote>
     <figcaption class="{{c}}__client-meta">
       {% if item.image %}<img src="{{ item.image | relative_url }}" alt="">{% endif %}

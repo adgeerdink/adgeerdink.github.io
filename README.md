@@ -23,11 +23,11 @@ Copy an example item, change it, and remove the line `example: true`. Items with
 | Story | `collections/_posts` | The tag `sinterklaas` gives it the Sinterklaas look |
 | News about Ad | `collections/_news` | |
 | Event | `collections/_agenda` | Disappears by itself after the last day |
-| "Door de jaren heen" | `collections/_portfolio` | At the bottom of Aanbod; `category` from `_data/categories.yml` |
+| "Door de jaren heen" | `collections/_portfolio` | `category` (from `_data/categories.yml`) decides on which activity page it appears |
 | Painting | `collections/_paintings` | See below |
 | Book | `collections/_publications` | Also set `features.publications: true` |
-| Quote from a client | `collections/_testimonials` | |
-| Lezingen, Cursus, Dagvoorzitter, Open vraag | `_data/aanbod.yml` | |
+| Quote from a client | `collections/_testimonials` | `category` decides on which activity page it appears |
+| Lezingen, Cursus, Dagvoorzitter, Open vraag | `_data/aanbod.yml` | `summary` for Aanbod, `text` for the page of its own |
 | Areas of expertise | `_data/expertise.yml` | |
 
 **Painting up close.** Prepare the two image sizes with `sh bin/prepare-painting.sh scan.jpg name` (needs ImageMagick); it prints the width and height to fill in. Each close-up in `details` has an `area: [left, top, width, height]` in percentages of the painting. Always fill in `source`. To show one close-up inside a story:

@@ -1,14 +1,21 @@
-{%- comment -%} The Aanbod page. Texts and images: _data/aanbod.yml {%- endcomment -%}
+{%- comment -%}
+  The Aanbod page: a summary of each activity with a link to its own page, and
+  the open question. Texts and images: _data/aanbod.yml
+{%- endcomment -%}
 {% assign c = "c-services" %}
 {% capture placeholder %}{% if jekyll.environment != "production" %}[tekst volgt]{% endif %}{% endcapture %}
 <div class="{{c}}">
   {% for service in site.data.aanbod.services %}
+  {% capture service_url %}{{ '/aanbod/' | relative_url }}{{ service.id }}/{% endcapture %}
   <section class="{{c}}__item" id="{{ service.id }}">
-    <div class="{{c}}__image"><img loading="lazy" src="{{ service.image | relative_url }}" alt="" style="object-position: {{ service.image_position | default: '50% 50%' }}"></div>
+    <a class="{{c}}__image" href="{{ service_url }}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="{{ service.image | relative_url }}" alt="" style="object-position: {{ service.image_position | default: '50% 50%' }}"></a>
     <div class="{{c}}__body">
-      <h2 class="{{c}}__title">{{ service.title }}</h2>
-      <div class="{{c}}__text">{{ service.text | default: placeholder | markdownify }}</div>
-      {% if site.available.contact_form %}<a class="{{c}}__link" href="{{ '/contact/' | relative_url }}?onderwerp={{ service.subject | url_encode }}">{{ service.button }}</a>{% endif %}
+      <h2 class="{{c}}__title"><a href="{{ service_url }}">{{ service.title }}</a></h2>
+      <div class="{{c}}__text">{{ service.summary | default: placeholder | markdownify }}</div>
+      <p class="{{c}}__links">
+        <a class="{{c}}__link" href="{{ service_url }}">{{ service.more }}</a>
+        {% if site.available.contact_form %}<a class="{{c}}__link {{c}}__link--quiet" href="{{ '/contact/' | relative_url }}?onderwerp={{ service.subject | url_encode }}">{{ service.button }}</a>{% endif %}
+      </p>
     </div>
   </section>
   {% endfor %}

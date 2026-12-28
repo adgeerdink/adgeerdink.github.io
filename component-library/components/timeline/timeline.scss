@@ -1,19 +1,7 @@
 /* Timeline by year */
 .c-timeline {
   @include page-width;
-  padding-top: 112px;
-  padding-bottom: 96px;
-
-  &__heading {
-    margin: 0 0 16px;
-    font-size: $font-size-section;
-  }
-
-  &__description {
-    margin: 0 0 40px;
-    font-size: 19px;
-    color: $muted-color;
-  }
+  padding-bottom: 128px;
 
   &__filter {
     display: flex;
@@ -119,9 +107,6 @@
   }
 
   @media only screen and (max-width: $tablet) {
-    padding-top: 72px;
-    padding-bottom: 56px;
-
     &__year {
       grid-template-columns: minmax(0, 1fr);
     }

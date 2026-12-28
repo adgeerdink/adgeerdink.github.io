@@ -1,26 +1,48 @@
-# The subheadings of the Aanbod page. Leave `text` empty to show "[tekst volgt]"
-# in local builds; on the live site an empty text is left out.
+# Lezingen, Cursus and Dagvoorzitter: `summary` is the short text on the Aanbod page,
+# `text` the full text on the page of its own (collections/_pages/aanbod).
+# Leave them empty to show "[tekst volgt]" in local builds; on the live site an
+# empty text is left out.
+# `category` (an id from categories.yml) decides which quotes and past work appear on the page.
 # `subject` is filled in on the contact form.
 services:
   - id: lezingen
     title: Lezingen
+    category: lezing
+    summary:
     text:
+    more: Meer over lezingen
     button: Vraag een lezing aan
     subject: Aanvraag lezing
     image: /images/paintings/details/kaars.jpg
+    page_image: /images/paintings/avondschool.jpg
+    page_image_alt: Leerlingen lezen en schrijven bij kaarslicht op De avondschool van Gerard Dou
+    page_image_position: 22% 62%
+    page_image_brightness: 1.3
   - id: cursus
     title: Cursus
+    category: cursus
+    summary:
     text:
+    more: Meer over de cursus
     button: Vraag naar een cursus
     subject: Vraag over een cursus
     image: /images/paintings/details/tulpen.jpg
+    page_image: /images/paintings/stilleven-met-bloemen.jpg
+    page_image_alt: Tulpen op een bloemstilleven
+    page_image_position: 50% 30%
   - id: dagvoorzitter
     title: Dagvoorzitter
+    category: dagvoorzitter
+    summary:
     text:
+    more: Meer over Ad als dagvoorzitter
     button: Vraag Ad als dagvoorzitter
     subject: Aanvraag dagvoorzitter
     image: /images/paintings/details/muzikanten.jpg
     image_position: 50% 25%
+    page_image: /images/paintings/buitenpartij.jpg
+    page_image_alt: Een vrolijk gezelschap in de open lucht
+    page_image_position: 50% 60%
 
 open_question:
   id: open-vraag

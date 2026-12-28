@@ -1,0 +1,13 @@
+{%- comment -%}
+  Top of the pages Lezingen, Cursus and Dagvoorzitter: painting, text and request
+  button. `service` is an id in _data/aanbod.yml.
+{%- endcomment -%}
+{% assign service = site.data.aanbod.services | where: "id", include.service | first %}
+{% capture placeholder %}{% if jekyll.environment != "production" %}[tekst volgt]{% endif %}{% endcapture %}
+{% bookshop page-hero title=service.title image=service.page_image image_alt=service.page_image_alt image_position=service.page_image_position image_brightness=service.page_image_brightness %}
+{%- comment -%} After the hero, which sets its own `c` {%- endcomment -%}
+{% assign c = "c-service-page" %}
+<div class="{{c}}">
+  <div class="{{c}}__text">{{ service.text | default: placeholder | markdownify }}</div>
+  {% if site.available.contact_form %}<a class="c-button c-button--primary" href="{{ '/contact/' | relative_url }}?onderwerp={{ service.subject | url_encode }}">{{ service.button }}</a>{% endif %}
+</div>

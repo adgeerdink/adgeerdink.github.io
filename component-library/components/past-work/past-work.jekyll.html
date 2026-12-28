@@ -1,0 +1,34 @@
+{%- comment -%}
+  "Door de jaren heen" as a slider, newest first (collections/_portfolio); the
+  full overview is the timeline component on /aanbod/door-de-jaren-heen/.
+  `category`: only that activity. `limit`: at most that many. Hidden without items.
+{%- endcomment -%}
+{% assign c = "c-past-work" %}
+{% assign items = site.portfolio | sort: "date" | reverse %}
+{% if include.category %}{% assign items = items | where: "category", include.category %}{% endif %}
+{% if site.available.portfolio and items.size > 0 %}
+<section class="{{c}} section" data-slider>
+  <div class="container">
+    <div class="section__info">
+      <div class="section__head">
+        <h2 class="section__title">{{ include.title }}</h2>
+        <div class="section__links">
+          {% bookshop_include slider-controls %}
+          <a class="section__link" href="{{ '/aanbod/door-de-jaren-heen/' | relative_url }}{% if include.category %}?soort={{ include.category }}{% endif %}">Bekijk alles</a>
+        </div>
+      </div>
+    </div>
+    <ul class="c-slider list-reset" data-slider-track>
+      {% for item in items limit: include.limit %}
+      {% assign category = site.data.categories | where: "id", item.category | first %}
+      <li class="{{c}}__item">
+        {% if item.image %}<a class="{{c}}__image" href="{{ item.url | relative_url }}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="{{ item.image | relative_url }}" alt=""></a>{% endif %}
+        <p class="{{c}}__year">{{ item.date | date: "%Y" }}</p>
+        <h3 class="{{c}}__title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
+        <p class="{{c}}__meta">{{ category.title }}{% if item.location %} in {{ item.location }}{% endif %}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

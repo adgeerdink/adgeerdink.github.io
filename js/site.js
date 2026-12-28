@@ -1,5 +1,5 @@
 /*
- * Behaviour shared by all pages: menu, video banner, candle, agenda, timeline.
+ * Behaviour shared by all pages: menu, video banner, candle, agenda, timeline, sliders.
  */
 (function () {
   'use strict';
@@ -168,6 +168,30 @@
     show(new URLSearchParams(location.search).get('soort') || '');
   }
 
+  /* Slider: arrows move one card; hidden when everything fits */
+  function setupSlider(slider) {
+    var track = slider.querySelector('[data-slider-track]');
+    var controls = slider.querySelector('[data-slider-controls]');
+    var prev = controls.querySelector('[data-slider-prev]');
+    var next = controls.querySelector('[data-slider-next]');
+
+    function update() {
+      var room = track.scrollWidth - track.clientWidth;
+      controls.hidden = room < 2;
+      prev.disabled = track.scrollLeft < 2;
+      next.disabled = track.scrollLeft > room - 2;
+    }
+    function move(direction) {
+      var step = track.firstElementChild.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+      track.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    }
+    prev.addEventListener('click', function () { move(-1); });
+    next.addEventListener('click', function () { move(1); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
   function each(selector, setup) { document.querySelectorAll(selector).forEach(setup); }
   document.addEventListener('DOMContentLoaded', function () {
     each('[data-header]', setupHeader);
@@ -175,5 +199,6 @@
     each('[data-candle]', setupCandle);
     each('[data-agenda]', setupAgenda);
     each('[data-timeline]', setupTimeline);
+    each('[data-slider]', setupSlider);
   });
 })();
