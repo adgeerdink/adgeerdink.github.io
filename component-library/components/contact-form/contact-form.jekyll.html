@@ -9,12 +9,10 @@
 {% assign c = "c-contact-form" %}
 <div class="{{c}}" id="contact">
   <div class="container">
-    <div class="row">
-      <div class="col col-12">
-
         <div class="{{c}}__form-box">
           <div class="{{c}}__contact-head">
-            <h2 class="{{c}}__contact-title">{{ include.form_title }}</h2>
+            {% assign tag = "h1" %}{% if include.heading_level == 2 %}{% assign tag = "h2" %}{% endif %}
+            <{{ tag }} class="{{c}}__contact-title">{{ include.form_title }}</{{ tag }}>
             <p class="{{c}}__contact-description">{{ include.form_description }}</p>
           </div>
 
@@ -27,24 +25,24 @@
 
             <div class="{{c}}__fields" data-form-fields>
               <div class="{{c}}__form-group">
-                <label class="{{c}}__form-label screen-reader-text" for="form-name">Je naam</label>
-                <input class="{{c}}__form-input" id="form-name" type="text" name="naam" placeholder="Je naam..." autocomplete="name" maxlength="80" required>
+                <label class="{{c}}__form-label" for="form-name">Je naam</label>
+                <input class="{{c}}__form-input" id="form-name" type="text" name="naam" autocomplete="name" maxlength="80" required>
               </div>
               <div class="{{c}}__form-group">
-                <label class="{{c}}__form-label screen-reader-text" for="form-email">Je e-mailadres</label>
-                <input class="{{c}}__form-input" id="form-email" type="email" name="email" placeholder="Je e-mailadres..." autocomplete="email" maxlength="254" required>
+                <label class="{{c}}__form-label" for="form-email">Je e-mailadres</label>
+                <input class="{{c}}__form-input" id="form-email" type="email" name="email" autocomplete="email" maxlength="254" required>
               </div>
               <div class="{{c}}__form-group">
-                <label class="{{c}}__form-label screen-reader-text" for="form-phone">Je telefoonnummer (optioneel)</label>
-                <input class="{{c}}__form-input" id="form-phone" type="tel" name="telefoon" placeholder="Je telefoonnummer (optioneel)..." autocomplete="tel" maxlength="30" pattern="[0-9+()\-.\s]{6,30}">
+                <label class="{{c}}__form-label" for="form-phone">Je telefoonnummer (optioneel)</label>
+                <input class="{{c}}__form-input" id="form-phone" type="tel" name="telefoon" autocomplete="tel" maxlength="30" pattern="[0-9+()\-.\s]{6,30}">
               </div>
               <div class="{{c}}__form-group">
-                <label class="{{c}}__form-label screen-reader-text" for="form-subject">Onderwerp</label>
-                <input class="{{c}}__form-input" id="form-subject" type="text" name="onderwerp" placeholder="Onderwerp..." maxlength="120" required>
+                <label class="{{c}}__form-label" for="form-subject">Onderwerp</label>
+                <input class="{{c}}__form-input" id="form-subject" type="text" name="onderwerp" maxlength="120" required>
               </div>
               <div class="{{c}}__form-group">
-                <label class="{{c}}__form-label screen-reader-text" for="form-text">Je bericht</label>
-                <textarea class="{{c}}__form-input" id="form-text" name="bericht" rows="9" placeholder="Je bericht..." maxlength="5000" required></textarea>
+                <label class="{{c}}__form-label" for="form-text">Je bericht</label>
+                <textarea class="{{c}}__form-input" id="form-text" name="bericht" rows="9" maxlength="5000" required></textarea>
               </div>
 
               {%- comment -%} Honeypot: hidden from people, bots fill it in {%- endcomment -%}
@@ -54,8 +52,8 @@
               </div>
               <input type="hidden" name="started_at" value="">
 
-              <div class="{{c}}__form-group {{c}}__form-group--button">
-                <button class="c-button c-button--primary c-button--large" type="submit" data-label="{{ include.form_button_text }}">{{ include.form_button_text }}</button>
+              <div class="{{c}}__form-group">
+                <button class="c-button c-button--primary" type="submit" data-label="{{ include.form_button_text }}">{{ include.form_button_text }}</button>
               </div>
 
               <p class="{{c}}__notice">
@@ -76,9 +74,6 @@
             <noscript><p class="{{c}}__status is-error">Voor dit formulier is JavaScript nodig.</p></noscript>
           </form>
         </div>
-
-      </div>
-    </div>
   </div>
 </div>
 <script src="{{ '/js/forms.js' | relative_url }}" defer></script>

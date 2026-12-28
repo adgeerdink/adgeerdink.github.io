@@ -1,69 +1,95 @@
-/* Painting of the season on the home page */
+/*
+ * Painting of the season in the dark, lit by a candle. js/site.js moves the
+ * light (--x, --y); without JavaScript it stays where it is.
+ */
 .c-season {
+  --x: 50%;
+  --y: 45%;
+  --reach: clamp(170px, 23vw, 340px);
+
+  position: relative;
   display: none;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  color: $white;
-  background: var(--season-tint);
+  align-items: flex-end;
+  min-height: min(860px, 100vh);
+  min-height: min(860px, 100svh);
+  overflow: hidden;
+  background: #000;
+  touch-action: pan-y;
+
+  &__image,
+  &__dark {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
 
   &__image {
-    display: block;
-    min-height: 640px;
+    object-fit: cover;
+    border-radius: 0;
+    user-select: none;
+  }
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+  &__dark {
+    will-change: background;
+    background: radial-gradient(circle var(--reach) at var(--x) var(--y), rgba(5, 4, 3, 0) 0, rgba(5, 4, 3, .22) 45%, rgba(5, 4, 3, .86) 100%);
+  }
+
+  /* The text never blocks the light; only its links can be clicked */
+  &__text {
+    position: relative;
+    width: 100%;
+    padding-top: 140px;
+    padding-bottom: 56px;
+    pointer-events: none;
+    background: linear-gradient(0deg, rgba(0, 0, 0, .92) 20%, rgba(0, 0, 0, 0));
+
+    a {
+      pointer-events: auto;
     }
   }
 
-  &__text {
+  &__inner {
+    @include page-width;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 28px;
-    padding: 64px clamp(20px, 5vw, 72px);
+    flex-wrap: wrap;
+    gap: 28px 64px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  &__intro {
+    flex: 1 1 460px;
   }
 
   &__title {
-    margin: 0;
-    font-size: clamp(32px, 4vw, 52px);
-    line-height: 1.08;
-    color: $white;
-    text-wrap: balance;
+    margin: 0 0 14px;
+    font-size: $font-size-section;
+    line-height: 1.05;
   }
 
-  &__details {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    width: 100%;
+  &__lead {
+    max-width: 32em;
+    margin: 0 0 28px;
+    font-size: 19px;
+    line-height: 1.5;
   }
 
   &__source {
+    max-width: 24em;
     margin: 0;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.5;
-    color: rgba($white, .8);
+    color: $muted-color;
 
     a {
-      color: inherit;
       text-decoration: underline;
-    }
-  }
-
-  @media only screen and (max-width: $desktop) {
-    grid-template-columns: minmax(0, 1fr);
-
-    &__image {
-      min-height: 0;
-      aspect-ratio: 4 / 3;
     }
   }
 }
 
 @each $season in lente, zomer, herfst, sinterklaas, winter {
   html[data-season="#{$season}"] .c-season[data-season-panel="#{$season}"] {
-    display: grid;
+    display: flex;
   }
 }

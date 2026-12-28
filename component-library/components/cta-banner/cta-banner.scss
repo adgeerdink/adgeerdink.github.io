@@ -1,33 +1,43 @@
-/* Call to action */
+/* Call to action, optionally with an image beside it */
 .c-cta-banner {
-  color: $white;
-  background: linear-gradient(90deg, $primary-color 0%, $secondary-color 120%);
+  display: flex;
+  flex-wrap: wrap;
+  background: $background-color-alt;
+
+  &__image {
+    flex: 1 1 460px;
+    width: 50%;
+    min-width: 0;
+    min-height: 380px;
+    object-fit: cover;
+    border-radius: 0;
+  }
 
   &__inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 96px 20px;
+    flex: 1 1 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(64px, 8vw, 112px) $page-gutter;
+  }
+
+  &:not(&--image) &__inner {
+    @include page-width;
   }
 
   &__title {
-    max-width: 15em;
-    margin: 0 0 20px;
-    font-size: clamp(32px, 4.6vw, 58px);
+    max-width: 18em;
+    margin: 0;
+    font-size: clamp(30px, 3.6vw, 50px);
     line-height: 1.08;
-    color: $white;
-    text-wrap: balance;
   }
 
   &__text {
     max-width: 34em;
-    margin: 0 0 32px;
-    font-size: 20px;
-    line-height: 1.6;
-  }
-
-  @media only screen and (max-width: $mobile) {
-    &__inner {
-      padding: 64px 20px;
-    }
+    margin: 0;
+    font-size: 19px;
+    color: $muted-color;
   }
 }

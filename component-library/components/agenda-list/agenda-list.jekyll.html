@@ -31,7 +31,7 @@
           <p class="{{c}}__meta">{{ category.title }}{% if event.location or event.city %} in {{ event.location }}{% if event.location and event.city %}, {% endif %}{{ event.city }}{% endif %}</p>
           {% if event.description and include.limit == nil %}<p class="{{c}}__description">{{ event.description }}</p>{% endif %}
         </div>
-        {% if event.tickets %}<a class="c-button c-button--secondary c-button--small" href="{{ event.tickets }}" target="_blank" rel="noopener">Kaarten en informatie</a>{% endif %}
+        {% if event.tickets %}<a class="c-button c-button--secondary" href="{{ event.tickets }}" target="_blank" rel="noopener">Kaarten en informatie</a>{% endif %}
       </li>
       {% endfor %}
     </ul>

@@ -1,14 +1,12 @@
 /* Timeline by year */
 .c-timeline {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 20px 112px;
+  @include page-width;
+  padding-bottom: 128px;
 
   &__filter {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    justify-content: center;
     margin-bottom: 72px;
 
     &[hidden] {
@@ -17,27 +15,27 @@
   }
 
   &__chip {
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 20px;
     font: inherit;
     font-size: 16px;
-    font-weight: 600;
+    font-weight: 500;
     color: $text-color;
-    background: $background-color-alt;
-    border: 1px solid $border-color;
-    border-radius: 22px;
+    background: transparent;
+    border: 1.5px solid $field-border-color;
+    border-radius: 24px;
     cursor: pointer;
 
     &[aria-pressed="true"] {
-      color: $white;
-      background: $text-color;
-      border-color: $text-color;
+      color: $on-accent-color;
+      background: $accent-color;
+      border-color: $accent-color;
     }
   }
 
   &__year {
     display: grid;
-    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-columns: clamp(160px, 24vw, 300px) minmax(0, 1fr);
     gap: 0 32px;
 
     &[hidden] {
@@ -51,20 +49,21 @@
     align-self: start;
     margin: 0;
     padding-bottom: 56px;
-    font-size: 48px;
-    line-height: 1;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: .9;
+    letter-spacing: -.05em;
   }
 
   &__items {
     padding: 0 0 56px 40px;
-    border-left: 2px solid $border-color;
+    border-left: 1px solid $border-color;
   }
 
   &__item {
     position: relative;
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr);
-    gap: 24px;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
 
     &[hidden] {
@@ -78,12 +77,12 @@
     &::before {
       content: "";
       position: absolute;
-      left: -48px;
-      top: 8px;
-      width: 14px;
-      height: 14px;
+      left: -46px;
+      top: 10px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
-      background: $primary-color;
+      background: $accent-color;
     }
   }
 
@@ -91,12 +90,12 @@
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: $global-radius;
   }
 
   &__title {
     margin: 0;
-    font-size: 24px;
+    font-size: 28px;
   }
 
   &__meta,
@@ -104,6 +103,7 @@
     margin: 6px 0 0;
     font-size: 17px;
     line-height: 1.6;
+    color: $muted-color;
   }
 
   @media only screen and (max-width: $tablet) {
@@ -126,7 +126,7 @@
       gap: 14px;
 
       &::before {
-        left: -32px;
+        left: -30px;
       }
     }
   }

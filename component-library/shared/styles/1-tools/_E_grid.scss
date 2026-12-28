@@ -1,7 +1,6 @@
 /* Grid */
 $columns: 12;
-$container-base-width: 1200px;
-$container-offset: $base-spacing-unit;
+$column-gap: 16px;
 
 $desktop: 1024px;
 $tablet:  768px;
@@ -10,10 +9,7 @@ $mobile:  576px;
 $mq: ( $mobile:$columns, $tablet:$columns, $desktop:$columns );
 
 .container {
-  max-width: $container-base-width;
-  padding-left: ($container-offset * 2);
-  padding-right: ($container-offset * 2);
-  margin: 0 auto;
+  @include page-width;
 }
 
 .row {
@@ -22,13 +18,13 @@ $mq: ( $mobile:$columns, $tablet:$columns, $desktop:$columns );
   flex: 0 1 auto;
   flex-direction: row;
   box-sizing: border-box;
-  margin-left: ($base-spacing-unit * -1);
-  margin-right: ($base-spacing-unit * -1);
+  margin-left: ($column-gap * -1);
+  margin-right: ($column-gap * -1);
 }
 
 .col {
-  padding-left: $base-spacing-unit;
-  padding-right: $base-spacing-unit;
+  padding-left: $column-gap;
+  padding-right: $column-gap;
 }
 
 [class^="col-"] {

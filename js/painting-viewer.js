@@ -20,7 +20,7 @@
     var shade = root.querySelector('[data-viewer-shade]');
     var large = canvas.querySelector('[data-src]');
     var controls = root.querySelector('[data-viewer-controls]');
-    var count = root.querySelector('[data-viewer-count]');
+    var dashes = Array.prototype.slice.call(root.querySelectorAll('[data-viewer-dashes] button'));
     var fullButton = root.querySelector('[data-viewer-full]');
     var stops = Array.prototype.slice.call(root.querySelectorAll('[data-viewer-stops] > li'));
     var ratio = canvas.dataset.width / canvas.dataset.height;
@@ -57,7 +57,10 @@
     function goTo(index, fly) {
       current = (index + stops.length) % stops.length;
       stops.forEach(function (stop, i) { stop.classList.toggle('is-active', i === current); });
-      count.textContent = (current + 1) + ' / ' + stops.length;
+      dashes.forEach(function (dash, i) {
+        dash.classList.toggle('is-active', i === current);
+        dash.setAttribute('aria-current', String(i === current));
+      });
       var area = stops[current].dataset.area;
       if (!area) {
         view = { cx: 0.5, cy: 0.5, zoom: 1, ox: 0, oy: 0 };
@@ -165,6 +168,7 @@
     });
     root.querySelector('[data-viewer-prev]').addEventListener('click', function () { goTo(current - 1, true); });
     root.querySelector('[data-viewer-next]').addEventListener('click', function () { goTo(current + 1, true); });
+    dashes.forEach(function (dash, i) { dash.addEventListener('click', function () { goTo(i, true); }); });
     root.querySelector('[data-viewer-in]').addEventListener('click', function () { middle(1.6); });
     root.querySelector('[data-viewer-out]').addEventListener('click', function () { middle(1 / 1.6); });
     if (root.requestFullscreen) {

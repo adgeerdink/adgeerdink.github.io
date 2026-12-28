@@ -1,70 +1,48 @@
 /* Button */
 .c-button {
-  position: relative;
-  z-index: 1;
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  line-height: 1;
-  font-weight: 700;
-  border-radius: 16px;
-  white-space: nowrap;
-  border: none;
-  outline: none;
+  min-height: 52px;
+  padding: 10px 28px;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  border: 0;
+  border-radius: $button-radius;
   cursor: pointer;
-  overflow: hidden;
-  transition: all .25s ease;
-  box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.05);
-  will-change: transform;
+  transition: color .25s, background-color .25s, box-shadow .25s;
 
-  &:active {
-    transform: translateY(2px) scale(0.98);
+  &:disabled {
+    opacity: .6;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $accent-color;
+    outline-offset: 4px;
   }
 
   &--primary {
-    color: $white;
-    background: linear-gradient(90deg, $primary-color 0%, $secondary-color 167%);
+    color: $on-accent-color;
+    background: $accent-color;
 
     &:hover {
-      color: $white !important;
-
-      &:before {
-        opacity: 1;
-      }
-    }
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      z-index: -1;
-      display: block;
-      width: 100%;
-      height: 100%;
-      opacity: 0;
-      will-change: transform;
-      transition: opacity 0.35s;
-      background: linear-gradient(90deg, $primary-color 0%, $secondary-color 107%);
+      color: $background-color;
+      background: $text-color;
     }
   }
 
   &--secondary {
     color: $text-color;
-    background: $background-color-alt;
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px $field-border-color;
 
     &:hover {
-      color: $text-color;
+      color: $background-color;
+      background: $text-color;
     }
-  }
-
-  &--small {
-    padding: 16px 32px;
-    font-size: 16px;
-  }
-
-  &--large {
-    padding: 24px 44px;
-    font-size: 18px;
   }
 }

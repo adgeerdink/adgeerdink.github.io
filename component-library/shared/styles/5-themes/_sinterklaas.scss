@@ -1,82 +1,25 @@
 /*
- * Sinterklaas: pages with `theme: sinterklaas` and stories tagged "sinterklaas"
- * get their own colours. Provisional: the final look follows from the chosen design.
+ * Sinterklaas: velvet red and gold. For pages with `theme: sinterklaas` and
+ * stories tagged "sinterklaas" (see _layouts/default.html).
  */
 .theme-sinterklaas {
-  $red: #4a0d14;
-  $red-light: #651620;
-  $gold: #f3c766;
-  $cream: #fff3e2;
+  --bg: #3d0a10;
+  --surface: #560f17;
+  --text: #fff3e2;
+  --muted: #e3c6b4;
+  --accent: #f3c766;
+  --on-accent: #3d0a10;
+  --line: rgba(255, 243, 226, .22);
+  --field-line: rgba(255, 243, 226, .55);
+  --shade: 61, 10, 16;
 
-  color: $cream;
-  background-color: $red;
-
-  h1, h2, h3, h4,
-  a,
-  .c-header,
-  .section__title,
-  .post__title,
+  .c-page-hero__title,
   .c-page-heading__title {
-    color: $cream;
-  }
-
-  .c-page-heading__title,
-  .c-cta-banner__title {
-    color: $gold;
-  }
-
-  .c-header,
-  .c-header__nav {
-    background: $red;
-  }
-
-  .c-header__button,
-  .c-button--primary,
-  .c-button--secondary {
-    color: $red;
-    background: $gold;
-
-    &::before {
-      content: none;
-    }
-
-    &:hover {
-      color: $red !important;
-      background: $cream;
-    }
-  }
-
-  .c-cta-banner {
-    background: $red-light;
-  }
-
-  .post__navigation a {
-    background: $red-light;
+    color: $accent-color;
   }
 
   .footer {
-    background: #2e070c;
-  }
-
-  /* White cards keep dark text */
-  .c-blog-card,
-  .article__content,
-  .c-subscribe__thanks {
-    h2, h3, a, p, span, div {
-      color: $red;
-    }
-
-    .c-blog-card__tag {
-      color: $cream;
-    }
-  }
-
-  .post-tags__tag {
-    color: $red;
-    background: $gold;
-  }
-
-  blockquote {
-    border-color: $gold;
+    background: #2a060b;
+    border-top: 0;
   }
 }

@@ -1,8 +1,8 @@
 /* Areas of expertise */
 .c-expertise {
   &__heading {
-    margin: 0 0 40px;
-    font-size: clamp(28px, 3.4vw, 40px);
+    margin: 0 0 48px;
+    font-size: $font-size-section;
   }
 
   &__grid {
@@ -27,16 +27,15 @@
 
   &__title {
     margin: 0 0 8px;
-    font-size: 26px;
+    font-size: 30px;
   }
 
   &__text p {
     margin: 0 0 12px;
+    color: $muted-color;
   }
 
   &__topics a {
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    @include accent-link;
   }
 }

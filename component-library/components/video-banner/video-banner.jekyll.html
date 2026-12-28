@@ -11,8 +11,8 @@
   <div class="{{c}}__content">
     <h1 class="{{c}}__title">{{ include.title }}</h1>
     <div class="{{c}}__buttons">
-      <a class="c-button c-button--primary c-button--small" href="{{ include.button_url | relative_url }}">{{ include.button }}</a>
-      {% if include.button_2 %}<a class="c-button c-button--ghost c-button--small" href="{{ include.button_2_url | relative_url }}">{{ include.button_2 }}</a>{% endif %}
+      <a class="c-button c-button--primary" href="{{ include.button_url | relative_url }}">{{ include.button }}</a>
+      {% if include.button_2 %}<a class="c-button c-button--secondary" href="{{ include.button_2_url | relative_url }}">{{ include.button_2 }}</a>{% endif %}
     </div>
   </div>
 </section>

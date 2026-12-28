@@ -1,0 +1,12 @@
+{%- comment -%}
+  Full-width painting with one very large title, and a lead text below it.
+  Use together with `overlay_header: true` in the page's front matter.
+{%- endcomment -%}
+{% assign c = "c-page-hero" %}
+<section class="{{c}}">
+  <div class="{{c}}__stage">
+    <img class="{{c}}__image" src="{{ include.image | relative_url }}" alt="{{ include.image_alt }}" style="object-position: {{ include.image_position | default: '50% 50%' }}{% if include.image_brightness %}; filter: brightness({{ include.image_brightness }}){% endif %}">
+    <h1 class="{{c}}__title">{{ include.title }}</h1>
+  </div>
+  {% if include.lead %}<p class="{{c}}__lead">{{ include.lead }}</p>{% endif %}
+</section>

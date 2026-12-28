@@ -1,21 +1,20 @@
 /* Overview of paintings */
 .c-paintings {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px 112px;
+  @include page-width;
+  padding-bottom: 96px;
   columns: 2;
   column-gap: 32px;
 
   &__item {
     display: block;
-    margin-bottom: 56px;
+    margin-bottom: 64px;
     break-inside: avoid;
   }
 
   &__item img {
     width: 100%;
     height: auto;
-    border-radius: 4px;
+    border-radius: $global-radius;
   }
 
   &__title,
@@ -24,15 +23,17 @@
   }
 
   &__title {
-    margin-top: 16px;
-    font-size: 24px;
-    font-weight: 900;
-    line-height: 1.25;
+    margin-top: 20px;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.1;
     letter-spacing: -.02em;
   }
 
   &__meta {
+    margin-top: 8px;
     font-size: 17px;
+    color: $muted-color;
   }
 
   @media only screen and (max-width: $tablet) {
@@ -42,25 +43,24 @@
 
 /* Other paintings, below the viewer */
 .c-painting-strip {
+  @include page-width;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-  gap: 24px;
-  max-width: 1200px;
-  margin: 24px auto 0;
-  padding: 0 20px;
+  gap: 40px 24px;
+  margin-top: 24px;
 
   img {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: $global-radius;
   }
 
   span {
     display: block;
     margin-top: 10px;
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 20px;
+    font-weight: 600;
     line-height: 1.3;
   }
 }

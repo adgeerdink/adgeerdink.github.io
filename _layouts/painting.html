@@ -8,11 +8,10 @@ layout: default
 {% endif %}
 {% assign others = site.paintings | sort: "order" | where_exp: "item", "item.url != page.url" %}
 <section class="section">
-  <div class="container"><h2>Nog een schilderij</h2></div>
+  <div class="container"><h2 class="section__title">Nog een schilderij</h2></div>
   <div class="c-painting-strip">
     {% for painting in others %}
     <a href="{{ painting.url | relative_url }}"><img loading="lazy" src="{{ painting.image | relative_url }}" alt=""{% if painting.brightness %} style="filter: brightness({{ painting.brightness }})"{% endif %}><span>{{ painting.title }}</span></a>
     {% endfor %}
   </div>
 </section>
-{% bookshop newsletter %}

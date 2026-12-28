@@ -1,7 +1,8 @@
 <!-- begin footer -->
 <footer class="footer">
   <div class="footer__inner">
-    {% bookshop_include social-link %}
+    <div class="footer__main">
+    {% bookshop newsletter %}
     <nav class="footer__groups" aria-label="Alle onderdelen">
       {% for group in site.data.footer.groups %}
       <div>
@@ -15,6 +16,8 @@
       </div>
       {% endfor %}
     </nav>
+    </div>
+    {% bookshop_include social-link %}
     <div class="copyright"><p>{{ site.time | date: "%Y" }} &copy; {{ site.data.footer.copyright_text_html }}</p></div>
   </div>
 </footer>

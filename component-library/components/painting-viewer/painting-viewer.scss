@@ -1,20 +1,20 @@
 /* Painting viewer */
 .c-viewer {
   position: relative;
-  color: #f5f1e8;
-  background: #0b0a08;
+  color: $text-color;
+  background: #050403;
 
   &__stage {
     position: relative;
-    height: calc(100vh - 92px);   /* minus the header */
-    height: calc(100svh - 92px);
+    height: calc(100vh - #{$header-height});   /* minus the header */
+    height: calc(100svh - #{$header-height});
     min-height: 520px;
     overflow: hidden;
     cursor: grab;
     touch-action: pan-y;
 
     &:focus-visible {
-      outline: 3px solid #f5f1e8;
+      outline: 3px solid $accent-color;
       outline-offset: -3px;
     }
 
@@ -77,8 +77,8 @@
     position: absolute;
     left: 0;
     bottom: 0;
-    width: min(460px, 100%);
-    padding: 0 0 44px clamp(20px, 4vw, 56px);
+    width: min(620px, 100%);
+    padding: 0 0 48px $page-gutter;
     pointer-events: none;
 
     button {
@@ -100,22 +100,24 @@
 
   &__title {
     margin: 0 0 12px;
-    font-size: clamp(30px, 3.6vw, 48px);
-    line-height: 1.06;
-    color: inherit;
-    text-wrap: balance;
+    max-width: 8.5em;
+    font-size: clamp(32px, 3.8vw, 54px);
+    line-height: 1.02;
+    letter-spacing: -.035em;
     text-shadow: 0 1px 20px rgba(0, 0, 0, .7);
   }
 
   &__text {
     margin: 0;
-    font-size: 19px;
+    max-width: 20em;
+    font-size: 21px;
     line-height: 1.5;
     text-shadow: 0 1px 12px rgba(0, 0, 0, .9);
   }
 
   &__controls {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     align-items: center;
 
@@ -124,26 +126,32 @@
     }
   }
 
+  &__zoom {
+    display: flex;
+    gap: 10px;
+  }
+
   &__button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     padding: 0;
     color: inherit;
-    background: rgba(11, 10, 8, .6);
-    border: 1.5px solid rgba(245, 241, 232, .55);
+    background: rgba(5, 4, 3, .6);
+    border: 1.5px solid $field-border-color;
     border-radius: 50%;
     cursor: pointer;
 
     &:hover {
-      color: #0b0a08;
-      background: #f5f1e8;
+      color: $on-accent-color;
+      background: $accent-color;
+      border-color: $accent-color;
     }
 
     &:focus-visible {
-      outline: 3px solid #f5f1e8;
+      outline: 3px solid $accent-color;
       outline-offset: 3px;
     }
 
@@ -152,10 +160,40 @@
     }
   }
 
-  &__count {
-    min-width: 52px;
-    font-size: 16px;
-    text-align: center;
+  /* One dash per close-up; click to go there */
+  &__dashes {
+    display: flex;
+    margin: 0 8px;
+  }
+
+  &__dash {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 4px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    &::before {
+      content: "";
+      width: 12px;
+      height: 4px;
+      border-radius: 2px;
+      background: $text-color;
+      opacity: .4;
+      transition: width .4s, opacity .4s, background-color .4s;
+    }
+
+    &:hover::before {
+      opacity: 1;
+    }
+
+    &.is-active::before {
+      width: 36px;
+      background: $accent-color;
+      opacity: 1;
+    }
   }
 
   &__source {
@@ -167,7 +205,7 @@
     padding: 12px 18px;
     font-size: 14px;
     line-height: 1.45;
-    background: rgba(11, 10, 8, .78);
+    background: rgba(5, 4, 3, .78);
 
     a {
       color: inherit;
@@ -190,7 +228,7 @@
     }
 
     &__panel {
-      padding: 28px 20px 20px;
+      padding: 28px $page-gutter 24px;
     }
 
     &.is-ready &__stops {
@@ -198,7 +236,7 @@
     }
 
     &__source {
-      padding: 0 20px 28px;
+      padding: 0 $page-gutter 32px;
       background: none;
     }
   }
@@ -237,7 +275,7 @@
     display: block;
     overflow: hidden;
     border-radius: 4px;
-    background: #0b0a08;
+    background: #050403;
   }
 
   &__crop {
@@ -253,7 +291,7 @@
     right: 16px;
     bottom: 16px;
     width: 92px;
-    box-shadow: 0 0 0 2px #fff;
+    box-shadow: 0 0 0 2px $text-color;
 
     img {
       display: block;
@@ -264,7 +302,7 @@
 
     span {
       position: absolute;
-      box-shadow: 0 0 0 2px #ffb545;
+      box-shadow: 0 0 0 2px $accent-color;
     }
   }
 
@@ -280,22 +318,13 @@
 
     small {
       display: block;
+      color: $muted-color;
       margin-top: 6px;
       font-size: 14px;
     }
 
     a {
       text-decoration: underline;
-    }
-  }
-
-  &--compact {
-    margin: 0;
-
-    figcaption {
-      margin-top: 8px;
-      font-size: 15px;
-      line-height: 1.3;
     }
   }
 }

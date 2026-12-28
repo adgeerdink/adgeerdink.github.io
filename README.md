@@ -1,6 +1,6 @@
 # Ad Geerdink
 
-This repository holds the source of the personal website of Ad Geerdink: news, blog, projects and an about page, built with [Jekyll](https://jekyllrb.com/).
+This repository holds the source of the personal website of Ad Geerdink: stories, paintings up close, his lectures and news, built with [Jekyll](https://jekyllrb.com/).
 
 ## Structure
 
@@ -37,6 +37,8 @@ Copy an example item, change it, and remove the line `example: true`. Items with
 ```
 
 **Seasons.** The home page follows the calendar in `_data/seasons.yml`. Preview another season with `/?seizoen=lente`.
+
+**Look.** All colours are variables in `component-library/shared/styles/0-settings/_B_color-scheme.scss`; sizes and the typeface are in `_A_variables.scss` next to it. The Sinterklaas pages use the same styles with other colours (`5-themes/_sinterklaas.scss`). Add `theme: sinterklaas` to a page to use them.
 
 **Banner video.** Replace `video/banner.mp4` and `video/banner-poster.jpg`. Keep the video short, without sound and preferably under 5 MB.
 

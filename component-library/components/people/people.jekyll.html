@@ -1,0 +1,25 @@
+{%- comment -%}
+  People from a painting in round portraits; each one opens the viewer at that
+  close-up. `painting` = file name in collections/_paintings, `detail` = number
+  of the close-up there.
+{%- endcomment -%}
+{% assign c = "c-people" %}
+{% assign slug = include.painting %}
+{% assign painting = site.paintings | where: "slug", slug | first %}
+{% if painting and site.available.paintings %}
+<section class="{{c}}">
+  <h2 class="{{c}}__heading">{{ include.title }}</h2>
+  <ul class="{{c}}__list list-reset">
+    {% for person in include.people %}
+    <li>
+      <a class="{{c}}__link" href="{{ painting.url | relative_url }}#detail-{{ person.detail }}">
+        <span class="{{c}}__image"><img loading="lazy" src="{{ person.image | relative_url }}" alt="" style="object-position: {{ person.position | default: '50% 50%' }}{% if painting.brightness %}; filter: brightness({{ painting.brightness }}){% endif %}"></span>
+        <span class="{{c}}__name">{{ person.name }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  <a class="c-button c-button--primary" href="{{ painting.url | relative_url }}">{{ include.button }}</a>
+  <p class="{{c}}__source">{% bookshop_include painting-source painting=painting %}</p>
+</section>
+{% endif %}

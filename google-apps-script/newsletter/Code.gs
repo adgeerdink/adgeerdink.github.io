@@ -27,7 +27,8 @@ const CONFIG = {
   reservedQuota: 25,
   // Sign-ups that are not confirmed are erased after this many days
   pendingDays: 7,
-  colors: { navy: '#110E38', teal: '#1495a7', page: '#f2f6ff', card: '#ffffff', border: '#d5dce3', muted: '#5b5a73' },
+  // Light, because mail apps handle dark e-mails badly; the accent is that of the website
+  colors: { text: '#17130f', accent: '#f2a93b', onAccent: '#1a1005', page: '#f5efe4', card: '#ffffff', border: '#e3dacb', muted: '#6b6257' },
 };
 
 const SUBSCRIBERS = { name: 'Abonnees', headers: ['E-mail', 'Status', 'Code', 'Aangemeld', 'Bevestigd', 'Laatste verhaal'] };
@@ -243,7 +244,7 @@ function confirmationEmail_(url) {
 function storyEmail_(story, unsubscribeUrl) {
   const c = CONFIG.colors;
   const image = /^https:\/\//.test(story.image)
-    ? '<a href="' + escapeHtml_(story.link) + '"><img src="' + escapeHtml_(story.image) + '" alt="" width="534" style="display:block;width:100%;height:auto;margin:0 0 24px;border:0;border-radius:8px;"></a>' : '';
+    ? '<a href="' + escapeHtml_(story.link) + '"><img src="' + escapeHtml_(story.image) + '" alt="" width="534" style="display:block;width:100%;height:auto;margin:0 0 24px;border:0;border-radius:26px;"></a>' : '';
   return {
     subject: oneLine_(story.title),
     html: layout_(story.title, image + paragraph_(story.description) + button_('Lees het verhaal', story.link),
@@ -253,22 +254,22 @@ function storyEmail_(story, unsubscribeUrl) {
 }
 
 function paragraph_(text) {
-  return '<p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:' + CONFIG.colors.navy + ';">' + escapeHtml_(text) + '</p>';
+  return '<p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:' + CONFIG.colors.text + ';">' + escapeHtml_(text) + '</p>';
 }
 
 function button_(label, href) {
-  return '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:8px;background:' + CONFIG.colors.teal + ';">' +
-    '<a href="' + escapeHtml_(href) + '" style="display:inline-block;padding:14px 24px;font-size:16px;font-weight:600;color:#ffffff;text-decoration:none;">' + escapeHtml_(label) + '</a></td></tr></table>';
+  return '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:26px;background:' + CONFIG.colors.accent + ';">' +
+    '<a href="' + escapeHtml_(href) + '" style="display:inline-block;padding:14px 24px;font-size:16px;font-weight:600;color:' + CONFIG.colors.onAccent + ';text-decoration:none;">' + escapeHtml_(label) + '</a></td></tr></table>';
 }
 
 function layout_(title, content, footer) {
   const c = CONFIG.colors;
   return '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
-    '<body style="margin:0;padding:0;background:' + c.page + ';"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + c.page + ";font-family:Inter,'Helvetica Neue',Helvetica,Arial,sans-serif;\">" +
+    '<body style="margin:0;padding:0;background:' + c.page + ';"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + c.page + ";font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;\">" +
     '<tr><td align="center" style="padding:32px 16px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">' +
-    '<tr><td style="padding:0 0 16px;font-size:18px;font-weight:900;color:' + c.navy + ';">' + escapeHtml_(CONFIG.siteName) + '</td></tr>' +
-    '<tr><td style="padding:32px;background:' + c.card + ';border:1px solid ' + c.border + ';border-radius:16px;">' +
-    '<h1 style="margin:0 0 20px;font-size:26px;line-height:1.25;color:' + c.navy + ';">' + escapeHtml_(title) + '</h1>' + content + '</td></tr>' +
+    '<tr><td style="padding:0 0 16px;font-size:18px;font-weight:700;color:' + c.text + ';">' + escapeHtml_(CONFIG.siteName) + '</td></tr>' +
+    '<tr><td style="padding:32px;background:' + c.card + ';border:1px solid ' + c.border + ';border-radius:4px;">' +
+    '<h1 style="margin:0 0 20px;font-size:26px;line-height:1.25;color:' + c.text + ';">' + escapeHtml_(title) + '</h1>' + content + '</td></tr>' +
     '<tr><td style="padding:16px 4px 0;font-size:13px;line-height:1.5;color:' + c.muted + ';">' + footer + '</td></tr></table></td></tr></table></body></html>';
 }
 
@@ -278,8 +279,8 @@ function page_(title, text, params, button) {
   const url = PropertiesService.getScriptProperties().getProperty('WEB_APP_URL') || '';
   const form = button
     ? '<form method="post" action="' + escapeHtml_(url) + '" target="_top"><input type="hidden" name="actie" value="' + escapeHtml_(params.actie) + '">' +
-      '<input type="hidden" name="code" value="' + escapeHtml_(params.code || '') + '"><button type="submit" style="padding:16px 28px;font:600 17px sans-serif;color:#fff;background:' + c.teal + ';border:0;border-radius:8px;cursor:pointer;">' + escapeHtml_(button) + '</button></form>' : '';
-  return HtmlService.createHtmlOutput('<div style="max-width:520px;margin:12vh auto;padding:0 20px;font-family:Helvetica,Arial,sans-serif;color:' + c.navy + ';">' +
+      '<input type="hidden" name="code" value="' + escapeHtml_(params.code || '') + '"><button type="submit" style="padding:16px 28px;font:600 17px sans-serif;color:' + c.onAccent + ';background:' + c.accent + ';border:0;border-radius:26px;cursor:pointer;">' + escapeHtml_(button) + '</button></form>' : '';
+  return HtmlService.createHtmlOutput('<div style="max-width:520px;margin:12vh auto;padding:0 20px;font-family:Helvetica,Arial,sans-serif;color:' + c.text + ';">' +
     '<h1 style="font-size:32px;line-height:1.2;">' + escapeHtml_(title) + '</h1><p style="font-size:18px;line-height:1.6;">' + escapeHtml_(text) + '</p>' + form + '</div>')
     .setTitle(title + ' | ' + CONFIG.siteName).addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }

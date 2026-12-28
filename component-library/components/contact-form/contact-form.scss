@@ -1,133 +1,122 @@
-/* Contact Form */
-.c-contact-form { $c: &;
+/* Contact form */
+.c-contact-form {
+  &__form-box {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 10fr);
+    gap: 48px clamp(32px, 7vw, 104px);
+    padding: 88px 0 128px;
+  }
 
-	.container {
-		position: relative;
-	}
+  &__contact-title {
+    margin: 0 0 24px;
+    font-size: clamp(42px, 6.2vw, 92px);
+    line-height: .98;
+    letter-spacing: -.045em;
+  }
 
-	&__form-box {
-		max-width: 580px;
-		margin: 0 auto;
-		padding-top: 140px;
-	}
+  &__contact-description {
+    margin: 0;
+    font-size: clamp(19px, 1.7vw, 23px);
+    line-height: 1.5;
+    color: $muted-color;
+  }
 
-	&__contact-head {
-		margin-bottom: 48px;
-		text-align: center;
-	}
+  &__form {
+    position: relative;
+  }
 
-	&__contact-title {
-		display: inline-block;
-		margin-bottom: 20px;
-		font-size: 58px;
-	}
+  &__form-group {
+    margin-bottom: 22px;
+  }
 
-	&__contact-description {
-		font-size: 20px;
-		font-weight: 600;
+  &__form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    line-height: 1.4;
+    color: $muted-color;
+  }
 
-		@media only screen and (max-width: $mobile) {
-			font-size: 16px;
-		}
-	}
+  &__form-input {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    padding: 13px 20px;
+    font: inherit;
+    font-size: 18px;
+    line-height: 1.45;
+    color: $text-color;
+    background: transparent;
+    border: 1.5px solid $field-border-color;
+    border-radius: $button-radius;
+    resize: vertical;
 
-	&__form {
-		position: relative;
-		margin-bottom: 60px;
-	}
+    &:focus {
+      border-color: $accent-color;
+      outline: 1.5px solid $accent-color;
+    }
+  }
 
-	&__form-group {
-		margin-bottom: 20px;
-		font-size: 0;
+  textarea {
+    border-radius: 20px;
+  }
 
-		&--button {
-			text-align: center;
-		}
-	}
+  /* Fields marked invalid only after a send attempt */
+  &__form.is-validated &__form-input:invalid {
+    border-color: $error-color;
+  }
 
-	&__form-input {
-		width: 100%;
-		padding: 22px;
-		font-size: 16px;
-		font-weight: 500;
-		border: 1px solid $border-color;
-		border-radius: 8px;
-		outline: none;
-		transition: $global-transition;
-		resize: vertical;
-		color: $text-color;
-		background: $background-color-alt;
+  /* Honeypot: off-screen for people, still filled in by bots */
+  &__hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
 
-		&::placeholder {
-			font-weight: 500;
-			color: rgba($text-color, 0.3);
-		}
+  &__notice {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: $muted-color;
 
-		&:focus {
-			border-color: $primary-color;
-			box-shadow: 0px 4px 10px rgba($primary-color, 0.25);
-		}
-	}
+    a {
+      text-decoration: underline;
+    }
+  }
 
-	/* Fields marked invalid only after a send attempt */
-	&__form.is-validated &__form-input:invalid {
-		border-color: #c0392b;
-	}
+  &__status {
+    margin: 20px 0 0;
+    font-size: 17px;
+    line-height: 1.5;
 
-	/* Honeypot: off-screen for people, still filled in by bots */
-	&__hp {
-		position: absolute;
-		left: -9999px;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-	}
+    &.is-error {
+      color: $error-color;
+    }
+  }
 
-	&__notice {
-		margin: 16px 0 0;
-		font-size: 13px;
-		line-height: 1.5;
-		text-align: center;
-		color: rgba($text-color, 0.6);
+  &__thanks {
+    font-size: 19px;
+    outline: none;
+  }
 
-		a {
-			color: inherit;
-			text-decoration: underline;
-		}
-	}
+  &__thanks-title {
+    margin-bottom: 12px;
+    font-size: 34px;
+    color: $accent-color;
+  }
 
-	&__status {
-		margin: 20px 0 0;
-		padding: 14px 18px;
-		font-size: 15px;
-		line-height: 1.5;
-		text-align: center;
-		border-radius: 8px;
-		background: $background-color-alt;
-
-		&.is-error {
-			color: #8a1f14;
-			background: #fdecea;
-		}
-	}
-
-	&__thanks {
-		padding: 40px 28px;
-		font-size: 16px;
-		line-height: 1.6;
-		text-align: center;
-		border-radius: 16px;
-		outline: none;
-		background: $background-color-alt;
-	}
-
-	&__thanks-title {
-		margin-bottom: 12px;
-		font-size: 28px;
-	}
+  @media only screen and (max-width: $tablet) {
+    &__form-box {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      padding: 48px 0 80px;
+    }
+  }
 }
 
 /* The reCAPTCHA badge may be hidden because the notice under the form names reCAPTCHA */
 .grecaptcha-badge {
-	visibility: hidden;
+  visibility: hidden;
 }

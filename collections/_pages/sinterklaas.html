@@ -1,12 +1,24 @@
 ---
 title: Sinterklaas
 theme: sinterklaas     # own colours, see shared/styles/5-themes
+overlay_header: true
 content_blocks:
-  - _bookshop_name: page-heading
+  - _bookshop_name: page-hero
     title: Sinterklaas
-    description: Een jongen die huilt om een roe. Een broertje dat lacht. Een oude vrouw met een geheim. Het feest is veranderd, de gevoelens niet.
-  - _bookshop_name: painting-viewer
+    image: /images/paintings/details/zingen.jpg
+    image_alt: Zingende kinderen op Het Sint-Nicolaasfeest van Jan Steen
+    image_position: 50% 30%
+    image_brightness: 1.8
+    lead: Een jongen die huilt om een roe. Een broertje dat lacht. Een oude vrouw met een geheim. Het feest is veranderd, de gevoelens niet.
+  - _bookshop_name: people
+    title: Wie zie jij?
     painting: sint-nicolaasfeest
+    button: Bekijk het hele schilderij
+    people:
+      - {name: De jongen met de roe, detail: 1, image: /images/paintings/details/jongen-met-roe.jpg}
+      - {name: Het meisje met de pop, detail: 2, image: /images/paintings/details/meisje-met-pop.jpg}
+      - {name: De zus met de schoen, detail: 1, image: /images/paintings/details/zus-met-schoen.jpg}
+      - {name: De vrouw bij het gordijn, detail: 3, image: /images/paintings/details/vrouw-bij-gordijn.jpg}
   - _bookshop_name: stories-by-tag
     title: Verhalen over Sinterklaas
     tag: sinterklaas
@@ -15,5 +27,7 @@ content_blocks:
     text: Vertel waar en wanneer, dan kijkt Ad wat er kan.
     button: Vraag een lezing aan
     button_url: /contact/?onderwerp=Aanvraag%20Sinterklaaslezing
-  - _bookshop_name: newsletter
+    image: /images/paintings/details/lekkers.jpg
+    image_alt: Een mand met brood, noten en speculaas
+    image_brightness: 1.35
 ---

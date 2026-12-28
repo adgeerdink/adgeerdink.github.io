@@ -1,100 +1,65 @@
-/* Footer */
+/* Footer: newsletter on the left, all sections on the right */
 .footer {
-  position: relative;
-  padding: 96px 0 60px;
-  overflow: hidden;
-  background: linear-gradient(90deg, $primary-color 0%, $secondary-color 167%);
-
-  .social {
-    margin-bottom: 40px;
-
-    .social__item {
-      margin: 0 2px;
-      font-size: 0;
-    }
-
-    .social__link {
-      display: inline-block;
-      width: 40px;
-      height: 40px;
-      line-height: 40px;
-      font-size: 16px;
-      border-radius: 50%;
-      color: $primary-color;
-      background: $white;
-      transition: all .25s;
-      will-change: transform;
-
-      &:hover {
-        transform: scale(0.9);
-        color: $primary-color;
-
-        &::after {
-          content: none;
-        }
-      }
-
-      &::after {
-        content: none;
-      }
-    }
-  }
+  background: $background-color-alt;
+  border-top: 1px solid $border-color;
 
   &__inner {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
+    @include page-width;
+    padding-top: 88px;
+    padding-bottom: 40px;
+  }
+
+  &__main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px 88px;
   }
 
   &__groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-    gap: 40px 32px;
-    margin-bottom: 64px;
+    display: flex;
+    flex: 1 1 480px;
+    flex-wrap: wrap;
+    gap: 40px 56px;
+    justify-content: space-between;
   }
 
   &__title {
     margin: 0 0 14px;
-    font-size: 20px;
-    color: $white;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: $muted-color;
+  }
+
+  &__groups li {
+    margin: 0;
   }
 
   &__link {
     display: inline-block;
-    padding: 5px 0;
+    padding: 6px 0;
     font-size: 17px;
     line-height: 1.5;
-    color: $white;
+  }
 
-    &:hover {
-      color: $white;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
+  .social {
+    margin-top: 56px;
   }
 
   @media only screen and (max-width: $mobile) {
-    padding: 60px 0;
+    &__inner {
+      padding-top: 64px;
+    }
   }
 }
 
-/* Copyright */
 .copyright {
-  margin-top: 20px;
+  margin-top: 72px;
   font-size: 16px;
   line-height: 1.5;
-  color: rgba($white, 0.85);
+  color: $muted-color;
 
   p {
     margin: 0;
-  }
-
-  a {
-    font-weight: 500;
-    color: $white;
-  }
-
-  @media only screen and (max-width: $mobile) {
-    font-size: 14px;
   }
 }

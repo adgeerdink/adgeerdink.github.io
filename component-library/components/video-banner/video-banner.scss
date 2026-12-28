@@ -6,8 +6,6 @@
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  color: $white;
-  background: #14130f;
 
   &__media,
   &__poster,
@@ -32,30 +30,27 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(20, 19, 15, .7) 0, rgba(20, 19, 15, .28) 30%, rgba(20, 19, 15, .4) 50%, rgba(20, 19, 15, .9) 100%);
+    background: linear-gradient(180deg, rgba(var(--shade), .72) 0, rgba(var(--shade), .16) 26%, rgba(var(--shade), .36) 48%, rgba(var(--shade), .95) 100%);
   }
 
   &__content {
+    @include page-width;
     position: relative;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 160px 20px 72px;
+    padding-top: 160px;
+    padding-bottom: 72px;
   }
 
   &__title {
-    max-width: 16em;
+    max-width: 17em;
     margin: 0 0 36px;
-    font-size: clamp(36px, 5.4vw, 76px);
-    line-height: 1.06;
-    letter-spacing: -.03em;
-    color: $white;
-    text-wrap: balance;
+    font-size: clamp(38px, 5.4vw, 78px);
+    line-height: 1.04;
+    letter-spacing: -.035em;
   }
 
   &__buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 14px;
   }
 }

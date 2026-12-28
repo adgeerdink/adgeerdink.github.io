@@ -1,5 +1,5 @@
 {%- comment -%}
-  Newsletter sign-up. Texts: _data/newsletter.yml. Sent in the background to a
+  Newsletter sign-up, part of the footer. Texts: _data/newsletter.yml. Sent in the background to a
   Google Apps Script (google-apps-script/newsletter/), address in _config.yml >
   newsletter.endpoint. On the live site it stays hidden until that is filled in.
 {%- endcomment -%}
@@ -10,17 +10,16 @@
 {% assign c = "c-subscribe" %}
 {% assign texts = site.data.newsletter %}
 <!-- begin subscribe -->
-<section class="{{c}} section" id="nieuwsbrief">
-  <div class="{{c}}__inner">
-    <h2 class="{{c}}__title">{{ texts.title }}</h2>
+<section class="{{c}}" id="nieuwsbrief" aria-labelledby="nieuwsbrief-titel">
+    <h2 class="{{c}}__title" id="nieuwsbrief-titel">{{ texts.title }}</h2>
     <p class="{{c}}__subtitle">{{ texts.description }}</p>
     <form class="{{c}}__form js-form" action="{{ site.newsletter.endpoint }}" method="POST"
       data-recaptcha-action="newsletter" data-recaptcha-site-key="{{ site.contact_form.recaptcha_site_key }}" novalidate>
       <div data-form-fields>
+        <label class="{{c}}__label" for="newsletter-email">E-mailadres</label>
         <div class="{{c}}__row">
-          <label class="screen-reader-text" for="newsletter-email">E-mailadres</label>
-          <input class="{{c}}__email" id="newsletter-email" type="email" name="email" placeholder="Je e-mailadres" autocomplete="email" maxlength="254" required>
-          <button class="c-button c-button--primary c-button--small" type="submit" data-label="{{ texts.button }}">{{ texts.button }}</button>
+          <input class="{{c}}__email" id="newsletter-email" type="email" name="email" placeholder="naam@voorbeeld.nl" autocomplete="email" maxlength="254" required>
+          <button class="c-button c-button--primary" type="submit" data-label="{{ texts.button }}">{{ texts.button }}</button>
         </div>
         {%- comment -%} Honeypot: hidden from people, bots fill it in {%- endcomment -%}
         <div class="{{c}}__hp" aria-hidden="true">
@@ -41,7 +40,6 @@
       </div>
       <noscript><p class="{{c}}__status is-error">Voor dit formulier is JavaScript nodig.</p></noscript>
     </form>
-  </div>
 </section>
 <script src="{{ '/js/forms.js' | relative_url }}" defer></script>
 <!-- end subscribe -->

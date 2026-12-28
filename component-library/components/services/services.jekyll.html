@@ -8,7 +8,7 @@
     <div class="{{c}}__body">
       <h2 class="{{c}}__title">{{ service.title }}</h2>
       <div class="{{c}}__text">{{ service.text | default: placeholder | markdownify }}</div>
-      {% if site.available.contact_form %}<a class="c-button c-button--primary c-button--small" href="{{ '/contact/' | relative_url }}?onderwerp={{ service.subject | url_encode }}">{{ service.button }}</a>{% endif %}
+      {% if site.available.contact_form %}<a class="{{c}}__link" href="{{ '/contact/' | relative_url }}?onderwerp={{ service.subject | url_encode }}">{{ service.button }}</a>{% endif %}
     </div>
   </section>
   {% endfor %}
@@ -20,7 +20,7 @@
     <h2 class="{{c}}__open-title">{{ open.title }}</h2>
     <p class="{{c}}__open-lead">{{ open.lead }}</p>
     {% if open.text %}<div class="{{c}}__text">{{ open.text | markdownify }}</div>{% endif %}
-    {% if site.available.contact_form %}<a class="c-button c-button--primary c-button--small" href="{{ '/contact/' | relative_url }}?onderwerp={{ open.subject | url_encode }}">{{ open.button }}</a>{% endif %}
+    {% if site.available.contact_form %}<a class="c-button c-button--primary" href="{{ '/contact/' | relative_url }}?onderwerp={{ open.subject | url_encode }}">{{ open.button }}</a>{% endif %}
   </div>
 </section>
 {% if open.examples.size > 0 %}
@@ -39,5 +39,5 @@
   </div>
 </section>
 {% elsif jekyll.environment != "production" %}
-<p class="container">[voorbeelden volgen: vul ze in bij open_question &gt; examples in _data/aanbod.yml]</p>
+<p class="container" style="padding-top: 24px">[voorbeelden volgen: vul ze in bij open_question &gt; examples in _data/aanbod.yml]</p>
 {% endif %}

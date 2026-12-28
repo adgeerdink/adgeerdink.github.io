@@ -1,5 +1,5 @@
 /*
- * Behaviour shared by all pages: menu, video banner, agenda, timeline.
+ * Behaviour shared by all pages: menu, video banner, candle, agenda, timeline.
  */
 (function () {
   'use strict';
@@ -56,6 +56,73 @@
     }).observe(video);
   }
 
+  /*
+   * Candle: the light follows the pointer or finger. Left alone, it wanders
+   * slowly along the close-ups of the painting that are in view.
+   */
+  function setupCandle(section) {
+    if (getComputedStyle(section).display === 'none') return;   // another season
+    var image = section.querySelector('img');
+    var light = section.querySelector('[data-candle-light]');
+    var ratio = image.getAttribute('width') / image.getAttribute('height');
+    var x = null, y = null, target = null, stop = 0, frame = 0, restUntil = 0, nextStop = 0;
+
+    // Close-ups as points in the section, given how the painting is cropped
+    function points() {
+      var w = section.clientWidth, h = section.clientHeight;
+      var pw = Math.max(w, h * ratio), ph = pw / ratio;
+      var position = getComputedStyle(image).objectPosition.split(' ').map(parseFloat);
+      var left = (w - pw) * position[0] / 100, top = (h - ph) * position[1] / 100;
+      return section.dataset.stops.split(';').map(function (area) {
+        var a = area.split(',').map(Number);
+        return { x: left + (a[0] + a[2] / 2) / 100 * pw, y: top + (a[1] + a[3] / 2) / 100 * ph };
+      }).filter(function (p) { return p.x > 0 && p.x < w && p.y > 0 && p.y < h; })
+        // The text is at the bottom: keep the light just above it
+        .map(function (p) { return { x: p.x, y: Math.min(p.y, h * 0.62) }; });
+    }
+
+    function place() {
+      light.style.setProperty('--x', x.toFixed(1) + 'px');
+      light.style.setProperty('--y', y.toFixed(1) + 'px');
+    }
+
+    function tick(now) {
+      if (now > restUntil && now > nextStop) {
+        var all = points();
+        if (all.length) target = all[stop++ % all.length];
+        nextStop = now + 5200;
+      }
+      // Quick behind the pointer, slow when wandering
+      var speed = now < restUntil ? 0.16 : 0.014;
+      x += (target.x - x) * speed;
+      y += (target.y - y) * speed;
+      place();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function follow(event) {
+      var r = section.getBoundingClientRect();
+      target = { x: event.clientX - r.left, y: event.clientY - r.top };
+      restUntil = performance.now() + 4000;
+      if (reducedMotion.matches) { x = target.x; y = target.y; place(); }
+    }
+    section.addEventListener('pointermove', follow);
+    section.addEventListener('pointerdown', follow);
+
+    target = points()[0] || { x: section.clientWidth / 2, y: section.clientHeight * 0.45 };
+    x = target.x;
+    y = target.y;
+    stop = 1;
+    place();
+
+    new IntersectionObserver(function (entries) {
+      cancelAnimationFrame(frame);
+      if (!entries[0].isIntersecting || reducedMotion.matches) return;
+      nextStop = performance.now() + 2500;
+      frame = requestAnimationFrame(tick);
+    }).observe(section);
+  }
+
   /* Agenda: hide what has passed since the last build, then apply the limit */
   function setupAgenda(agenda) {
     var now = new Date();
@@ -105,6 +172,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     each('[data-header]', setupHeader);
     each('[data-banner-video]', setupVideo);
+    each('[data-candle]', setupCandle);
     each('[data-agenda]', setupAgenda);
     each('[data-timeline]', setupTimeline);
   });

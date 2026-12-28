@@ -1,102 +1,94 @@
-/* Newsletter sign-up */
+/* Newsletter sign-up, in the footer (_includes/footer.html) */
 .c-subscribe {
-	&__inner {
-		max-width: 620px;
-		margin: 0 auto;
-		padding: 0 20px;
-		text-align: center;
-	}
+  flex: 1 1 380px;
+  max-width: 560px;
 
-	&__title {
-		margin: 0 0 14px;
-		font-size: clamp(30px, 4vw, 46px);
-		text-wrap: balance;
-	}
+  &__title {
+    margin: 0 0 20px;
+    font-size: 34px;
+    line-height: 1.15;
+  }
 
-	&__subtitle {
-		margin: 0 0 32px;
-		font-size: 19px;
-		line-height: 1.5;
-	}
+  &__subtitle {
+    margin: 0 0 24px;
+    font-size: 17px;
+    color: $muted-color;
+  }
 
-	&__row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 12px;
-	}
+  &__label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: $muted-color;
+  }
 
-	&__email {
-		flex: 1 1 240px;
-		min-height: 54px;
-		padding: 0 20px;
-		font: inherit;
-		font-size: 17px;
-		color: $text-color;
-		background: $background-color-alt;
-		border: 1px solid $border-color;
-		border-radius: 16px;
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
 
-		&:focus {
-			outline: 2px solid $primary-color;
-			outline-offset: 1px;
-		}
-	}
+  &__email {
+    flex: 1 1 220px;
+    min-width: 0;
+    height: 52px;
+    padding: 0 20px;
+    font: inherit;
+    font-size: 17px;
+    color: $text-color;
+    background: transparent;
+    border: 1.5px solid $field-border-color;
+    border-radius: $button-radius;
 
-	&__form.is-validated &__email:invalid {
-		border-color: #c0392b;
-	}
+    &:focus {
+      border-color: $accent-color;
+      outline: 1.5px solid $accent-color;
+    }
+  }
 
-	&__row .c-button {
-		flex: 0 0 auto;
-	}
+  &__form.is-validated &__email:invalid {
+    border-color: $error-color;
+  }
 
-	&__hp {
-		position: absolute;
-		left: -9999px;
-	}
+  &__hp {
+    position: absolute;
+    left: -9999px;
+  }
 
-	&__notice {
-		margin: 18px 0 0;
-		font-size: 14px;
-		line-height: 1.5;
-		opacity: .8;
+  &__notice {
+    margin: 18px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: $muted-color;
 
-		a {
-			color: inherit;
-			text-decoration: underline;
-		}
-	}
+    a {
+      text-decoration: underline;
+    }
+  }
 
-	&__status {
-		margin-top: 18px;
-		padding: 12px 18px;
-		font-size: 16px;
-		border-radius: 8px;
+  &__status {
+    margin-top: 18px;
+    font-size: 16px;
 
-		&.is-error {
-			color: #8a1f14;
-			background: #fdecea;
-		}
+    &.is-error {
+      color: $error-color;
+    }
 
-		&[hidden] {
-			display: none;
-		}
-	}
+    &[hidden] {
+      display: none;
+    }
+  }
 
-	&__thanks {
-		padding: 32px 24px;
-		color: $text-color;
-		background: $background-color-alt;
-		border-radius: 16px;
-		outline: none;
+  &__thanks {
+    outline: none;
 
-		h3 {
-			margin: 0 0 8px;
-			color: inherit;
-		}
+    h3 {
+      margin: 0 0 8px;
+      color: $accent-color;
+    }
 
-		p {
-			margin: 0;
-		}
-	}
+    p {
+      margin: 0;
+    }
+  }
 }

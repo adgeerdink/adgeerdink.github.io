@@ -32,10 +32,16 @@
     <div class="{{c}}__controls" data-viewer-controls hidden>
       <button type="button" class="{{c}}__button" data-viewer-prev aria-label="Vorig detail"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
       <button type="button" class="{{c}}__button" data-viewer-next aria-label="Volgend detail"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
-      <span class="{{c}}__count" data-viewer-count></span>
-      <button type="button" class="{{c}}__button" data-viewer-out aria-label="Uitzoomen"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2"/></svg></button>
-      <button type="button" class="{{c}}__button" data-viewer-in aria-label="Inzoomen"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.2"/></svg></button>
-      <button type="button" class="{{c}}__button" data-viewer-full aria-label="Volledig scherm" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      <div class="{{c}}__dashes" data-viewer-dashes>
+        <button type="button" class="{{c}}__dash" aria-label="Het hele schilderij"></button>
+        {% for detail in painting.details %}<button type="button" class="{{c}}__dash" aria-label="{{ detail.title }}"></button>
+        {% endfor %}
+      </div>
+      <div class="{{c}}__zoom">
+        <button type="button" class="{{c}}__button" data-viewer-out aria-label="Uitzoomen"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="2.2"/></svg></button>
+        <button type="button" class="{{c}}__button" data-viewer-in aria-label="Inzoomen"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14" stroke="currentColor" stroke-width="2.2"/></svg></button>
+        <button type="button" class="{{c}}__button" data-viewer-full aria-label="Volledig scherm" hidden><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+      </div>
     </div>
   </div>
   <p class="{{c}}__source">{% bookshop_include painting-source painting=painting %}</p>

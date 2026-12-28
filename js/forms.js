@@ -49,6 +49,8 @@
   }
 
   function setup(form) {
+    if (form.dataset.ready) return;   // this file is loaded once per form
+    form.dataset.ready = 'true';
     var siteKey = form.getAttribute('data-recaptcha-site-key') || '';
     var action = form.getAttribute('data-recaptcha-action') || 'contact';
     var endpoint = form.getAttribute('action') || '';

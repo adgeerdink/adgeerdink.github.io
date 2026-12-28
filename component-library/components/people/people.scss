@@ -1,0 +1,72 @@
+/* People from a painting in round portraits */
+.c-people {
+  @include page-width;
+  padding-bottom: 128px;
+  text-align: center;
+
+  &__heading {
+    margin: 0 0 48px;
+    font-size: $font-size-section;
+    text-align: left;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 48px 32px;
+    margin-bottom: 64px;
+
+    li {
+      margin: 0;
+    }
+  }
+
+  &__link:hover img {
+    transform: scale(1.06);
+  }
+
+  &__image {
+    display: block;
+    aspect-ratio: 1;
+    margin-bottom: 18px;
+    overflow: hidden;
+    border-radius: 50%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
+      transition: transform .8s cubic-bezier(.2, .6, .2, 1);
+    }
+  }
+
+  &__name {
+    display: block;
+    font-size: clamp(19px, 1.9vw, 26px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+
+  &__source {
+    margin: 28px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: $muted-color;
+
+    a {
+      text-decoration: underline;
+    }
+  }
+
+  @media only screen and (max-width: $tablet) {
+    padding-bottom: 88px;
+
+    &__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 20px;
+    }
+  }
+}
