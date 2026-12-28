@@ -26,22 +26,7 @@
 
   .c-page-hero__title,
   .c-page-heading__title {
-    color: $accent-color;
-
-    /*
-     * Deep gold letters with a glow around them.
-     * The extra room keeps their tops and tails inside the background.
-     */
-    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
-      padding-top: .12em;
-      padding-bottom: .16em;
-      margin-top: -.12em;
-      color: transparent;
-      background: linear-gradient(180deg, #bf7d14 14%, #dca32c 46%, #e2b341 58%, #ad6a10 90%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      filter: drop-shadow(0 0 .05em rgba(240, 170, 50, .45)) drop-shadow(0 0 .3em rgba(240, 150, 30, .5));
-    }
+    color: #d39a22;   /* deeper than the accent colour */
   }
 
   /* No red at the top: the menu bar and the painting keep the neutral dark of the other pages */
