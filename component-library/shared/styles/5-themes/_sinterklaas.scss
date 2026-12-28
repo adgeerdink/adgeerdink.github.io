@@ -1,9 +1,8 @@
 /*
  * Sinterklaas: cardinal red and gold; blocks and footer are darker shades of the
  * same red. The page colour is also in --shade.
- * The gold and the motif come from a liturgical galloon ("sinterklaasband"):
- * images/sinterklaas/galon-goud.svg (gold on gold) fills the title letters.
- * galon.svg next to it, the bordeaux band, is kept but not used on the site.
+ * The gold comes from a liturgical galloon ("sinterklaasband"). Drawings of its
+ * motif are kept in images/sinterklaas, but are not used on the site.
  * For pages with `theme: sinterklaas` and stories tagged "sinterklaas" (see
  * _layouts/default.html).
  */
@@ -24,7 +23,7 @@
     color: $accent-color;
 
     /*
-     * Letters cut from the gold band, lit from above, with a glow around them.
+     * Gold letters, lit from above, with a glow around them.
      * The extra room keeps their tops and tails inside the background.
      */
     @supports ((background-clip: text) or (-webkit-background-clip: text)) {
@@ -32,9 +31,7 @@
       padding-bottom: .16em;
       margin-top: -.12em;
       color: transparent;
-      background:
-        linear-gradient(180deg, rgba(255, 246, 205, .85) 12%, rgba(255, 226, 140, .45) 42%, rgba(255, 205, 90, 0) 66%, rgba(255, 224, 130, .4) 92%),
-        url("/images/sinterklaas/galon-goud.svg") 0 0 / max(.4em, 36px) auto;
+      background: $accent-color linear-gradient(180deg, rgba(255, 246, 205, .85) 12%, rgba(255, 226, 140, .45) 42%, rgba(255, 205, 90, 0) 66%, rgba(255, 224, 130, .4) 92%);
       -webkit-background-clip: text;
       background-clip: text;
       filter: drop-shadow(0 0 .05em rgba(255, 214, 110, .55)) drop-shadow(0 0 .22em rgba(255, 176, 48, .5));
