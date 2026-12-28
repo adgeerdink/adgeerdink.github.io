@@ -107,5 +107,8 @@ The tag only loads on the published site (`JEKYLL_ENV=production`), not when tes
 ## Credits and license
 
 This website is based on the [Vonge Jekyll template](https://github.com/CloudCannon/vonge-jekyll-bookshop-template), released under the MIT License. The original copyright and license notice is kept in [LICENSE](LICENSE), as the MIT License requires.
+<<<<<<< Updated upstream
+=======
 
-The title of the Sinterklaas page is set in **Fette Egyptienne**, designed by [Dieter Steffmann](http://www.steffmann.de/), copyright (c) Typographer Mediengestaltung, 2001, all rights reserved, and used with permission. The font in [fonts](fonts) is not covered by the MIT License; see [fonts/fette-egyptienne.txt](fonts/fette-egyptienne.txt).
+The title of the Sinterklaas page is set in **Fette Egyptienne**, designed by [Dieter Steffmann](http://www.steffmann.de/), copyright (c) Typographer Mediengestaltung, 2001, all rights reserved. The font in [fonts](fonts) is not covered by the MIT License; see [fonts/fette-egyptienne.txt](fonts/fette-egyptienne.txt).
+>>>>>>> Stashed changes

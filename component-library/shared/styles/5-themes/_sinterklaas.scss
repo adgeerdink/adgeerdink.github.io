@@ -6,12 +6,6 @@
  * For pages with `theme: sinterklaas` and stories tagged "sinterklaas" (see
  * _layouts/default.html).
  */
-@font-face {
-  font-family: "Fette Egyptienne";
-  src: url("/fonts/fette-egyptienne.woff") format("woff");
-  font-display: swap;
-}
-
 .theme-sinterklaas {
   --bg: #8e000e;
   --surface: #72000b;
@@ -57,14 +51,15 @@
 
   /*
    * Chocolate letters: heavy capitals with square serifs, the first one larger.
-   * Credit and terms of the font: fonts/fette-egyptienne.txt.
+   * Alfa Slab One (open licence) is loaded in _includes/head.html. It stands in for
+   * Fette Egyptienne, which may not be embedded in a website without permission.
    */
   .c-page-hero__title {
-    font-family: "Fette Egyptienne", Rockwell, serif;
-    font-size: clamp(22px, 7.5vw, 98px);
+    font-family: "Alfa Slab One", Rockwell, serif;
+    font-size: clamp(28px, 9.2vw, 124px);
     font-weight: 400;
     line-height: 1;
-    letter-spacing: .05em;
+    letter-spacing: .055em;
     text-transform: uppercase;
 
     &::first-letter {

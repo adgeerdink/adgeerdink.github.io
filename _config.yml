@@ -15,7 +15,7 @@ features:
   portfolio: true      # "Door de jaren heen" timeline: collections/_portfolio
   agenda: true         # Upcoming events: collections/_agenda, /agenda/
   paintings: true      # Paintings up close: collections/_paintings, /schilderijen/
-  publications: false  # Books: collections/_publications. Set to true once there is one
+  publications: true  # Books: collections/_publications. Set to true once there is one
   testimonials: true   # Quotes from clients: collections/_testimonials
   # Blocks: when false, the block is not shown anywhere on the site.
   newsletter: true     # Newsletter sign-up (needs newsletter.endpoint below)
