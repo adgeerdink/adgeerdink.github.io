@@ -1,0 +1,11 @@
+Fette Egyptienne (FetteEgyptienne Regular, 2001)
+
+Design:     Dieter Steffmann, http://www.steffmann.de/
+Copyright:  Copyright (c) Typographer Mediengestaltung, 2001. All rights reserved.
+Used for:   the title of the Sinterklaas page on adgeerdink.nl
+
+fette-egyptienne.woff is the original TrueType font (FETTE___.TTF), converted to
+WOFF without changes to the letters.
+
+This font is not covered by the MIT licence of this repository. All rights stay
+with the copyright holder: ask them for permission before you reuse it.
