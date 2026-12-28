@@ -1,14 +1,17 @@
 /*
  * Sinterklaas: cardinal red and gold; blocks and footer are darker shades of the
- * same red. The page colour is also in --shade and in _includes/head.html. For pages with `theme: sinterklaas` and
- * stories tagged "sinterklaas" (see _layouts/default.html).
+ * same red. The page colour is also in --shade and in _includes/head.html.
+ * The gold and the motif come from a liturgical galloon ("sinterklaasband"):
+ * images/sinterklaas/galon.svg (bordeaux band) and galon-goud.svg (gold on gold).
+ * For pages with `theme: sinterklaas` and stories tagged "sinterklaas" (see
+ * _layouts/default.html).
  */
 .theme-sinterklaas {
   --bg: #8e000e;
   --surface: #72000b;
   --text: #fff3e2;
   --muted: #f3d3c3;
-  --accent: #f8cf73;
+  --accent: #e2b341;
   --on-accent: #4a0007;
   --line: rgba(255, 243, 226, .28);
   --field-line: rgba(255, 243, 226, .6);
@@ -18,11 +21,46 @@
   .c-page-hero__title,
   .c-page-heading__title {
     color: $accent-color;
+
+    /* Letters cut from the gold band. The extra room keeps their tops and tails inside the background */
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+      padding-top: .12em;
+      padding-bottom: .16em;
+      margin-top: -.12em;
+      color: transparent;
+      background: url("/images/sinterklaas/galon-goud.svg") 0 0 / max(.4em, 36px) auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+  }
+
+  /* The bordeaux band as a trim below the title */
+  .c-page-hero__stage {
+    --band: clamp(44px, 5vw, 72px);
+
+    &::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 1;
+      height: var(--band);
+      background: url("/images/sinterklaas/galon.svg") 50% 0 / auto 100% repeat-x;
+    }
+  }
+
+  .c-page-hero__title {
+    margin-bottom: calc(var(--band) + 16px);
+  }
+
+  .c-page-hero__lead {
+    padding-top: 48px;
   }
 
   /* Dark at the top and red only at the bottom: a red haze would hide the faces */
   .c-page-hero__stage::after {
-    background: linear-gradient(180deg, rgba(30, 0, 3, .7) 0, rgba(30, 0, 3, .08) 32%, rgba(var(--shade), .12) 55%, rgba(var(--shade), .7) 82%, rgb(var(--shade)) 100%);
+    background: linear-gradient(180deg, rgba(30, 0, 3, .7) 0, rgba(30, 0, 3, .08) 32%, rgba(var(--shade), .12) 55%, rgba(var(--shade), .7) 80%, rgb(var(--shade)) 94%);
   }
 
   ::placeholder {
