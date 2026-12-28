@@ -1,19 +1,33 @@
-{%- comment -%} Books from collections/_publications. Hidden while features.publications is off. {%- endcomment -%}
+{%- comment -%}
+  Books from collections/_publications, newest first. Hidden while
+  features.publications is off or there are no books.
+  `summary`: cover beside a short text, with a link to all books. `limit`: at most that many.
+{%- endcomment -%}
 {% assign c = "c-publications" %}
 {% if site.available.publications %}
 {% assign books = site.publications | sort: "release_date" | reverse %}
 <section class="{{c}} section" id="publicaties">
   <div class="container">
-    {% if include.title %}<h2 class="{{c}}__heading">{{ include.title }}</h2>{% endif %}
-    <div class="{{c}}__grid">
-      {% for book in books %}
+    {% if include.summary %}
+    <div class="section__info">
+      <div class="section__head">
+        <h2 class="section__title">{{ include.title }}</h2>
+        <div class="section__links"><a class="section__link" href="{{ '/publicaties/' | relative_url }}">Alle publicaties</a></div>
+      </div>
+    </div>
+    {% elsif include.title %}<h2 class="{{c}}__heading">{{ include.title }}</h2>{% endif %}
+    <div class="{{c}}__grid{% if include.summary %} {{c}}__grid--summary{% endif %}">
+      {% for book in books limit: include.limit %}
       <article class="{{c}}__item">
         <a class="{{c}}__cover" href="{{ book.url | relative_url }}" tabindex="-1" aria-hidden="true">
           {% if book.cover %}<img loading="lazy" src="{{ book.cover | relative_url }}" alt="">{% else %}<span>{{ book.title }}</span>{% endif %}
         </a>
+        <div>
         <h3 class="{{c}}__title"><a href="{{ book.url | relative_url }}">{{ book.title }}</a></h3>
         {% if book.subtitle %}<p class="{{c}}__meta">{{ book.subtitle }}</p>{% endif %}
         <p class="{{c}}__meta">{{ book.publisher }}{% if book.publisher %}, {% endif %}{{ book.release_date | date: "%Y" }}</p>
+        {% if include.summary and book.description %}<p class="{{c}}__text">{{ book.description }}</p>{% endif %}
+        </div>
       </article>
       {% endfor %}
     </div>

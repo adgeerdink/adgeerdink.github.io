@@ -11,6 +11,41 @@
     gap: 48px 32px;
   }
 
+  /* Cover on the left, text on the right */
+  &__grid--summary {
+    grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr));
+
+    .c-publications__item {
+      display: grid;
+      grid-template-columns: clamp(130px, 18vw, 220px) minmax(0, 1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .c-publications__cover {
+      margin-bottom: 0;
+
+      span {
+        padding: 16px;
+        font-size: 18px;
+      }
+    }
+
+    .c-publications__title {
+      font-size: 28px;
+    }
+
+    @media only screen and (max-width: $mobile) {
+      .c-publications__item {
+        gap: 20px;
+      }
+
+      .c-publications__title {
+        font-size: 24px;
+      }
+    }
+  }
+
   &__cover {
     display: flex;
     align-items: center;
@@ -47,6 +82,12 @@
     font-size: 16px;
     line-height: 1.5;
     color: $muted-color;
+  }
+
+  &__text {
+    margin: 16px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
   }
 }
 

@@ -14,6 +14,7 @@ groups:
       - {title: Cursus, url: /aanbod/cursus/}
       - {title: Dagvoorzitter, url: /aanbod/dagvoorzitter/}
       - {title: Open vraag, url: /aanbod/#open-vraag}
+      - {title: Publicaties, url: /publicaties/, feature: publications}
       - {title: Agenda, url: /agenda/, feature: agenda}
       - {title: Wat anderen zeggen, url: /aanbod/wat-anderen-zeggen/, feature: testimonials}
       - {title: Door de jaren heen, url: /aanbod/door-de-jaren-heen/, feature: portfolio}
@@ -22,7 +23,6 @@ groups:
     items:
       - {title: Wie ik ben, url: /about/}
       - {title: Nieuws, url: /nieuws/, feature: news}
-      - {title: Publicaties, url: /publicaties/, feature: publications}
       - {title: Contact, url: /contact/, feature: contact_form}
 
 # Shown after "<build year> ©" in the footer (see _includes/footer.html)

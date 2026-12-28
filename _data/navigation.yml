@@ -10,10 +10,10 @@ menu__items:
     under: [/ontdek/, /blog/, /schilderijen/, /sinterklaas/, /tag/]
   - title: Aanbod
     url: /aanbod/
-    under: [/aanbod/, /agenda/]
+    under: [/aanbod/, /publicaties/, /agenda/]
   - title: Over mij
     url: /about/
-    under: [/about/, /nieuws/, /publicaties/]
+    under: [/about/, /nieuws/]
 
 menu__button:
   title: Neem contact op
