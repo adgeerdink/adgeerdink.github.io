@@ -46,6 +46,13 @@
     }
   }
 
+  /* Browsers give autofilled fields a colour of their own */
+  &__email:autofill {
+    -webkit-text-fill-color: $text-color;
+    caret-color: $text-color;
+    box-shadow: inset 0 0 0 100px $background-color-alt;
+  }
+
   &__form.is-validated &__email:invalid {
     border-color: $error-color;
   }

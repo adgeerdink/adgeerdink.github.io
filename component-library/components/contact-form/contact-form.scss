@@ -57,6 +57,13 @@
     }
   }
 
+  /* Browsers give autofilled fields a colour of their own */
+  &__form-input:autofill {
+    -webkit-text-fill-color: $text-color;
+    caret-color: $text-color;
+    box-shadow: inset 0 0 0 100px $background-color-alt;
+  }
+
   textarea {
     border-radius: 20px;
   }

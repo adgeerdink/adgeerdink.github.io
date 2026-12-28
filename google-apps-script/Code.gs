@@ -26,9 +26,10 @@ const CONFIG = {
   defaults: { minScore: 0.5, maxPerHour: 10 },
   // Maximum lengths per field (the form uses the same values)
   limits: { naam: 80, email: 254, telefoon: 30, onderwerp: 120, bericht: 5000 },
+  // Light, because mail apps handle dark e-mails badly; the accent is that of the website
   colors: {
-    navy: '#110E38', teal: '#1495a7', page: '#f2f6ff', card: '#ffffff',
-    border: '#d5dce3', muted: '#5b5a73', note: '#fff8e1',
+    text: '#17130f', accent: '#f2a93b', onAccent: '#1a1005', page: '#f5efe4',
+    card: '#ffffff', border: '#e3dacb', muted: '#6b6257',
   },
 };
 
@@ -261,10 +262,10 @@ function buildNotificationEmail_(data, now) {
 
   const rows = [
     ['Naam', escapeHtml_(data.naam)],
-    ['E-mail', '<a href="mailto:' + escapeHtml_(data.email) + '" style="color:' + c.teal + ';">' + escapeHtml_(data.email) + '</a>'],
+    ['E-mail', '<a href="mailto:' + escapeHtml_(data.email) + '" style="color:' + c.text + ';text-decoration:underline;text-decoration-color:' + c.accent + ';">' + escapeHtml_(data.email) + '</a>'],
   ];
   if (data.telefoon) {
-    rows.push(['Telefoon', '<a href="tel:' + escapeHtml_(data.telefoon.replace(/[^0-9+]/g, '')) + '" style="color:' + c.teal + ';">' + escapeHtml_(data.telefoon) + '</a>']);
+    rows.push(['Telefoon', '<a href="tel:' + escapeHtml_(data.telefoon.replace(/[^0-9+]/g, '')) + '" style="color:' + c.text + ';text-decoration:underline;text-decoration-color:' + c.accent + ';">' + escapeHtml_(data.telefoon) + '</a>']);
   }
   rows.push(['Onderwerp', escapeHtml_(data.onderwerp)], ['Ontvangen', escapeHtml_(date)]);
 
@@ -273,9 +274,9 @@ function buildNotificationEmail_(data, now) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin:0 0 24px;">' +
     rows.map((row) =>
       '<tr><td style="padding:8px 12px 8px 0;width:110px;vertical-align:top;font-size:13px;font-weight:600;color:' + c.muted + ';border-bottom:1px solid ' + c.border + ';">' + row[0] + '</td>' +
-      '<td style="padding:8px 0;font-size:15px;color:' + c.navy + ';border-bottom:1px solid ' + c.border + ';">' + row[1] + '</td></tr>').join('') +
+      '<td style="padding:8px 0;font-size:15px;color:' + c.text + ';border-bottom:1px solid ' + c.border + ';">' + row[1] + '</td></tr>').join('') +
     '</table>' +
-    '<div style="margin:0 0 28px;padding:16px 20px;border-left:4px solid ' + c.teal + ';background:' + c.page + ';border-radius:4px;font-size:15px;line-height:1.6;color:' + c.navy + ';">' +
+    '<div style="margin:0 0 28px;padding:16px 20px;border-left:3px solid ' + c.accent + ';background:' + c.page + ';border-radius:4px;font-size:15px;line-height:1.6;color:' + c.text + ';">' +
     escapeHtml_(data.bericht).replace(/\n/g, '<br>') + '</div>' +
     button_('Beantwoord ' + escapeHtml_(data.naam), replyLink) +
     '<p style="margin:20px 0 0;font-size:13px;color:' + c.muted + ';">Je kunt ook gewoon op <strong>Beantwoorden</strong> klikken: je antwoord gaat dan alleen naar ' + escapeHtml_(data.email) + '.</p>';
@@ -303,10 +304,10 @@ function buildConfirmationEmail_(data, now) {
   const date = formatDateNl_(now);
   const subject = 'Bevestiging: je bericht aan ' + CONFIG.siteName;
   const content =
-    '<p style="margin:0 0 16px;font-size:16px;color:' + c.navy + ';">Beste ' + escapeHtml_(data.naam) + ',</p>' +
-    '<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:' + c.navy + ';">Bedankt voor je bericht over <strong>“' + escapeHtml_(data.onderwerp) + '”</strong>. Het is op ' + escapeHtml_(date) + ' goed ontvangen.</p>' +
-    '<p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:' + c.navy + ';">Ad Geerdink neemt zo snel mogelijk persoonlijk contact met je op, vanaf zijn eigen e-mailadres.</p>' +
-    '<div style="margin:0 0 20px;padding:14px 18px;background:' + c.note + ';border-radius:6px;font-size:14px;line-height:1.5;color:' + c.navy + ';">' +
+    '<p style="margin:0 0 16px;font-size:16px;color:' + c.text + ';">Beste ' + escapeHtml_(data.naam) + ',</p>' +
+    '<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:' + c.text + ';">Bedankt voor je bericht over <strong>“' + escapeHtml_(data.onderwerp) + '”</strong>. Het is op ' + escapeHtml_(date) + ' goed ontvangen.</p>' +
+    '<p style="margin:0 0 24px;font-size:15px;line-height:1.6;color:' + c.text + ';">Ad Geerdink neemt zo snel mogelijk persoonlijk contact met je op, vanaf zijn eigen e-mailadres.</p>' +
+    '<div style="margin:0 0 20px;padding:14px 18px;background:' + c.page + ';border-radius:4px;font-size:14px;line-height:1.5;color:' + c.text + ';">' +
     '<strong>Let op:</strong> dit is een automatische bevestiging. Op reacties op deze e-mail wordt niet gereageerd.</div>' +
     '<p style="margin:0;font-size:13px;color:' + c.muted + ';">Heb je dit bericht niet zelf verstuurd? Dan kun je deze e-mail negeren.</p>';
 
@@ -326,17 +327,17 @@ function buildConfirmationEmail_(data, now) {
 
 function layout_(title, content) {
   const c = CONFIG.colors;
-  const font = "Inter,'Helvetica Neue',Helvetica,Arial,sans-serif";
+  const font = "'Helvetica Neue',Helvetica,Arial,sans-serif";
   return '<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>' +
     '<body style="margin:0;padding:0;background:' + c.page + ';">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:' + c.page + ';font-family:' + font + ';">' +
     '<tr><td align="center" style="padding:32px 16px;">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">' +
-    '<tr><td style="padding:0 0 16px;font-size:18px;font-weight:900;letter-spacing:-0.5px;text-transform:uppercase;color:' + c.navy + ';">' + escapeHtml_(CONFIG.siteName) + '</td></tr>' +
-    '<tr><td style="background:' + c.card + ';border-radius:16px;overflow:hidden;border:1px solid ' + c.border + ';">' +
-    '<div style="height:6px;background:' + c.teal + ';background-image:linear-gradient(90deg,' + c.teal + ',#003687);"></div>' +
+    '<tr><td style="padding:0 0 16px;font-size:18px;font-weight:700;color:' + c.text + ';">' + escapeHtml_(CONFIG.siteName) + '</td></tr>' +
+    '<tr><td style="background:' + c.card + ';border-radius:4px;overflow:hidden;border:1px solid ' + c.border + ';">' +
+    '<div style="height:4px;background:' + c.accent + ';"></div>' +
     '<div style="padding:28px 32px 32px;">' +
-    '<h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;color:' + c.navy + ';">' + escapeHtml_(title) + '</h1>' +
+    '<h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;color:' + c.text + ';">' + escapeHtml_(title) + '</h1>' +
     content + '</div></td></tr>' +
     '<tr><td style="padding:16px 4px 0;font-size:12px;color:' + c.muted + ';">Verzonden via het contactformulier op de website van ' + escapeHtml_(CONFIG.siteName) + '.</td></tr>' +
     '</table></td></tr></table></body></html>';
@@ -344,8 +345,8 @@ function layout_(title, content) {
 
 function button_(label, href) {
   const c = CONFIG.colors;
-  return '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:8px;background:' + c.teal + ';">' +
-    '<a href="' + escapeHtml_(href) + '" style="display:inline-block;padding:14px 24px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:8px;">' +
+  return '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="border-radius:26px;background:' + c.accent + ';">' +
+    '<a href="' + escapeHtml_(href) + '" style="display:inline-block;padding:15px 28px;font-size:15px;font-weight:600;color:' + c.onAccent + ';text-decoration:none;border-radius:26px;">' +
     label + '</a></td></tr></table>';
 }
 
