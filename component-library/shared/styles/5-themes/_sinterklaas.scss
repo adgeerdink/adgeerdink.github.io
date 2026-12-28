@@ -23,7 +23,7 @@
     color: $accent-color;
 
     /*
-     * Gold letters, lit from above, with a glow around them.
+     * Deep gold letters with a glow around them.
      * The extra room keeps their tops and tails inside the background.
      */
     @supports ((background-clip: text) or (-webkit-background-clip: text)) {
@@ -31,16 +31,40 @@
       padding-bottom: .16em;
       margin-top: -.12em;
       color: transparent;
-      background: $accent-color linear-gradient(180deg, rgba(255, 246, 205, .85) 12%, rgba(255, 226, 140, .45) 42%, rgba(255, 205, 90, 0) 66%, rgba(255, 224, 130, .4) 92%);
+      background: linear-gradient(180deg, #bf7d14 14%, #dca32c 46%, #e2b341 58%, #ad6a10 90%);
       -webkit-background-clip: text;
       background-clip: text;
-      filter: drop-shadow(0 0 .05em rgba(255, 214, 110, .55)) drop-shadow(0 0 .22em rgba(255, 176, 48, .5));
+      filter: drop-shadow(0 0 .05em rgba(240, 170, 50, .45)) drop-shadow(0 0 .3em rgba(240, 150, 30, .5));
     }
   }
 
   /* No red at the top: the menu bar and the painting keep the neutral dark of the other pages */
   .c-header {
     --bg: #0d0b09;
+  }
+
+  /* The painting fills the whole screen */
+  .c-page-hero__stage {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  /*
+   * Chocolate letters: heavy capitals with square serifs, the first one larger.
+   * Alfa Slab One (open licence) is loaded in _includes/head.html. It stands in for
+   * Fette Egyptienne, which may not be embedded in a website without permission.
+   */
+  .c-page-hero__title {
+    font-family: "Alfa Slab One", Rockwell, serif;
+    font-size: clamp(28px, 9.2vw, 124px);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+
+    &::first-letter {
+      font-size: 1.45em;
+    }
   }
 
   .c-page-hero__stage::after {
