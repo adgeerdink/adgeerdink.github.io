@@ -2,7 +2,8 @@
  * Sinterklaas: cardinal red and gold; blocks and footer are darker shades of the
  * same red. The page colour is also in --shade and in _includes/head.html.
  * The gold and the motif come from a liturgical galloon ("sinterklaasband"):
- * images/sinterklaas/galon.svg (bordeaux band) and galon-goud.svg (gold on gold).
+ * images/sinterklaas/galon-goud.svg (gold on gold) fills the title letters.
+ * galon.svg next to it, the bordeaux band, is kept but not used on the site.
  * For pages with `theme: sinterklaas` and stories tagged "sinterklaas" (see
  * _layouts/default.html).
  */
@@ -22,45 +23,27 @@
   .c-page-heading__title {
     color: $accent-color;
 
-    /* Letters cut from the gold band. The extra room keeps their tops and tails inside the background */
+    /*
+     * Letters cut from the gold band, lit from above, with a glow around them.
+     * The extra room keeps their tops and tails inside the background.
+     */
     @supports ((background-clip: text) or (-webkit-background-clip: text)) {
       padding-top: .12em;
       padding-bottom: .16em;
       margin-top: -.12em;
       color: transparent;
-      background: url("/images/sinterklaas/galon-goud.svg") 0 0 / max(.4em, 36px) auto;
+      background:
+        linear-gradient(180deg, rgba(255, 246, 205, .85) 12%, rgba(255, 226, 140, .45) 42%, rgba(255, 205, 90, 0) 66%, rgba(255, 224, 130, .4) 92%),
+        url("/images/sinterklaas/galon-goud.svg") 0 0 / max(.4em, 36px) auto;
       -webkit-background-clip: text;
       background-clip: text;
+      filter: drop-shadow(0 0 .05em rgba(255, 214, 110, .55)) drop-shadow(0 0 .22em rgba(255, 176, 48, .5));
     }
-  }
-
-  /* The bordeaux band as a trim below the title */
-  .c-page-hero__stage {
-    --band: clamp(44px, 5vw, 72px);
-
-    &::before {
-      content: "";
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      z-index: 1;
-      height: var(--band);
-      background: url("/images/sinterklaas/galon.svg") 50% 0 / auto 100% repeat-x;
-    }
-  }
-
-  .c-page-hero__title {
-    margin-bottom: calc(var(--band) + 16px);
-  }
-
-  .c-page-hero__lead {
-    padding-top: 48px;
   }
 
   /* Dark at the top and red only at the bottom: a red haze would hide the faces */
   .c-page-hero__stage::after {
-    background: linear-gradient(180deg, rgba(30, 0, 3, .7) 0, rgba(30, 0, 3, .08) 32%, rgba(var(--shade), .12) 55%, rgba(var(--shade), .7) 80%, rgb(var(--shade)) 94%);
+    background: linear-gradient(180deg, rgba(30, 0, 3, .7) 0, rgba(30, 0, 3, .08) 32%, rgba(var(--shade), .12) 55%, rgba(var(--shade), .7) 82%, rgb(var(--shade)) 100%);
   }
 
   ::placeholder {
