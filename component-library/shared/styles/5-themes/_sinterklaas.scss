@@ -1,25 +1,37 @@
 /*
- * Sinterklaas: velvet red and gold. For pages with `theme: sinterklaas` and
+ * Sinterklaas: cardinal red and gold; blocks and footer are darker shades of the
+ * same red. The page colour is also in --shade and in _includes/head.html. For pages with `theme: sinterklaas` and
  * stories tagged "sinterklaas" (see _layouts/default.html).
  */
 .theme-sinterklaas {
-  --bg: #3d0a10;
-  --surface: #560f17;
+  --bg: #8e000e;
+  --surface: #72000b;
   --text: #fff3e2;
-  --muted: #e3c6b4;
-  --accent: #f3c766;
-  --on-accent: #3d0a10;
-  --line: rgba(255, 243, 226, .22);
-  --field-line: rgba(255, 243, 226, .55);
-  --shade: 61, 10, 16;
+  --muted: #f3d3c3;
+  --accent: #f8cf73;
+  --on-accent: #4a0007;
+  --line: rgba(255, 243, 226, .28);
+  --field-line: rgba(255, 243, 226, .6);
+  --shade: 142, 0, 14;
+  --error: #ffd9cf;
 
   .c-page-hero__title,
   .c-page-heading__title {
     color: $accent-color;
   }
 
+  /* Dark at the top and red only at the bottom: a red haze would hide the faces */
+  .c-page-hero__stage::after {
+    background: linear-gradient(180deg, rgba(30, 0, 3, .7) 0, rgba(30, 0, 3, .08) 32%, rgba(var(--shade), .12) 55%, rgba(var(--shade), .7) 82%, rgb(var(--shade)) 100%);
+  }
+
+  ::placeholder {
+    color: $muted-color;
+    opacity: .85;
+  }
+
   .footer {
-    background: #2a060b;
+    background: #5c0009;
     border-top: 0;
   }
 }
